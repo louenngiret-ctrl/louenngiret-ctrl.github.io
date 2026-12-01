@@ -71,7 +71,7 @@ async function sources() {
   const els = await store.tout().catch(() => []);
   els.forEach((e) => {
     const t = libelle(e); if (!t) return;
-    if (e.type === 'donnee') return;
+    if (e.type === 'donnee') { if (e.malle === 'economie' && e.genre === 'mouvement') l.push({ t: `${t} (${((e.cts || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })})`, ou: `Économie, ${e.date || ''}`, lien: '#/economie/journal' }); return; }
     const p = arbre.pageDe(e.malle);
     l.push({ t, ou: p.nom, lien: p.lien });
   });

@@ -59,3 +59,11 @@ et non un document unique par page. Raison : les notes existantes deviennent des
 Ressources, les apps (`mm.notes`) et la sauvegarde continuent de marcher, et la fusion entre appareils garde les deux
 modifications quand elles touchent des blocs différents. Coût : l'ordre tient dans un champ `ordre` par bloc, et
 réordonner beaucoup peut renuméroter toute la page.
+
+**D17. L'argent en éléments « donnee », montants en centimes.** Les données de l'Économie sont des éléments de la malle
+`economie` (`type: 'donnee'`, champ `genre` : reglages, mouvement, fixe, ligne, tirelire), sans nouveau store ni migration.
+Montants en centimes entiers (pas d'erreurs d'arrondi). Les graines ont des identifiants fixes (`eco-…`) pour que la fusion
+d'archives ne les double pas. Un fixe ne compte qu'une fois par mois, quand Louenn appuie sur « C'est passé »
+(source `fixe:<id>:<AAAA-MM>`) : c'est ce qui évite le double comptage du classeur Excel. La tirelire est un mouvement
+de catégorie `epargne` : il baisse le solde du compte, mais n'entre pas dans les dépenses du mois.
+

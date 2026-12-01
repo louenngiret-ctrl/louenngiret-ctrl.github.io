@@ -241,3 +241,18 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 @media (min-width: 1100px) { .eph-num { font-size: 96px; } .lu-heure { font-size: 104px; } }
 @media (prefers-reduced-motion: reduce) { a.tuile, a.tuile:hover { transition: none; transform: none; } }
 .t-priorites, .t-ephemeride, .t-courses, .t-armoire, .t-boite { color-scheme: light; }
+
+/* Ma bourse : un billet plié, punaisé sur le tableau */
+.t-bourse { color-scheme: light; color: #2e2412; background: linear-gradient(135deg, #efe4c2, #dccd9f); border: 1.5px solid #8b7442; box-shadow: inset 0 0 0 4px #f3e9cb, inset 0 0 0 5px #8b7442, var(--ombre); border-radius: 4px; display: grid; gap: 6px; align-content: start; }
+.t-bourse.negatif { background: linear-gradient(135deg, #f1dccd, #dcb9a3); }
+.tb-billet { position: relative; display: grid; text-decoration: none; padding-right: 64px; min-height: 64px; }
+.tb-billet small { font-size: 13px; letter-spacing: .05em; opacity: .75; }
+.tb-billet b { font: 600 34px/1.05 "Bodoni Moda", Georgia, serif; }
+.t-bourse.negatif .tb-billet b { color: #8f1d16; }
+.tb-billet img { position: absolute; right: 0; top: 0; width: 56px; height: auto; opacity: .8; }
+.tb-mois { margin: 0; font-size: 15px; }
+.tb-jauge { display: block; height: 9px; border: 1.5px solid #5a4520; border-radius: 2px; overflow: hidden; }
+.tb-jauge i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, #6f7d3a 0 5px, #93a05f 5px 8px); }
+.tb-bas { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.tb-noter { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 4px; background: #2e2412; color: #f3e9cb; font: 15px "Special Elite", monospace; cursor: pointer; }
+.tb-tirelire { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: inherit; }

@@ -418,6 +418,7 @@ async function route() {
   else if (a === 'admin') { const { rendreAdmin } = await import('./admin.js'); await rendreAdmin(vue, b, h.split('/').slice(2).join('/'), { barre, pied, toast }); }
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
+  else if (a === 'economie') { const { rendreEconomie } = await import('./economie.js'); await rendreEconomie(vue, { pied: pied(), toast, onglet: (b || 'mois').split('#')[0] }); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();
   window.scrollTo(0, 0);
@@ -464,6 +465,7 @@ function annoncerPartage() {
 annoncerPartage();
 brancherDecor();
 installerNavigation();
+import('./bourse.js').then((m) => m.installerBourse(toast)).catch((e) => console.error('Étiquette du solde', e));
 setInterval(appliquerAmbiance, 10 * 60 * 1000);
 // l'arborescence (pages, dossiers, apps) est lue dans la base avant le premier affichage
 Promise.all([chargerVersion(), arbre.charger().catch((e) => console.error('Arborescence illisible', e))]).finally(route);
