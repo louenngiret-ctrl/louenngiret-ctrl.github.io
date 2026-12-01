@@ -157,6 +157,21 @@ export function solde(d) {
   const r = d.reglages;
   return (r.depart || 0) + d.mouvements.filter((m) => !r.departDate || (m.date || '') >= r.departDate).reduce((a, m) => a + signe(m), 0);
 }
+/** Le détail du solde, pour l'expliquer à Louenn. */
+export function detailSolde(d) {
+  const r = d.reglages, m0 = moisISO();
+  const comptes = d.mouvements.filter((m) => !r.departDate || (m.date || '') >= r.departDate);
+  const hors = comptes.filter((m) => m.categorie !== 'epargne');
+  const e = hors.filter((m) => m.sens === 'entree'), dp = hors.filter((m) => m.sens === 'depense');
+  return {
+    depart: r.depart || 0, depuis: r.departDate || '',
+    entrees: e.reduce((a, m) => a + m.cts, 0), nbEntrees: e.length,
+    depenses: dp.reduce((a, m) => a + m.cts, 0), nbDepenses: dp.length,
+    tirelire: comptes.filter((m) => m.categorie === 'epargne').reduce((a, m) => a - signe(m), 0),
+    horsMois: hors.filter((m) => !(m.date || '').startsWith(m0)),
+    ignores: d.mouvements.length - comptes.length,
+  };
+}
 export function tirelire(d, id) {
   return d.mouvements.filter((m) => m.categorie === 'epargne' && (!id || m.tirelire === id)).reduce((a, m) => a - signe(m), 0);
 }

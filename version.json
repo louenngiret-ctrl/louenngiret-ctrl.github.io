@@ -1,7 +1,19 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "date": "2026-12-01",
   "historique": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-01",
+      "titre": "Économie : un reste à vivre juste",
+      "notes": [
+        "Le reste à vivre, c'est maintenant ce que tu as sur le compte, moins les fixes qui doivent encore passer ce mois-ci.",
+        "Nouvelle ligne « Bilan du mois » : ce qui est rentré moins ce que tu as dépensé.",
+        "La prévision de fin de mois ne part plus en vrille en début de mois : elle suit ton budget, ou ton rythme après une semaine de tickets.",
+        "« Comment ton solde est calculé » montre le solde de départ, les rentrées, les dépenses, et les tickets d'un autre mois.",
+        "La liasse de billets ne cache plus les montants."
+      ]
+    },
     {
       "version": "1.3.0",
       "date": "2026-12-01",
