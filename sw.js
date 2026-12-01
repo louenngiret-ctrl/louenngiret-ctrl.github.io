@@ -1,6 +1,6 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.3.1';
+const VERSION = '1.3.2';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
@@ -615,7 +615,11 @@ self.addEventListener('fetch', (e) => {
 
   // version.json : toujours le réseau d'abord, pour voir les nouveautés.
   if (url.pathname.endsWith('/version.json')) {
-    e.respondWith(fetch(req, { cache: 'no-store' }).catch(() => caches.match(req)));
+    // une copie est gardée pour que « Quoi de neuf » et le numéro de version marchent aussi hors connexion
+    e.respondWith(fetch(req, { cache: 'no-store' }).then((rep) => {
+      if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(req, copie)); }
+      return rep;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
 

@@ -43,7 +43,9 @@ export async function ouvrirSaisie({ toast, m = {}, fin } = {}) {
   const catDef = m.categorie || (sens === 'entree' ? 'bourse' : 'courses');
   const titres = [...new Set(d.mouvements.map((x) => x.titre).filter(Boolean))].slice(0, 60);
   const dessiner = (s, c) => {
-    const liste = s === 'entree' ? b.ENTREES : b.CATS;
+    // un ticket de la tirelire garde sa catégorie (sinon « Garder » le changeait en Logement ou en Bourse)
+    const tirelire = c === 'epargne' ? [{ id: 'epargne', nom: 'Tirelire', coul: '#c08a2e' }] : [];
+    const liste = [...tirelire, ...(s === 'entree' ? b.ENTREES : b.CATS)];
     if (!liste.some((x) => x.id === c)) c = liste[0].id;
     dlg.innerHTML = `<form method="dialog" class="tk-papier" data-tk>
       <p class="tk-entete"><span>${m.id ? 'Modifier' : 'Nouveau'} ticket</span><button type="button" class="tk-fermer" data-tk-fermer aria-label="Fermer">×</button></p>
@@ -132,7 +134,7 @@ function panneau(toast) {
       <p class="bp-solde eco-m${sol < 0 ? ' negatif' : ''}">${b.euros(sol)}</p>
       <dl class="bp-mois">
         <div><dt>Rentré en ${esc(b.MOIS[new Date().getMonth()])}</dt><dd class="eco-m">${b.euros(s.entrees)}</dd></div>
-        <div><dt>Dépensé</dt><dd class="eco-m">${b.euros(s.depenses)}${bud ? ` <small>sur ${b.euros(bud, true)}</small>` : ''}</dd></div>
+        <div><dt>Dépensé</dt><dd class="eco-m">${b.euros(s.depenses)}${bud ? ` <small>dont ${b.euros(b.depenseBudgetee(d, s), true)} sur ${b.euros(bud, true)} de budget</small>` : ''}</dd></div>
         <div><dt>Dans la tirelire</dt><dd class="eco-m">${b.euros(b.tirelire(d))}</dd></div>
       </dl>
       ${fx.length ? `<p class="bp-note">${fx.length} prélèvement${fx.length > 1 ? 's' : ''} à passer ce mois.</p>` : ''}
