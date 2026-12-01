@@ -1,7 +1,21 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "date": "2026-12-01",
   "historique": [
+    {
+      "version": "1.3.2",
+      "date": "2026-12-01",
+      "titre": "Check-up : l’Économie remise d’aplomb",
+      "notes": [
+        "La prévision « si tu tiens ton budget » ne compte plus deux fois le loyer et les autres fixes à venir.",
+        "La jauge du tableau de bord compare au budget seulement ce qui a un budget.",
+        "Ouvrir un ticket de la tirelire dans le journal ne le change plus en dépense de Logement.",
+        "Échanger une archive entre le PC et le téléphone n’efface plus tes montants par les zéros de départ.",
+        "Le calendrier « Jours sans dépense » suit les mêmes règles que la série : les rentrées et les fixes ne comptent pas.",
+        "Sur téléphone, « À passer ce mois » et les tampons des budgets ne se chevauchent plus.",
+        "« Quoi de neuf » s’ouvre aussi hors connexion."
+      ]
+    },
     {
       "version": "1.3.1",
       "date": "2026-12-01",

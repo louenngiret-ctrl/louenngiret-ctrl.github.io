@@ -104,7 +104,8 @@ function vueMois(d) {
   const ecoules = auj.getDate() - debut + 1;
   const variables = st.mouvements.filter((m) => m.sens === 'depense' && m.categorie !== 'epargne' && !(m.source || '').startsWith('fixe:')).reduce((a, m) => a + m.cts, 0);
   let prevision = '';
-  if (courant && budTot) prevision = `Si tu tiens ton budget (encore ${E(Math.max(0, budTot - st.depenses))} à dépenser), il te restera environ <b>${E(resteAVivre - Math.max(0, budTot - st.depenses))}</b> à la fin du mois.`;
+  const encore = b.resteBudget(d, st, fx);
+  if (courant && budTot) prevision = `Si tu tiens ton budget (encore ${E(encore)} à dépenser), il te restera environ <b>${E(resteAVivre - encore)}</b> à la fin du mois.`;
   else if (courant && ecoules >= 7 && variables) { const pj = Math.round(variables / ecoules); prevision = `À ce rythme (${E(pj)} par jour), il te restera environ <b>${E(resteAVivre - pj * (jours - auj.getDate()))}</b> à la fin du mois.`; }
   const lignes = b.CATS.filter((c) => bud[c.id] || st.parCat[c.id]);
   const hist = b.historique(d, etat.mois);
@@ -141,8 +142,8 @@ function vueMois(d) {
       const r = st.parCat[c.id] || 0, cible = bud[c.id] || 0, s = b.statut(r, cible);
       return `<li class="st-${s}">${marque(c.id)}<span class="eco-j-nom">${esc(c.nom)}</span>
         <span class="eco-j-val">${E(r)}${cible ? ` <small>sur ${b.euros(cible, true)}</small>` : ''}</span>
-        <span class="eco-jauge" aria-hidden="true"><i style="width:${cible ? Math.min(100, (r / cible) * 100) : r ? 100 : 0}%;--c:${c.coul}"></i></span>
-        ${TAMPON[s] ? `<span class="eco-tampon t-${s}">${TAMPON[s]}</span>` : ''}</li>`;
+        <span class="eco-j-bas"><span class="eco-jauge" aria-hidden="true"><i style="width:${cible ? Math.min(100, (r / cible) * 100) : r ? 100 : 0}%;--c:${c.coul}"></i></span>
+        ${TAMPON[s] ? `<span class="eco-tampon t-${s}">${TAMPON[s]}</span>` : ''}</span></li>`;
     }).join('')}</ul>` : '<p class="petit">Pas encore de budget ni de dépense ce mois-ci.</p>'}
     <p class="eco-lien-bas"><a href="#/economie/outils#budgets">Régler mes budgets</a></p>
   </section>
@@ -465,7 +466,13 @@ export async function rendreEconomie(vue, { pied, toast, onglet = 'mois' }) {
     if (ds.agenda) {
       const d = await b.charger(); const x = [...d.fixes, ...d.lignes].find((y) => y.id === ds.agenda); if (!x) return;
       let date = x.echeance;
-      if (!date) { const auj = new Date(); let j = new Date(auj.getFullYear(), auj.getMonth(), x.jour || auj.getDate()); if (j < new Date(auj.getFullYear(), auj.getMonth(), auj.getDate())) j = new Date(auj.getFullYear(), auj.getMonth() + 1, x.jour || 1); date = b.jourISO(j); }
+      if (!date) {
+        // le jour du fixe, ramené au dernier jour du mois s'il n'existe pas (un 31 en novembre → le 30)
+        const auj = new Date(), le = (a, m) => new Date(a, m, Math.min(x.jour || auj.getDate(), new Date(a, m + 1, 0).getDate()));
+        let j = le(auj.getFullYear(), auj.getMonth());
+        if (j < new Date(auj.getFullYear(), auj.getMonth(), auj.getDate())) j = le(auj.getFullYear(), auj.getMonth() + 1);
+        date = b.jourISO(j);
+      }
       await store.ajouter({ malle: 'agenda', type: 'evenement', titre: x.cts ? `${x.titre} (${b.euros(x.cts)})` : x.titre, heure: '', date });
       toast(`Au calendrier le ${date.split('-').reverse().join('/')}`); return;
     }

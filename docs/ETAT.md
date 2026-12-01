@@ -1,4 +1,4 @@
-# État du projet (version 1.3.1, 1er décembre 2026)
+# État du projet (version 1.3.2, 1er décembre 2026)
 
 ## Marche aujourd'hui
 

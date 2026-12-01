@@ -31,7 +31,7 @@ export const CATS = [
 export const ENTREES = [
   { id: 'bourse', nom: 'Bourse' }, { id: 'apl', nom: 'APL' }, { id: 'job', nom: 'Job' }, { id: 'famille', nom: 'Famille' },
   { id: 'aide', nom: 'Aide' }, { id: 'vente', nom: 'Vente' }, { id: 'remboursement', nom: 'Remboursement' }, { id: 'autre-entree', nom: 'Autre' },
-];
+].map((c) => ({ coul: '#4d6b2e', ...c }));
 export const SOUS = {
   courses: ['Petit-déjeuner', 'Déjeuner', 'Dîner', 'Week-end', 'Boissons', 'Snacks', 'Produits ménagers', 'Produits hygiène', 'Congélateur', 'Frigo', 'Placard'],
   transports: ['Métro, bus, tram, RER', 'Ticket unitaire', 'Uber ou taxi', 'Vélo', 'Train', 'Autre'],
@@ -112,11 +112,16 @@ let cache = null;
 export async function charger(forcer = false) {
   if (cache && !forcer) return cache;
   let tous = await store.parMalle(MALLE).catch(() => []);
-  if (!(await store.lireMeta('economie.graine').catch(() => null))) {
-    const ici = new Set(tous.map((e) => e.id)), t = Date.now();
-    const neufs = GRAINE.filter((g) => !ici.has(g.id)).map((g) => ({ malle: MALLE, type: 'donnee', texte: '', etiquettes: [], liens: [], cree: t, modifie: t, ...g }));
-    if (neufs.length) await store.lot(neufs.map((obj) => ({ store: 'elements', op: 'put', obj })));
-    await store.ecrireMeta('economie.graine', 1);
+  const etape = (await store.lireMeta('economie.graine').catch(() => null)) || 0;
+  if (etape < 2) {
+    // Une graine porte « modifie: 0 » : lors d'un échange d'archives, la moindre vraie saisie de l'autre appareil
+    // passe devant (avant la 1.3.2, une graine plus récente écrasait les montants de Louenn par des zéros).
+    const ici = new Set(tous.map((e) => e.id)), t = Date.now(), ids = new Set(GRAINE.map((g) => g.id));
+    const neufs = etape < 1 ? GRAINE.filter((g) => !ici.has(g.id)).map((g) => ({ malle: MALLE, type: 'donnee', texte: '', etiquettes: [], liens: [], cree: t, modifie: 0, ...g })) : [];
+    const jamaisTouches = tous.filter((e) => ids.has(e.id) && e.modifie && e.modifie === e.cree).map((e) => ({ ...e, modifie: 0 }));
+    const ops = [...neufs, ...jamaisTouches].map((obj) => ({ store: 'elements', op: 'put', obj }));
+    if (ops.length) await store.lot(ops);
+    await store.ecrireMeta('economie.graine', 2);
     tous = await store.parMalle(MALLE).catch(() => []);
   }
   const r = tous.find((e) => e.genre === 'reglages') || { ...REGLAGES };
@@ -187,6 +192,20 @@ export function stats(d, m = moisISO()) {
   return { mois: m, entrees, depenses, reste: entrees - depenses, parCat, epargne, nb: du.length, mouvements: du };
 }
 export function budgetTotal(d) { return Object.values(d.reglages.budgets || {}).reduce((a, v) => a + (v || 0), 0); }
+/** Ce qui a été dépensé ce mois dans les catégories qui ont un budget (pour comparer à budgetTotal). */
+export function depenseBudgetee(d, st = stats(d)) {
+  const bud = d.reglages.budgets || {};
+  return Object.keys(bud).filter((c) => bud[c]).reduce((a, c) => a + (st.parCat[c] || 0), 0);
+}
+/** Ce qu'il reste à dépenser si Louenn tient ses budgets, catégorie par catégorie,
+ *  sans compter deux fois les fixes à venir (déjà retirés du reste à vivre). */
+export function resteBudget(d, st = stats(d), fx = fixesAPasser(d)) {
+  const bud = d.reglages.budgets || {};
+  return Object.keys(bud).filter((c) => bud[c]).reduce((a, c) => {
+    const aVenir = fx.filter((x) => x.sens === 'depense' && x.categorie === c).reduce((s, x) => s + x.cts, 0);
+    return a + Math.max(0, bud[c] - (st.parCat[c] || 0) - aVenir);
+  }, 0);
+}
 export function statut(reel, cible) {
   if (!cible) return reel ? 'libre' : 'vide';
   const p = reel / cible;
@@ -214,7 +233,8 @@ export function calendrierMois(d, m = moisISO()) {
   const [a, b] = m.split('-').map(Number);
   const n = new Date(a, b, 0).getDate();
   const par = {};
-  d.mouvements.filter((x) => (x.date || '').startsWith(m) && x.categorie !== 'epargne').forEach((x) => { const k = Number(x.date.slice(8, 10)); par[k] = (par[k] || 0) + signe(x); });
+  // comme joursSansDepense : seules les dépenses du quotidien comptent (ni rentrées, ni fixes, ni tirelire)
+  d.mouvements.filter((x) => (x.date || '').startsWith(m) && x.sens === 'depense' && x.categorie !== 'epargne' && !(x.source || '').startsWith('fixe:')).forEach((x) => { const k = Number(x.date.slice(8, 10)); par[k] = (par[k] || 0) + signe(x); });
   return { n, premier: (new Date(a, b - 1, 1).getDay() + 6) % 7, par };
 }
 export function historique(d, m = moisISO()) { return anneeScolaire(m).map((x) => stats(d, x)); }
