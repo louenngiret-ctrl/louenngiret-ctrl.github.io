@@ -7,6 +7,7 @@
 | 0.7.0 | 26/11/2026 | Décor : univers, fenêtres, horloges, calendriers, attaches, stickers, cabinet de curiosités, carte du jour. |
 | 0.8.0 | 26/11/2026 | Barre de navigation déplaçable (Accueil, Explorer, Rechercher, Paramètres, Tableau de bord). |
 | 0.9.0 | 26/11/2026 | My memories : grand menu façon jeu, six grandes pages, Ressources. |
+| 1.3.1 | 01/12/2026 | Économie : reste à vivre = solde moins les fixes à venir, bilan du mois, prévision corrigée, détail du solde, liasse qui ne cache plus les montants. |
 | 1.3.0 | 01/12/2026 | Économie : budget du mois, journal en tickets, fixes, postes (courses, CROUS, transports, laverie, santé, logement), tirelire, projets, papiers, outils ; étiquette du solde sur toutes les pages, tuile « Ma bourse ». |
 | 1.2.1 | 26/11/2026 | Confort d'écriture : barre d'outils au-dessus du clavier, coller plusieurs lignes, image en grand, raccourcis sur ordinateur. |
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |

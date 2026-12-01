@@ -95,24 +95,45 @@ function vueMois(d) {
   const courant = etat.mois === b.moisISO();
   const fx = courant ? b.fixesAPasser(d) : [];
   const auj = new Date(), jours = new Date(auj.getFullYear(), auj.getMonth() + 1, 0).getDate();
-  const parJour = st.depenses / Math.max(1, auj.getDate());
-  const restantFixes = fx.filter((x) => x.sens === 'depense').reduce((a, x) => a + x.cts, 0) - fx.filter((x) => x.sens === 'entree').reduce((a, x) => a + x.cts, 0);
-  const fin = b.solde(d) - restantFixes - Math.round(parJour * (jours - auj.getDate()));
+  const sol = b.solde(d), ds = b.detailSolde(d);
+  const aVenir = fx.filter((x) => x.sens === 'depense').reduce((a, x) => a + x.cts, 0) - fx.filter((x) => x.sens === 'entree').reduce((a, x) => a + x.cts, 0);
+  const resteAVivre = sol - aVenir;
+  // prévision : avec un budget, ce qu'il reste si Louenn le tient ; sans budget, le rythme, seulement après une semaine de tickets
+  const budTot = b.budgetTotal(d);
+  const debut = Math.max(1, d.reglages.departDate && d.reglages.departDate.startsWith(etat.mois) ? Number(d.reglages.departDate.slice(8, 10)) : 1);
+  const ecoules = auj.getDate() - debut + 1;
+  const variables = st.mouvements.filter((m) => m.sens === 'depense' && m.categorie !== 'epargne' && !(m.source || '').startsWith('fixe:')).reduce((a, m) => a + m.cts, 0);
+  let prevision = '';
+  if (courant && budTot) prevision = `Si tu tiens ton budget (encore ${E(Math.max(0, budTot - st.depenses))} à dépenser), il te restera environ <b>${E(resteAVivre - Math.max(0, budTot - st.depenses))}</b> à la fin du mois.`;
+  else if (courant && ecoules >= 7 && variables) { const pj = Math.round(variables / ecoules); prevision = `À ce rythme (${E(pj)} par jour), il te restera environ <b>${E(resteAVivre - pj * (jours - auj.getDate()))}</b> à la fin du mois.`; }
   const lignes = b.CATS.filter((c) => bud[c.id] || st.parCat[c.id]);
   const hist = b.historique(d, etat.mois);
   let cumul = 0; const ep = hist.map((h) => (cumul += h.epargne));
   return `${frise('frise-a1')}
   ${selecteurMois()}
+  <div class="eco-recu-l"><img class="eco-liasse" src="${IMG('liasse')}" alt="" aria-hidden="true">
   <section class="eco-recu" aria-label="Résumé du mois">
-    <img class="eco-liasse" src="${IMG('liasse')}" alt="" aria-hidden="true">
     <dl>
       <div><dt>Rentré</dt><dd>${E(st.entrees)}</dd></div>
       <div><dt>Dépensé</dt><dd>${E(st.depenses)}</dd></div>
-      <div class="total"><dt>Reste à vivre</dt><dd class="${st.reste < 0 ? 'negatif' : ''}">${E(st.reste)}</dd></div>
+      ${courant ? `<div class="total"><dt>Reste à vivre${aVenir ? '<small>ton solde moins les fixes à venir</small>' : '<small>ce que tu as sur le compte</small>'}</dt><dd class="${resteAVivre < 0 ? 'negatif' : ''}">${E(resteAVivre)}</dd></div>` : ''}
+      <div${courant ? '' : ' class="total"'}><dt>Bilan du mois<small>rentré moins dépensé</small></dt><dd class="${st.reste < 0 ? 'negatif' : ''}">${st.reste > 0 ? '+' : ''}${E(st.reste)}</dd></div>
       <div><dt>Mis de côté</dt><dd>${E(st.epargne)}</dd></div>
     </dl>
-    ${courant && d.mouvements.length ? `<p class="eco-prevision">À ce rythme (${E(parJour)} par jour), il te restera environ <b>${E(fin)}</b> à la fin du mois.</p>` : ''}
-  </section>
+    ${prevision ? `<p class="eco-prevision">${prevision}</p>` : ''}
+  </section></div>
+  ${courant ? `<details class="eco-carte eco-calcul"><summary>Comment ton solde est calculé</summary>
+    <dl>
+      <div><dt>Solde de départ${ds.depuis ? ` (le ${esc(ds.depuis.split('-').reverse().join('/'))})` : ''}</dt><dd>${E(ds.depart)}</dd></div>
+      <div><dt>+ rentrées (${ds.nbEntrees})</dt><dd>${E(ds.entrees)}</dd></div>
+      <div><dt>− dépenses (${ds.nbDepenses})</dt><dd>${E(ds.depenses)}</dd></div>
+      ${ds.tirelire ? `<div><dt>− mis dans la tirelire</dt><dd>${E(ds.tirelire)}</dd></div>` : ''}
+      <div class="total"><dt>= sur le compte</dt><dd>${E(sol)}</dd></div>
+    </dl>
+    ${ds.horsMois.length ? `<p class="petit">Dont ${ds.horsMois.length} ticket${ds.horsMois.length > 1 ? 's' : ''} d’un autre mois : ${ds.horsMois.slice(0, 6).map((m) => `${esc(m.titre)} (${esc(m.date.split('-').reverse().join('/'))}, ${m.sens === 'entree' ? '+' : '−'}${b.euros(m.cts)})`).join(', ')}. <a href="#/economie/journal">Voir le journal</a></p>` : ''}
+    ${ds.ignores ? `<p class="petit">${ds.ignores} ticket${ds.ignores > 1 ? 's' : ''} d’avant ton solde de départ ne compte${ds.ignores > 1 ? 'nt' : ''} pas.</p>` : ''}
+    <p class="petit"><a href="#/economie/outils">Changer mon solde de départ</a></p>
+  </details>` : ''}
   ${fx.length ? `<section class="eco-carte eco-apasser"><h3>À passer ce mois</h3><ul>${fx.map((x) => `<li>${marque(x.categorie)}<span>${esc(x.titre)} <small>le ${x.jour}</small></span><b>${x.sens === 'entree' ? '+' : '−'}${E(x.cts)}</b>
     <button type="button" class="eco-petit-btn" data-passer="${x.id}">C’est passé</button></li>`).join('')}</ul></section>` : ''}
   <section class="eco-carte eco-budgets"><h3>Budget par catégorie</h3>
