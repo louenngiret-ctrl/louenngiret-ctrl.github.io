@@ -1,11 +1,26 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.2.1';
+const VERSION = '1.3.0';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
 const LOURDS = 'grenier-lourds-3';
 const FICHIERS_LOURDS = [
+  // images de la page Économie (planches de Louenn, gravure de Grandville)
+  './assets/economie/baies.webp',
+  './assets/economie/chat-bouclier.webp',
+  './assets/economie/cigale-fourmi.webp',
+  './assets/economie/cochon.webp',
+  './assets/economie/frise-a1.webp',
+  './assets/economie/frise-b1.webp',
+  './assets/economie/lapin.webp',
+  './assets/economie/liasse.webp',
+  './assets/economie/lievre-harpe.webp',
+  './assets/economie/lion.webp',
+  './assets/economie/lune.webp',
+  './assets/economie/oeil.webp',
+  './assets/economie/phalene.webp',
+  './assets/economie/pilastre.webp',
   './malles/carnet/index.html', './malles/cours/suite/index.html',
   // décor de la Loge (images de Louenn découpées) : rarement modifié
   './assets/loge/assiette.webp',
@@ -495,6 +510,11 @@ const COQUILLE = [
   './noyau/outils.js',
   './noyau/accueil.js',
   './noyau/accueil.css',
+  './noyau/budget.js',
+  './noyau/economie.js',
+  './noyau/economie.css',
+  './noyau/bourse.js',
+  './noyau/bourse.css',
   './noyau/meteo.js',
   './noyau/decor.js',
   './noyau/decor.css',

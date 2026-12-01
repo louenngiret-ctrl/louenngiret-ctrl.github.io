@@ -49,6 +49,17 @@
       ]
     },
     {
+      "name": "Noter une dépense",
+      "short_name": "Dépense",
+      "url": "./#/economie/saisie",
+      "icons": [
+        {
+          "src": "assets/icons/grenier-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Boîte à trier",
       "short_name": "Boîte",
       "url": "./#/boite",

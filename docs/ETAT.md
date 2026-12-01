@@ -1,6 +1,8 @@
-# État du projet (version 1.2.1, 26 novembre 2026)
+# État du projet (version 1.3.0, 1er décembre 2026)
 
 ## Marche aujourd'hui
+
+- **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 
 - **Tableau de bord** (`#/`) : lucarne, horloge, éphéméride, calendrier, carte du jour, cabinet de curiosités, météo.
 - **Grand menu** (`#/accueil`) façon jeu, construit depuis l'arborescence ; grille sur mesure pour les six grandes

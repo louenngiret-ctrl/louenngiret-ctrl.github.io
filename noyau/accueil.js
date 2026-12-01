@@ -4,6 +4,7 @@ import * as store from './store.js';
 import * as meteo from './meteo.js';
 import * as decor from './decor.js';
 import * as cab from './curiosites.js';
+import * as bud from './budget.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -20,7 +21,7 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const WIDGETS = [
   ['lucarne', 'La lucarne (heure et ciel)'], ['horloge', 'L’horloge'], ['ephemeride', 'L’éphéméride'], ['meteo', 'La météo'],
-  ['carte', 'La carte du jour'], ['cabinet', 'Le cabinet de curiosités'], ['calendrier', 'Le calendrier'], ['priorites', 'Les priorités'], ['temps', 'Le temps qui passe'], ['courses', 'Les courses'],
+  ['carte', 'La carte du jour'], ['cabinet', 'Le cabinet de curiosités'], ['calendrier', 'Le calendrier'], ['priorites', 'Les priorités'], ['bourse', 'Ma bourse (le solde)'], ['temps', 'Le temps qui passe'], ['courses', 'Les courses'],
   ['armoire', 'L’armoire'], ['loge', 'La Loge'], ['boite', 'La Boîte à trier'], ['cours', 'Les cours'], ['musique', 'La musique'], ['devise', 'La devise'],
 ];
 export const widgetsCaches = () => lire('grenier.accueil.caches', []);
@@ -325,6 +326,17 @@ function tPriorites(liste) {
 }
 
 function carnet() { try { return JSON.parse(localStorage.getItem('carnet.state') || 'null'); } catch { return null; } }
+function tBourse(d) {
+  if (!d) return '';
+  const s = bud.solde(d), st = bud.stats(d), cible = bud.budgetTotal(d), tl = bud.tirelire(d);
+  const p = cible ? Math.min(100, Math.round((st.depenses / cible) * 100)) : 0;
+  return `<article class="tuile t-bourse${s < 0 ? ' negatif' : ''}" data-w="bourse" aria-label="Ma bourse"><span class="scotch" data-cle="bourse" aria-hidden="true"></span>
+    <a class="tb-billet" href="#/economie"><small>ma bourse</small><b class="eco-m">${bud.euros(s)}</b><img src="assets/economie/lune.webp" alt="" aria-hidden="true"></a>
+    <p class="tb-mois">${cap(MOIS[new Date().getMonth()])} : <span class="eco-m">−${bud.euros(st.depenses, true)}</span>${cible ? ` sur <span class="eco-m">${bud.euros(cible, true)}</span>` : ''}</p>
+    ${cible ? `<span class="tb-jauge" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}
+    <p class="tb-bas"><button type="button" class="tb-noter" data-eco-noter>Noter une dépense</button><a href="#/economie/tirelire" class="tb-tirelire">tirelire <span class="eco-m">${bud.euros(tl, true)}</span></a></p>
+  </article>`;
+}
 function tCourses(s) {
   const cats = new Map((s?.cats || []).map((c) => [c.id, c.kind]));
   const items = s?.items || [];
@@ -413,6 +425,7 @@ export async function rendreAccueil(vue, ctx) {
     store.parMalle('boite').catch(() => []), store.parMalle('loge').catch(() => []), store.parMalle('agenda').catch(() => []),
     store.lireMeta('accueil.priorites').catch(() => null), store.lireMeta('loge.routine').catch(() => null), cab.jour().catch(() => null),
   ]);
+  const budget = await bud.charger().catch(() => null);
   const m = meteo.releve();
   const s = carnet();
   const d = decor.lireDecor();
@@ -422,13 +435,13 @@ export async function rendreAccueil(vue, ctx) {
   const tuiles = {
     lucarne: () => tLucarne(now, m), horloge: () => tHorloge(now), ephemeride: () => tEphemeride(now, m, evAuj), meteo: () => tMeteo(m),
     calendrier: () => tCalendrier(agenda), priorites: () => tPriorites(prio || []), temps: () => tTemps(now),
-    courses: () => tCourses(s), armoire: () => tArmoire(s), loge: () => tLoge(loge, routine), boite: () => tBoite(boite),
+    bourse: () => tBourse(budget), courses: () => tCourses(s), armoire: () => tArmoire(s), loge: () => tLoge(loge, routine), boite: () => tBoite(boite),
     cours: () => tCours(), musique: () => tMusique(), devise: () => tDevise(), carte: () => cab.tCarte(e), cabinet: () => cab.tCabinet(e),
   };
   // L'Accueil : la page d'arrivée (fenêtre, carte et trésor du jour, malles). Le Tableau de bord : toutes les tuiles.
   const accueil = ctx.mode === 'accueil';
   const tete = accueil ? ['lucarne'] : ['lucarne', 'ephemeride', 'horloge'];
-  const corps = accueil ? ['carte', 'cabinet', 'devise'] : ['meteo', 'carte', 'priorites', 'devise', 'cabinet', 'cours', 'calendrier', 'courses', 'armoire', 'temps', 'loge', 'boite', 'musique'];
+  const corps = accueil ? ['carte', 'cabinet', 'devise'] : ['meteo', 'bourse', 'carte', 'priorites', 'devise', 'cabinet', 'cours', 'calendrier', 'courses', 'armoire', 'temps', 'loge', 'boite', 'musique'];
   vue.innerHTML = `<section class="accueil-bento${accueil ? ' page-accueil' : ''}" aria-label="${accueil ? 'Accueil' : 'Tableau de bord'}">
     <h1 class="sr">${accueil ? 'Accueil' : 'Tableau de bord'}</h1>
     ${d.fanions ? guirlande() : ''}
@@ -484,6 +497,7 @@ function rafraichirMeteo(vue, m, agenda) {
 function brancher(vue, ctx) {
   const redessiner = () => rendreAccueil(vue, ctx);
   vue.onclick = async (e) => {
+    if (e.target.closest('[data-eco-noter]')) { const { ouvrirSaisie } = await import('./bourse.js'); ouvrirSaisie({ toast: ctx.toast, fin: () => { const t = $('[data-w="bourse"]', vue); if (t) bud.charger().then((d2) => { t.outerHTML = tBourse(d2); }); } }); return; }
     const t = e.target;
     if (t.closest('[data-vue-suivante]')) {
       const v = decor.suivant('vue'); remplacer(vue, 'lucarne', tLucarne(new Date(), meteo.releve()));

@@ -33,7 +33,11 @@ export function urlPhoto(blob) { const u = URL.createObjectURL(blob); urls.push(
 export function libererPhotos() { while (urls.length) URL.revokeObjectURL(urls.pop()); }
 
 // Ambiance et décor choisis dans le Grenier (même réglage partout : univers, attaches, stickers).
-export function appliquerAmbiance() { brancherDecor(); }
+export function appliquerAmbiance() {
+  brancherDecor();
+  // l'étiquette « ma bourse » (solde) pend aussi sur les pages des malles
+  import('./bourse.js').then((m) => m.installerBourse(toast)).catch(() => {});
+}
 
 export const JOUR = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
 export const aujourdhui = () => new Date().toISOString().slice(0, 10);
