@@ -1,15 +1,41 @@
 {
-  "version": "1.4.2",
+  "version": "1.6.1",
   "date": "2026-12-02",
   "historique": [
     {
-      "version": "1.4.2",
+      "version": "1.6.1",
       "date": "2026-12-02",
       "titre": "Finitions : tableau de bord et Économie",
       "notes": [
         "Au téléphone, la tuile « Ma bourse » du tableau de bord ne cogne plus la somme contre la lune.",
         "Tirelire : le calendrier des jours sans dépense attend ton premier ticket avant de se colorer, comme le compteur.",
         "Papiers : « avant le » reste sur une ligne à côté de sa date."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-02",
+      "titre": "Humeurs, santé et routine",
+      "notes": [
+        "Piste d’humeurs : ton mois en couleurs. Touche un jour pour le colorier, même après coup, et vois le bilan du mois.",
+        "L’humeur d’aujourd’hui est la même que dans Mon cerveau, et la page s’ouvre depuis l’Humeur du jour.",
+        "Santé : ton carnet. Les traitements en cours à cocher chaque jour, et des notes datées (symptôme, soin, consultation, mesure).",
+        "Routine : le matin et le soir, des étapes à cocher. Tout se décoche tout seul le lendemain.",
+        "Mon cerveau compte ta routine du jour, et Rechercher trouve tes notes de santé et tes étapes."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-02",
+      "titre": "Organisation : les vraies pages",
+      "notes": [
+        "To do list : un post-it pour ajouter vite une chose à faire, le compte de ce qui reste, et les cases à cocher oubliées dans tes autres pages.",
+        "Rendez-vous : ton carnet, ce qui arrive et ce qui est passé, avec le lieu. Ce sont les mêmes que dans le calendrier du tableau de bord.",
+        "Habitudes : une carte de pointage. Un appui sur le jour pour le poinçonner, et le nombre de jours d’affilée.",
+        "Emploi du temps : ta semaine type. Au téléphone, un jour à la fois ; sur PC, toute la semaine. Le créneau en cours est marqué.",
+        "Objectifs : une fiche par objectif, ses étapes à cocher et une jauge, avec une date si tu veux.",
+        "Tes notes restent sous chaque outil, rien n’a bougé.",
+        "Mon cerveau : le Résumé vivant montre ta journée (créneaux du jour, habitudes pointées), et Rechercher trouve habitudes, créneaux et objectifs."
       ]
     },
     {

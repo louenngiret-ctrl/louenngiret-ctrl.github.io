@@ -13,7 +13,9 @@
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |
 | 1.1.0 | 26/11/2026 | Dossiers épinglés (fichiers de l’appareil dans My memories), échange entre appareils par fusion d’archive, sans serveur. |
 | 1.0.0 | 26/11/2026 | Arborescence administrable, fichiers dans les pages, apps intégrables isolées, sauvegarde complète, points de restauration, corbeille, documentation d'architecture. |
-| 1.4.2 | 02/12/2026 | Finitions : tuile « Ma bourse » étroite, calendrier de la tirelire neutre avant le premier ticket, « avant le » des Papiers. |
+| 1.6.1 | 02/12/2026 | Finitions : tuile « Ma bourse » étroite, calendrier de la tirelire neutre avant le premier ticket, « avant le » des Papiers. |
+| 1.6.0 | 02/12/2026 | Personnel et quotidien : Piste d’humeurs (mois en couleurs, jours coloriés après coup), Santé (traitements en cours, notes datées), Routine (matin et soir, cases remises à zéro chaque jour). |
+| 1.5.0 | 02/12/2026 | Organisation : vrais outils pour To do list, Rendez-vous, Habitudes, Emploi du temps et Objectifs, au-dessus des notes de leur page ; reliés à Mon cerveau et à Rechercher. |
 | 1.4.1 | 02/12/2026 | Finitions : cerveau visible au-dessus de la fiche au téléphone, page sans bande vide, 30 images par seconde au repos sur téléphone, arrêt propre de WebGL, plus de « −0,00 € », lien « Régler mes budgets », titres longs sur deux lignes. |
 | 1.4.0 | 02/12/2026 | Mon cerveau : cerveau 3D manipulable, fond génératif, résumé vivant, fil des liens, recherche, souvenirs, raccourcis selon l'appareil, humeur du jour. |
 | 1.3.2 | 01/12/2026 | Check-up : prévision du budget sans double compte des fixes, tickets de tirelire qui gardent leur catégorie, graines de l’Économie qui n’écrasent plus les vrais montants lors d’un échange d’archives, affichage 360 px, « Quoi de neuf » hors connexion. |

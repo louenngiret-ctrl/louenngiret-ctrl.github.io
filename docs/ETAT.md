@@ -1,4 +1,4 @@
-# État du projet (version 1.4.2, 2 décembre 2026)
+# État du projet (version 1.6.1, 2 décembre 2026)
 
 ## Marche aujourd'hui
 
@@ -9,8 +9,18 @@
   (même jour ou même mot peu courant entre Journal, dépenses, rendez-vous, notes), Recherche (celle de la barre),
   Ce que mon cerveau retient (trois souvenirs anciens, le même tirage toute la journée), Raccourcis (photo, dictée,
   écrire, dépense sur téléphone ; vue d'ensemble sur PC), Humeur du jour (élément `donnee` genre `humeur`, id
-  `humeur-AAAA-MM-JJ`, malle `personnel/humeurs`). Pas d'Emploi du temps structuré pour l'instant : la page reste en blocs,
-  donc rien n'est inventé à partir d'elle. Sur téléphone (1.4.1) : sans anticrénelage, 30 images par seconde quand on ne le touche pas, cerveau remonté au-dessus de la fiche ; tout WebGL est rendu dès qu'on quitte la page, même pendant le chargement.
+  `humeur-AAAA-MM-JJ`, malle `personnel/humeurs`). Depuis la 1.5.0, le Résumé vivant montre aussi les créneaux du jour (Emploi du temps) et les habitudes pointées. Sur téléphone (1.4.1) : sans anticrénelage, 30 images par seconde quand on ne le touche pas, cerveau remonté au-dessus de la fiche ; tout WebGL est rendu dès qu'on quitte la page, même pendant le chargement.
+
+- **Organisation** (1.5.0, `noyau/organisation.js`, `outils-pages.css`) : chaque page a son outil au-dessus de ses notes (D19).
+  To do list (post-it : ajouter une case, compte de ce qui reste, cases à cocher des autres pages), Rendez-vous (carnet
+  à venir et passés, mêmes données que le calendrier du tableau de bord, avec le lieu), Habitudes (carte de pointage des
+  sept derniers jours, jours d'affilée), Emploi du temps (semaine type : un jour à la fois au téléphone, les sept colonnes
+  sur PC, créneau en cours marqué), Objectifs (fiches avec étapes à cocher et jauge, date visée).
+
+- **Personnel et quotidien** (1.6.0, `noyau/quotidien.js`) : Piste d'humeurs (le mois en couleurs, un jour passé se
+  colorie après coup, bilan du mois ; mêmes éléments `humeur-AAAA-MM-JJ` que l'Humeur du jour), Santé (traitements en
+  cours avec « pris aujourd'hui », notes datées : symptôme, soin, consultation, mesure), Routine (matin et soir, cases
+  du jour). Le Résumé vivant compte la routine du jour ; Rechercher trouve traitements, notes de santé et étapes.
 
 - **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 
