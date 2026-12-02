@@ -228,7 +228,7 @@
 .eco-papiers li.st-bloque > p:first-child .eco-champ { color: var(--accent); }
 .eco-p-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0; font-size: 14px; }
 .eco-p-ligne select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 15px "Special Elite", monospace; color: inherit; }
-.eco-p-ligne label { display: flex; align-items: center; gap: 6px; }
+.eco-p-ligne label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .eco-p-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: 0; }
 
 /* ---------- Outils ---------- */

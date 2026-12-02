@@ -1,7 +1,17 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.4.2",
+      "date": "2026-12-02",
+      "titre": "Finitions : tableau de bord et Économie",
+      "notes": [
+        "Au téléphone, la tuile « Ma bourse » du tableau de bord ne cogne plus la somme contre la lune.",
+        "Tirelire : le calendrier des jours sans dépense attend ton premier ticket avant de se colorer, comme le compteur.",
+        "Papiers : « avant le » reste sur une ligne à côté de sa date."
+      ]
+    },
     {
       "version": "1.4.1",
       "date": "2026-12-02",

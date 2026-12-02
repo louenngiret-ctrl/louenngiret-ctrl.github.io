@@ -290,7 +290,7 @@ function vueTirelire(d) {
   </section>
   <section class="eco-carte"><h3>Jours sans dépense</h3>
     <p class="eco-serie"><b>${n}</b> ${n > 1 ? 'jours d’affilée' : 'jour'}</p>
-    <div class="eco-cal" aria-label="Ce mois : jours avec et sans dépense">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((j) => `<span class="tete">${j}</span>`).join('')}${'<span></span>'.repeat(cal.premier)}${Array.from({ length: cal.n }, (_, i) => { const v = cal.par[i + 1]; const futur = i + 1 > new Date().getDate(); return `<span class="${futur ? 'futur' : v < 0 ? 'depense' : 'sage'}">${i + 1}</span>`; }).join('')}</div>
+    <div class="eco-cal" aria-label="Ce mois : jours avec et sans dépense">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((j) => `<span class="tete">${j}</span>`).join('')}${'<span></span>'.repeat(cal.premier)}${Array.from({ length: cal.n }, (_, i) => { const v = cal.par[i + 1]; const futur = i + 1 > new Date().getDate() || !d.mouvements.length; return `<span class="${futur ? 'futur' : v < 0 ? 'depense' : 'sage'}">${i + 1}</span>`; }).join('')}</div>${d.mouvements.length ? '' : '<p class="petit">Le calendrier se colore dès ton premier ticket.</p>'}
   </section>
   <section class="eco-carte"><h3>Mes tampons</h3><ul class="eco-tampons">${tampons(d).map(([nom, ok]) => `<li class="${ok ? 'gagne' : ''}"><span>${esc(nom)}</span></li>`).join('')}</ul></section>
   <figure class="eco-fable"><img src="${IMG('cigale-fourmi')}" alt="La cigale et la fourmi, gravure de Grandville" loading="lazy">
