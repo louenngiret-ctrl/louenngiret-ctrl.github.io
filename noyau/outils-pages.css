@@ -3,14 +3,14 @@
    un planning quadrillé (Emploi du temps), des fiches bristol (Objectifs). Préfixe « pm- ». */
 .pm-zone { min-width: 0; }
 .pm-notes-titre { margin: 8px 4px -4px; font-family: "Permanent Marker", cursive; font-size: 20px; font-weight: 400; color: var(--encre); transform: rotate(-1deg); }
-[data-amb="nuit"] .pm-notes-titre, .mm-page .pm-notes-titre { color: var(--e, var(--encre)); text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+
 
 .pm-objet {
   position: relative; margin: 0; padding: 22px 16px 16px; border-radius: 3px; min-width: 0;
   background: var(--papier); color: var(--encre); box-shadow: var(--ombre);
 }
 .pm-objet h2, .pm-titre-seul { margin: 0 0 10px; font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 24px; line-height: 1.15; }
-.pm-titre-seul { color: var(--e, var(--encre)); transform: rotate(-1deg); margin-left: 4px; }
+.pm-titre-seul { color: var(--encre); transform: rotate(-1deg); margin-left: 4px; }
 .pm-objet h3 { font-family: "Special Elite", monospace; font-weight: 400; }
 .pm-vide { margin: 6px 0 12px; font-family: "Patrick Hand", cursive; font-size: 18px; color: var(--encre-douce); }
 .pm-note { margin: 10px 0 0; font-size: 14px; }
@@ -181,3 +181,77 @@
 .pm-sous { margin: 18px 0 4px; font-size: 16px; padding-top: 12px; border-top: 1.5px dashed var(--encre-douce); }
 .pm-postit, .pm-fiche { color-scheme: light; }
 .pm-fiche input::placeholder { color: #7a6650; }
+
+/* ---------- Piste d'humeurs : le nuancier du mois ---------- */
+.pm-mois-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 6px; }
+.pm-mois-nav b { font: 17px "Special Elite", monospace; font-weight: 400; text-transform: capitalize; }
+.pm-mois-nav .pm-petit-btn:disabled { opacity: .35; cursor: default; }
+.pm-mois { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.pm-jsem { text-align: center; font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-pastille {
+  position: relative; aspect-ratio: 1; min-height: 40px; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--encre) 30%, transparent);
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: transparent; color: var(--encre-douce);
+  font: 13px "Special Elite", monospace; cursor: pointer; transform: rotate(var(--t, 0deg));
+}
+.pm-pastille.teinte { border: 0; background: var(--c); color: #1c120b; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+.pm-pastille.pm-auj { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pm-pastille[aria-pressed="true"] { transform: rotate(var(--t, 0deg)) scale(1.12); box-shadow: 0 0 0 3px var(--papier), 0 0 0 5px var(--encre); z-index: 1; }
+.pm-pastille:disabled { opacity: .3; cursor: default; }
+.pm-bilan { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 4px; font-size: 14px; }
+.pm-bilan span { display: inline-flex; align-items: center; gap: 5px; }
+.pm-bilan i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.pm-choix-humeur { margin-top: 12px; border-top: 1.5px dashed var(--encre-douce); padding-top: 10px; }
+.pm-choix-humeur fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.pm-choix-humeur legend { padding: 0; margin-bottom: 6px; font: 16px "Special Elite", monospace; }
+.pm-encres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.pm-encres label { position: relative; cursor: pointer; }
+.pm-encres input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.pm-encres span { display: grid; place-items: center; min-height: 44px; padding: 2px 4px; border-radius: 6px; background: var(--c); color: #1c120b; font: 17px/1.05 "Patrick Hand", cursive; text-align: center; border: 2px solid transparent; }
+.pm-encres input:checked + span { border-color: var(--encre); box-shadow: 0 0 0 2px var(--papier) inset; transform: rotate(-2deg); }
+.pm-encres input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pm-mot { display: grid; gap: 2px; margin: 10px 0; }
+.pm-mot > span { font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+@media (min-width: 640px) { .pm-pastille { min-height: 52px; } .pm-mois { gap: 6px; } }
+
+/* ---------- Santé : le carnet ---------- */
+.pm-carnet-sante { border-left: 10px solid #6f8f8a; }
+.pm-carnet-sante h2::after { content: "+"; display: inline-block; margin-left: 10px; color: var(--accent); transform: rotate(8deg); }
+.pm-prive { margin: -6px 0 6px; }
+.pm-sous-haut { border-top: 0; padding-top: 0; margin-top: 10px; }
+.pm-traitement { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; border-bottom: 1px dashed var(--papier-ligne); }
+.pm-traitement label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; min-width: 0; }
+.pm-traitement label span { display: grid; min-width: 0; }
+.pm-traitement b { font: 19px/1.15 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-traitement small { font-size: 13px; color: var(--encre-douce); }
+.pm-pris { grid-column: 1; grid-row: 2; margin: -6px 0 6px 32px; font: 13px "Special Elite", monospace; color: #4f7a3c; }
+[data-amb="nuit"] .pm-pris { color: #9fca86; }
+.pm-pris:empty { display: none; }
+.pm-traitement .pm-petit-btn { grid-column: 2; grid-row: 1; }
+.pm-notes-sante li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px dashed var(--papier-ligne); padding: 4px 0; }
+.pm-quoi .pm-ligne-sorte { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-bottom: 2px; }
+.pm-sorte { display: inline-block; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 3px; font: 13px "Special Elite", monospace; transform: rotate(-2deg); color: #6f8f8a; }
+.pm-sorte-symptome { color: var(--accent); }
+.pm-sorte-medecin { color: #7d4f7e; }
+[data-amb="nuit"] .pm-sorte-medecin { color: #c99bd0; }
+.pm-carnet-sante .pm-form { margin-bottom: 8px; }
+.pm-carnet-sante .pm-form .btn-sobre { grid-column: 1 / -1; justify-self: start; }
+
+/* ---------- Routine : deux étiquettes, le matin et le soir ---------- */
+.pm-routine { display: grid; gap: 16px; }
+.pm-etiquette-routine { transform: rotate(var(--r, 0deg)); }
+.pm-matin { background: #fbefc9; color: #2a1a0c; color-scheme: light; }
+.pm-soir { background: #2f3447; color: #f1ead8; color-scheme: dark; }
+.pm-soir .pm-tampon { color: #f2a59e; border-color: #f2a59e; background: transparent; }
+.pm-soir .btn-sobre { color: #f1ead8; border-color: rgba(241,234,216,.6); }
+.pm-soir .pm-petit-btn, .pm-soir .pm-vide { color: #cfc7b4; }
+.pm-matin .pm-petit-btn, .pm-matin .pm-vide { color: #5a4630; }
+.pm-matin .btn-sobre { color: #2a1a0c; border-color: #8c775c; }
+.pm-routine .pm-etapes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.pm-routine .pm-etapes input:checked + span { text-decoration: line-through; opacity: .7; }
+.pm-matin input:not([type="checkbox"]) { color: #2a1a0c; background: rgba(255,255,255,.4) !important; border-bottom-color: #8c775c !important; }
+.pm-soir input:not([type="checkbox"]) { color: #f1ead8; background: rgba(255,255,255,.06) !important; border-bottom-color: rgba(241,234,216,.5) !important; }
+.pm-soir input::placeholder { color: #b9b1a0; }
+.pm-matin input::placeholder { color: #7a6650; }
+.pm-note-seule { color: var(--encre); margin-left: 4px; }
+@media (min-width: 700px) { .pm-routine { grid-template-columns: 1fr 1fr; align-items: start; } }

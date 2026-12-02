@@ -24,7 +24,7 @@ const coupe = (t, n = 110) => { const s = String(t || '').replace(/\s+/g, ' ').t
 const ilYa = (t) => { const j = Math.round((Date.now() - t) / 864e5); return j <= 0 ? 'aujourd’hui' : j === 1 ? 'hier' : j < 60 ? `il y a ${j} jours` : j < 730 ? `il y a ${Math.round(j / 30)} mois` : `il y a ${Math.round(j / 365)} ans`; };
 
 const JOURNAL = 'personnel/journal', AFAIRE = 'organisation/a-faire', HUMEURS = 'personnel/humeurs';
-const RDV = 'organisation/rendez-vous', EDT = 'organisation/emploi-du-temps', HABITUDES = 'organisation/habitudes';
+const RDV = 'organisation/rendez-vous', EDT = 'organisation/emploi-du-temps', HABITUDES = 'organisation/habitudes', ROUTINE = 'quotidien/routine';
 
 export const FONCTIONS = {
   frontal: { nom: 'Résumé vivant', region: 'lobe frontal', role: 'Là où on prévoit : ta journée en un coup d’œil.' },
@@ -60,7 +60,8 @@ async function lireDonnees() {
   const js = ((new Date().getDay() + 6) % 7) + 1;
   const creneaux = par(EDT).filter((e) => e.genre === 'creneau' && e.jour === js).sort((a, b) => String(a.debut).localeCompare(String(b.debut)));
   const habitudes = par(HABITUDES).filter((e) => e.genre === 'habitude');
-  return { tout, journal, entrees, cases, prio: Array.isArray(prio) ? prio.filter((p) => !p.fait) : [], humeurs, agenda, budget, creneaux, habitudes };
+  const routine = par(ROUTINE).filter((e) => e.genre === 'etape-routine');
+  return { tout, journal, entrees, cases, prio: Array.isArray(prio) ? prio.filter((p) => !p.fait) : [], humeurs, agenda, budget, creneaux, habitudes, routine };
 }
 const lienPage = (id) => { const n = arbre.noeud(id); return n && !n.corbeille ? arbre.lienDe(n) : null; };
 const nomPage = (malle) => arbre.pageDe(malle)?.nom || '';
@@ -92,9 +93,10 @@ function vueResume(d) {
     ${prochain ? `<p class="cv-gros">${esc(coupe(prochain.titre, 80))}</p><p class="cv-petit">${prochain.date === auj ? 'aujourd’hui' : esc(dateLisible(prochain.date))}${prochain.heure ? `, ${esc(prochain.heure)}` : ''}</p>`
       : '<p class="cv-vide">Rien de prévu dans le calendrier.</p>'}
     <a class="cv-lien" href="${esc(lienPage(RDV) || '#/')}">Ouvrir les rendez-vous</a></article>
-  ${d.creneaux.length || d.habitudes.length ? `<article class="cv-carte"><h3>Aujourd’hui</h3>
+  ${d.creneaux.length || d.habitudes.length || d.routine.length ? `<article class="cv-carte"><h3>Aujourd’hui</h3>
     ${d.creneaux.length ? `<ul class="cv-entrees">${d.creneaux.slice(0, 4).map((c) => `<li><span class="cv-date">${esc(c.debut)}${c.fin ? ` à ${esc(c.fin)}` : ''}</span><span>${esc(coupe(c.titre, 60))}</span></li>`).join('')}</ul>` : ''}
     ${d.habitudes.length ? `<p class="cv-petit">${(() => { const k = d.habitudes.filter((h) => (h.faits || []).includes(auj)).length; return `${k} habitude${k > 1 ? 's' : ''} pointée${k > 1 ? 's' : ''} sur ${d.habitudes.length}`; })()}</p>` : ''}
+    ${d.routine.length ? `<p class="cv-petit">routine : ${d.routine.filter((x) => (x.faits || []).includes(auj)).length} étape${d.routine.length > 1 ? 's' : ''} faite${d.routine.length > 1 ? 's' : ''} sur ${d.routine.length}</p>` : ''}
     ${lienPage(EDT) && d.creneaux.length ? `<a class="cv-lien" href="${esc(lienPage(EDT))}">Ouvrir l’emploi du temps</a>` : lienPage(HABITUDES) ? `<a class="cv-lien" href="${esc(lienPage(HABITUDES))}">Pointer mes habitudes</a>` : ''}</article>` : ''}`;
 }
 
@@ -232,7 +234,7 @@ function vueHumeur(d) {
   </form>
   <h3 class="cv-sous">Les trois dernières semaines</h3>
   <ol class="cv-piste">${jours.map((j) => { const x = parDate.get(j), hu = x && humeur(x.humeur); return `<li style="--c:${hu ? hu[2] : 'transparent'}" title="${esc(dateLisible(j))}${hu ? ` : ${esc(hu[1])}${x.texte ? `, ${esc(x.texte)}` : ''}` : ''}"><span class="sr">${esc(dateLisible(j))} : ${hu ? esc(hu[1]) : 'rien de noté'}</span></li>`; }).join('')}</ol>
-  <p class="cv-petit">Ton humeur colore le fond de cette page, et sa pastille s’affiche à côté du jour dans le Résumé du Journal. Elle est rangée dans « Piste d’humeurs ».</p>`;
+  <p class="cv-petit">Ton humeur colore le fond de cette page, et sa pastille s’affiche à côté du jour dans le Résumé du Journal. Elle est rangée dans ${lienPage(HUMEURS) ? `<a href="${esc(lienPage(HUMEURS))}">Piste d’humeurs</a>, avec tout ton mois en couleurs` : '« Piste d’humeurs »'}.</p>`;
 }
 async function garderHumeur(id, mot) {
   const auj = jour(), maintenant = Date.now(), cle = `humeur-${auj}`;
