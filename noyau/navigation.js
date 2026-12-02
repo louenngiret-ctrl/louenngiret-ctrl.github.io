@@ -61,6 +61,7 @@ function vueExplorer() {
 /* ---------- Rechercher : dans toutes les malles, sur l'appareil ---------- */
 const CHAMPS = ['titre', 'nom', 'name', 'title', 'label', 'texte', 'text', 'marque', 'categorie'];
 const libelle = (o) => { for (const k of CHAMPS) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim(); return ''; };
+const dateFr = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return a ? new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 async function sources() {
   const l = [];
@@ -71,6 +72,8 @@ async function sources() {
   const els = await store.tout().catch(() => []);
   els.forEach((e) => {
     const t = libelle(e); if (!t) return;
+    if (e.type === 'donnee' && e.genre === 'humeur') { l.push({ t: `${t}${e.texte ? `, ${e.texte}` : ''}`, ou: `Piste d’humeurs, ${dateFr(e.date)}`, lien: '#/cerveau' }); return; }
+    if (e.malle === 'agenda') { l.push({ t, ou: `Rendez-vous, ${dateFr(e.date)}${e.heure ? ` à ${e.heure}` : ''}`, lien: '#/' }); return; }
     if (e.type === 'donnee') { if (e.malle === 'economie' && e.genre === 'mouvement') l.push({ t: `${t} (${((e.cts || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })})`, ou: `Économie, ${e.date || ''}`, lien: '#/economie/journal' }); return; }
     const p = arbre.pageDe(e.malle);
     l.push({ t, ou: p.nom, lien: p.lien });
@@ -86,6 +89,12 @@ async function sources() {
   return l;
 }
 let cache = null;
+/** Cherche dans tout My memories (utilisé aussi par la page « Mon cerveau »). */
+export async function chercherPartout(q) {
+  const p = plat(q.trim());
+  if (!p) return [];
+  return (await sources()).filter((x) => plat(x.t).includes(p) || plat(x.ou).includes(p)).slice(0, 40);
+}
 async function chercher(q) {
   const p = plat(q.trim());
   const res = $('#rail-resultats');
@@ -142,7 +151,7 @@ function majOnglets() {
   const route = location.hash.replace(/^#\/?/, '').split('/')[0];
   document.querySelectorAll('.rail-onglet').forEach((b) => {
     if (b.dataset.panneau) { b.setAttribute('aria-expanded', String(ouvert === b.dataset.panneau)); b.classList.toggle('actif', ouvert === b.dataset.panneau); return; }
-    const ici = !ouvert && (b.dataset.route === 'accueil' ? ['accueil', 's', 'ressources'].includes(route) : route === '');
+    const ici = !ouvert && (b.dataset.route === 'accueil' ? ['accueil', 's', 'ressources'].includes(route) : b.dataset.route === 'cerveau' ? route === 'cerveau' : route === '');
     b.classList.toggle('actif', ici);
     if (ici) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -190,6 +199,7 @@ const ICONES = {
   explorer: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6"/><path d="M8 14h8M8 17h5"/>',
   recherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',
   parametres: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  cerveau: '<path d="M12 4.5c-1.2-1.3-3.6-1.4-4.8 0-1.8-.2-3.2 1.4-2.8 3.1-1.6.8-2 2.9-.8 4.2-.8 1.4-.1 3.3 1.5 3.7.2 1.8 2.1 2.8 3.7 2.2.9 1.2 2.4 1.4 3.2.3V4.5z"/><path d="M12 4.5c1.2-1.3 3.6-1.4 4.8 0 1.8-.2 3.2 1.4 2.8 3.1 1.6.8 2 2.9.8 4.2.8 1.4.1 3.3-1.5 3.7-.2 1.8-2.1 2.8-3.7 2.2-.9 1.2-2.4 1.4-3.2.3"/><path d="M8.5 9.5c1 .2 1.6 1 1.6 2M15.5 9.5c-1 .2-1.6 1-1.6 2M8 14.5c.9-.6 2-.5 2.6.2M16 14.5c-.9-.6-2-.5-2.6.2"/>',
   tableau: '<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',
 };
 const ico = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
@@ -204,6 +214,7 @@ export function installerNavigation() {
     <button type="button" class="rail-onglet" data-panneau="recherche" aria-controls="panneau" aria-expanded="false">${ico('recherche')}<span class="nom-long">Rechercher</span><span class="nom-court" aria-hidden="true">Chercher</span></button>
     <button type="button" class="rail-onglet" data-panneau="parametres" aria-controls="panneau" aria-expanded="false">${ico('parametres')}<span class="nom-long">Paramètres</span><span class="nom-court" aria-hidden="true">Réglages</span></button>
     <span class="rail-espace" aria-hidden="true"></span>
+    <a class="rail-onglet" data-route="cerveau" href="#/cerveau">${ico('cerveau')}<span class="nom-long">Mon cerveau</span><span class="nom-court" aria-hidden="true">Cerveau</span></a>
     <a class="rail-onglet" data-route="tableau" href="#/">${ico('tableau')}<span class="nom-long">Tableau de bord</span><span class="nom-court" aria-hidden="true">Tableau</span></a>`;
   const pan = document.createElement('aside');
   pan.id = 'panneau'; pan.className = 'panneau'; pan.hidden = true; pan.setAttribute('aria-labelledby', 'panneau-titre');

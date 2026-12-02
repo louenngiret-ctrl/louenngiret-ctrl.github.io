@@ -1,6 +1,16 @@
-# État du projet (version 1.3.2, 1er décembre 2026)
+# État du projet (version 1.4.0, 2 décembre 2026)
 
 ## Marche aujourd'hui
+
+- **Mon cerveau** (`#/cerveau`, onglet de la barre à côté du tableau de bord ; `noyau/cerveau.js`, `cerveau-3d.js`,
+  `fond-cerveau.js`, `cerveau.css`) : cerveau 3D (three.js, modèle NIH « Full brain » allégé dans `assets/cerveau/`) qu'on
+  tourne, zoome et touche, sur un fond génératif WebGL (six esthétiques qui se relaient en fondu, palette et graine au
+  hasard). Six régions = six fonctions : Résumé vivant (Journal, To do list, solde, prochain rendez-vous), Fil des liens
+  (même jour ou même mot peu courant entre Journal, dépenses, rendez-vous, notes), Recherche (celle de la barre),
+  Ce que mon cerveau retient (trois souvenirs anciens, le même tirage toute la journée), Raccourcis (photo, dictée,
+  écrire, dépense sur téléphone ; vue d'ensemble sur PC), Humeur du jour (élément `donnee` genre `humeur`, id
+  `humeur-AAAA-MM-JJ`, malle `personnel/humeurs`). Pas d'Emploi du temps structuré pour l'instant : la page reste en blocs,
+  donc rien n'est inventé à partir d'elle.
 
 - **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 

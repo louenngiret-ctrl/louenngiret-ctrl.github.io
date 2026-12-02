@@ -363,6 +363,12 @@ function ouvrirCapture() {
   if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   setTimeout(() => $('#capture-texte').focus(), 40);
 }
+// La page « Mon cerveau » (raccourcis du téléphone) ouvre la capture rapide directement sur la photo ou la dictée.
+window.addEventListener('mm:capture', (e) => {
+  ouvrirCapture();
+  if (e.detail === 'photo') $('#capture-photo').click();
+  else if (e.detail === 'dicter' && !btnDicter.hidden) btnDicter.click();
+});
 function fermerCapture() {
   arreterDictee();
   if (dlg.open) dlg.close();
@@ -405,7 +411,7 @@ async function route() {
   fermerCapture();
   vue.onclick = vue.onchange = vue.onsubmit = null; // gestionnaires posés par l'Accueil
   if (a !== 'app') import('./hote.js').then((m) => m.quitter()).catch(() => {});
-  $('#capture-btn').hidden = a === 'app'; // dans une app, le bouton + ne cache pas son contenu
+  $('#capture-btn').hidden = a === 'app' || a === 'cerveau'; // dans une app, le bouton + ne cache pas son contenu ; dans Mon cerveau, la capture est dans les Raccourcis
   if (a === 'capture') { await vueAccueil(); ouvrirCapture(); history.replaceState(null, '', '#/'); }
   else if (a === 'malle' && b) await vueMalle(b);
   else if (a === 'boite') await vueMalle('boite');
@@ -419,6 +425,7 @@ async function route() {
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
   else if (a === 'economie') { const { rendreEconomie } = await import('./economie.js'); await rendreEconomie(vue, { pied: pied(), toast, onglet: (b || 'mois').split('#')[0] }); }
+  else if (a === 'cerveau') { const { rendreCerveau } = await import('./cerveau.js'); await rendreCerveau(vue, { toast }); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();
   window.scrollTo(0, 0);

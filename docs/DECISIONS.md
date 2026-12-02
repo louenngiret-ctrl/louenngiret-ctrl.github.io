@@ -67,3 +67,11 @@ d'archives ne les double pas. Un fixe ne compte qu'une fois par mois, quand Loue
 (source `fixe:<id>:<AAAA-MM>`) : c'est ce qui évite le double comptage du classeur Excel. La tirelire est un mouvement
 de catégorie `epargne` : il baisse le solde du compte, mais n'entre pas dans les dépenses du mois.
 
+**D18. Mon cerveau : une page qui lit tout et n'écrit presque rien.** La page « Mon cerveau » ne crée pas de store :
+elle lit les éléments existants (Journal, To do list, agenda, Économie, notes, Boîte à trier). Seule l'humeur du jour
+est écrite, comme élément `donnee` (genre `humeur`) de la page « Piste d'humeurs », avec un id par jour
+(`humeur-AAAA-MM-JJ`) pour que la fusion d'archives ne la double pas. Le fond est un shader WebGL nu (rendu en basse
+définition, 30 images par seconde sur téléphone) et le cerveau un modèle allégé à 47 000 triangles, pour tenir sur le
+Samsung A14. Exception assumée à la règle « rien qui bouge en boucle » de la DA : Louenn a demandé un fond qui ne
+s'arrête jamais ; il se fige sous « réduire les animations ». Modèle sous licence CC BY-NC-SA 4.0 (usage non commercial,
+attribution) : voir `assets/cerveau/LISEZMOI.md`.
