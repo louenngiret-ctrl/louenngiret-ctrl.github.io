@@ -24,7 +24,7 @@ const coupe = (t, n = 110) => { const s = String(t || '').replace(/\s+/g, ' ').t
 const ilYa = (t) => { const j = Math.round((Date.now() - t) / 864e5); return j <= 0 ? 'aujourd’hui' : j === 1 ? 'hier' : j < 60 ? `il y a ${j} jours` : j < 730 ? `il y a ${Math.round(j / 30)} mois` : `il y a ${Math.round(j / 365)} ans`; };
 
 const JOURNAL = 'personnel/journal', AFAIRE = 'organisation/a-faire', HUMEURS = 'personnel/humeurs';
-const RDV = 'organisation/rendez-vous', EDT = 'organisation/emploi-du-temps', HABITUDES = 'organisation/habitudes', ROUTINE = 'quotidien/routine';
+const RDV = 'organisation/rendez-vous', EDT = 'organisation/emploi-du-temps', HABITUDES = 'organisation/habitudes', ROUTINE = 'quotidien/routine', SOCIAL = 'personnel/social';
 
 export const FONCTIONS = {
   frontal: { nom: 'Résumé vivant', region: 'lobe frontal', role: 'Là où on prévoit : ta journée en un coup d’œil.' },
@@ -61,7 +61,10 @@ async function lireDonnees() {
   const creneaux = par(EDT).filter((e) => e.genre === 'creneau' && e.jour === js).sort((a, b) => String(a.debut).localeCompare(String(b.debut)));
   const habitudes = par(HABITUDES).filter((e) => e.genre === 'habitude');
   const routine = par(ROUTINE).filter((e) => e.genre === 'etape-routine');
-  return { tout, journal, entrees, cases, prio: Array.isArray(prio) ? prio.filter((p) => !p.fait) : [], humeurs, agenda, budget, creneaux, habitudes, routine };
+  // anniversaires d'aujourd'hui et de demain (page Social)
+  const auj = jour(), dem = jour(new Date(Date.now() + 864e5));
+  const annivs = par(SOCIAL).filter((e) => e.genre === 'personne' && /\d{2}-\d{2}$/.test(e.anniversaire || '')).map((e) => ({ nom: e.titre, quand: e.anniversaire.slice(-5) === auj.slice(5) ? 'aujourd’hui' : e.anniversaire.slice(-5) === dem.slice(5) ? 'demain' : '' })).filter((x) => x.quand);
+  return { annivs, tout, journal, entrees, cases, prio: Array.isArray(prio) ? prio.filter((p) => !p.fait) : [], humeurs, agenda, budget, creneaux, habitudes, routine };
 }
 const lienPage = (id) => { const n = arbre.noeud(id); return n && !n.corbeille ? arbre.lienDe(n) : null; };
 const nomPage = (malle) => arbre.pageDe(malle)?.nom || '';
@@ -93,6 +96,9 @@ function vueResume(d) {
     ${prochain ? `<p class="cv-gros">${esc(coupe(prochain.titre, 80))}</p><p class="cv-petit">${prochain.date === auj ? 'aujourd’hui' : esc(dateLisible(prochain.date))}${prochain.heure ? `, ${esc(prochain.heure)}` : ''}</p>`
       : '<p class="cv-vide">Rien de prévu dans le calendrier.</p>'}
     <a class="cv-lien" href="${esc(lienPage(RDV) || '#/')}">Ouvrir les rendez-vous</a></article>
+  ${d.annivs.length ? `<article class="cv-carte"><h3>Anniversaire${d.annivs.length > 1 ? 's' : ''}</h3>
+    ${d.annivs.map((a) => `<p class="cv-gros">${esc(a.nom)}</p><p class="cv-petit">${a.quand}</p>`).join('')}
+    ${lienPage(SOCIAL) ? `<a class="cv-lien" href="${esc(lienPage(SOCIAL))}">Ouvrir Social</a>` : ''}</article>` : ''}
   ${d.creneaux.length || d.habitudes.length || d.routine.length ? `<article class="cv-carte"><h3>Aujourd’hui</h3>
     ${d.creneaux.length ? `<ul class="cv-entrees">${d.creneaux.slice(0, 4).map((c) => `<li><span class="cv-date">${esc(c.debut)}${c.fin ? ` à ${esc(c.fin)}` : ''}</span><span>${esc(coupe(c.titre, 60))}</span></li>`).join('')}</ul>` : ''}
     ${d.habitudes.length ? `<p class="cv-petit">${(() => { const k = d.habitudes.filter((h) => (h.faits || []).includes(auj)).length; return `${k} habitude${k > 1 ? 's' : ''} pointée${k > 1 ? 's' : ''} sur ${d.habitudes.length}`; })()}</p>` : ''}

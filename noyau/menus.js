@@ -111,6 +111,7 @@ const OUTILS_PAGES = {
   'personnel/humeurs': './quotidien.js', 'quotidien/sante': './quotidien.js', 'quotidien/routine': './quotidien.js',
   'creation/projets': './listes.js', 'creation/idees': './listes.js', 'personnel/loisirs': './listes.js',
   'apprentissage/formations': './listes.js', 'gestion/professionnel': './listes.js',
+  'personnel/reflexions': './personnel.js', 'personnel/moodboard': './personnel.js', 'personnel/social': './personnel.js',
 };
 export async function rendreNoeud(vue, id, { pied, toast }) {
   const n = arbre.noeud(id);

@@ -309,3 +309,46 @@
 .pm-idee-pied .pm-petit-btn, .pm-idee-pied a { color: #4a3826; padding: 0; font: 13px "Special Elite", monospace; display: inline-flex; align-items: center; min-height: 44px; }
 .pm-vide-mur { color: var(--encre); margin-left: 4px; }
 @media (max-width: 420px) { .pm-postits { grid-template-columns: 1fr 1fr; } .pm-idee { min-height: 130px; } }
+
+/* ---------- Réflexions : des billets pliés ---------- */
+.pm-pensee-form textarea {
+  width: 100%; min-height: 110px; padding: 10px; border: 0; border-bottom: 2px dashed var(--encre-douce); border-radius: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 27px, var(--papier-ligne) 27px 28px); color: inherit;
+  font: 20px/28px "Patrick Hand", cursive; resize: vertical;
+}
+.pm-question { margin: 0 0 6px; font: 15px "Special Elite", monospace; color: var(--accent); }
+.pm-pensee-form .pm-actions { margin-top: 10px; }
+.pm-billets-plies { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.pm-billets-plies li {
+  position: relative; padding: 14px 14px 4px; transform: rotate(var(--r, 0deg)); border-radius: 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--papier) 92%, #000) 0 50%, var(--papier) 50%);
+  box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 14px -10px rgba(40,20,5,.5); border: 1px solid var(--papier-ligne);
+}
+.pm-billets-plies li::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed color-mix(in srgb, var(--encre) 18%, transparent); }
+.pm-pensee { margin: 0; font: 19px/1.35 "Patrick Hand", cursive; white-space: pre-wrap; overflow-wrap: anywhere; position: relative; z-index: 1; }
+.pm-pensee-pied { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pm-pensee-pied small { font-size: 13px; color: var(--encre-douce); }
+
+/* ---------- Moodboard : la planche ---------- */
+.pm-planche { display: grid; gap: 14px; }
+.pm-epingler { justify-self: start; display: inline-flex; align-items: center; }
+.pm-images { list-style: none; margin: 4px 0 0; padding: 0; columns: 2 150px; column-gap: 14px; }
+.pm-images li {
+  position: relative; break-inside: avoid; margin: 0 0 18px; padding: 8px 8px 0; background: #fbf8f0; color: #2a1a0c; color-scheme: light;
+  transform: rotate(var(--r, 0deg)); box-shadow: 0 10px 18px -10px rgba(30,15,5,.6);
+}
+.pm-images li > .scotch { top: -10px; left: 50%; }
+.pm-images img { display: block; width: 100%; height: auto; }
+.pm-legende { width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: none; color: #2a1a0c; font: 17px "Patrick Hand", cursive; text-align: center; }
+.pm-images .pm-petit-btn { display: block; margin: 0 auto; color: #5a4630; }
+@media (min-width: 900px) { .pm-images { columns: 3 200px; } }
+
+/* ---------- Social : le répertoire ---------- */
+.pm-annivs { margin: 0 0 14px; padding: 10px 12px; background: var(--postit); color: #2a1a0c; transform: rotate(-.8deg); box-shadow: 0 6px 12px -8px rgba(40,20,5,.5); }
+.pm-annivs h3 { margin: 0 0 4px; font: 15px "Special Elite", monospace; }
+.pm-annivs ul { list-style: none; margin: 0; padding: 0; }
+.pm-annivs li { font: 18px "Patrick Hand", cursive; }
+.pm-annivs li span { font: 13px "Special Elite", monospace; }
+.pm-note-perso { margin: 0 0 4px; font: 17px "Patrick Hand", cursive; color: var(--encre-douce); }
+.pm-gens .btn-sobre { min-height: 44px; padding: 6px 12px; font-size: 15px; }
+.pm-gens .btn-sobre:disabled { opacity: .5; }
