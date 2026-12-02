@@ -89,6 +89,8 @@ function pied() {
   </footer>`;
 }
 
+// typographie française : « » : ; ! ? ne se retrouvent jamais seuls en début de ligne
+const insecable = (t) => String(t ?? '').replace(/« /g, '«\u00a0').replace(/ ([»:;!?])/g, '\u00a0$1');
 function barre(titre, retour = '#/accueil') {
   return `<nav class="barre"><a class="retour" href="${retour}" aria-label="Retour">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></a>
@@ -212,8 +214,8 @@ async function vueNouveautes() {
       <article class="carton nouveaute" style="--etiq:#f2e6c4">
         <span class="scotch" aria-hidden="true"></span>
         <p class="carton-tampon">version ${esc(h.version)} · ${esc(new Date(h.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
-        <h2>${esc(h.titre)}</h2>
-        <ul>${h.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+        <h2>${esc(insecable(h.titre))}</h2>
+        <ul>${h.notes.map((n) => `<li>${esc(insecable(n))}</li>`).join('')}</ul>
       </article>`).join('') : '<p class="vide">Impossible de lire les nouveautés hors connexion.</p>'}
   </section>${pied()}`;
 }

@@ -81,7 +81,7 @@ function vueResume(d) {
     ${lt ? `<a class="cv-lien" href="${esc(lt)}">Ouvrir la To do list</a>` : ''}</article>
   ${s !== null ? `<article class="cv-carte cv-carte-eco"><h3>Économie</h3>
     <p class="cv-gros"><span class="eco-m">${bud.euros(s)}</span></p>
-    <p class="cv-petit">ce mois-ci : <span class="eco-m">−${bud.euros(st.depenses, true)}</span> dépensés, <span class="eco-m">${bud.euros(st.entrees || 0, true)}</span> rentrés</p>
+    <p class="cv-petit">ce mois-ci : <span class="eco-m">${bud.sortie(st.depenses, true)}</span> dépensés, <span class="eco-m">${bud.euros(st.entrees || 0, true)}</span> rentrés</p>
     <a class="cv-lien" href="#/economie">Ouvrir l’Économie</a></article>` : ''}
   <article class="cv-carte"><h3>Prochain rendez-vous</h3>
     ${prochain ? `<p class="cv-gros">${esc(coupe(prochain.titre, 80))}</p><p class="cv-petit">${prochain.date === auj ? 'aujourd’hui' : esc(dateLisible(prochain.date))}${prochain.heure ? `, ${esc(prochain.heure)}` : ''}</p>`
@@ -259,11 +259,24 @@ export async function rendreCerveau(vue, { toast }) {
     </aside>
   </section>`;
   const sec = $('.cerveau', vue), fiche = $('.cv-fiche', sec), corps = $('.cv-fiche-corps', sec), svg = $('.cv-fils', sec);
-  let d = await lireDonnees();
   let zoneOuverte = null, cerveau = null, fond = null;
+  // tout s'arrête dès qu'on quitte la page, même si le cerveau n'a pas fini de se réveiller
+  const nettoyages = [];
+  const tout_arreter = () => {
+    fond?.arreter(); cerveau?.arreter(); liberer();
+    window.removeEventListener('hashchange', surHash); nettoyages.splice(0).forEach((f) => f());
+    if (enCours === tout_arreter) enCours = null;
+  };
+  const surHash = () => setTimeout(() => { if (!sec.isConnected) tout_arreter(); }, 0);
+  enCours = tout_arreter;
+  window.addEventListener('hashchange', surHash);
+  const parti = () => !sec.isConnected;
+
+  let d = await lireDonnees();
+  if (parti()) return tout_arreter();
 
   // le fond
-  try { const { lancerFond } = await import('./fond-cerveau.js'); fond = lancerFond($('.cv-fond', sec), { calme, leger: tel }); } catch (e) { console.error('Fond', e); }
+  try { const { lancerFond } = await import('./fond-cerveau.js'); if (parti()) return tout_arreter(); fond = lancerFond($('.cv-fond', sec), { calme, leger: tel }); } catch (e) { console.error('Fond', e); }
   const teinterHumeur = () => { const h = d.humeurs.find((x) => x.date === jour()); const x = h && humeur(h.humeur); fond?.teinte(x ? rgb(x[2]) : [1, 1, 1], x ? 0.22 : 0); };
   teinterHumeur();
 
@@ -299,6 +312,7 @@ export async function rendreCerveau(vue, { toast }) {
     const z = zoneOuverte; fermer(); $(`.cv-etiq[data-zone="${z}"]`, sec)?.focus();
   };
   document.addEventListener('keydown', surTouche);
+  nettoyages.push(() => document.removeEventListener('keydown', surTouche));
   sec.addEventListener('mouseover', (e) => { const et = e.target.closest('.cv-etiq'); cerveau?.allumer(et ? et.dataset.zone : null); });
   let attente = 0;
   sec.addEventListener('input', (e) => { if (e.target.id === 'cv-q') { clearTimeout(attente); attente = setTimeout(() => chercher(e.target.value, $('#cv-res', fiche)), 140); } });
@@ -319,11 +333,19 @@ export async function rendreCerveau(vue, { toast }) {
   const etiquettes = Object.fromEntries(ORDRE.map((z) => [z, $(`.cv-etiq[data-zone="${z}"]`, sec)]));
   svg.innerHTML = ORDRE.map((z) => `<path data-fil="${z}"/><circle data-point="${z}" r="4"/>`).join('');
   const fils = Object.fromEntries(ORDRE.map((z) => [z, [$(`[data-fil="${z}"]`, svg), $(`[data-point="${z}"]`, svg)]]));
+  // les cadres des étiquettes ne sont relus que quand la scène change de taille (pas à chaque image)
+  let cadres = null;
+  const relire = () => { cadres = null; };
+  const obs = !tel && 'ResizeObserver' in window ? new ResizeObserver(relire) : null;
+  obs?.observe($('.cv-scene', sec));
+  window.addEventListener('resize', relire);
+  nettoyages.push(() => { obs?.disconnect(); window.removeEventListener('resize', relire); });
   function ancres(l) {
     if (tel) return;
-    const r = svg.getBoundingClientRect();
+    if (!cadres) cadres = { svg: svg.getBoundingClientRect(), ...Object.fromEntries(ORDRE.map((z) => [z, etiquettes[z].getBoundingClientRect()])) };
+    const r = cadres.svg;
     for (const a of l) {
-      const b = etiquettes[a.id].getBoundingClientRect(), [p, c] = fils[a.id];
+      const b = cadres[a.id], [p, c] = fils[a.id];
       const gauche = b.left + b.width / 2 < a.x;
       const x0 = (gauche ? b.right : b.left) - r.left, y0 = b.top + b.height / 2 - r.top, x1 = a.x - r.left, y1 = a.y - r.top;
       const mx = (x0 + x1) / 2, my = Math.max(y0, y1) + 30; // le fil pend un peu, comme un vrai fil
@@ -343,6 +365,7 @@ export async function rendreCerveau(vue, { toast }) {
       surZone: (z) => ouvrir(z, { depuisCerveau: true }),
       survol: (z) => sec.querySelectorAll('.cv-etiq').forEach((b) => b.classList.toggle('survol', b.dataset.zone === z)),
     });
+    if (parti()) return tout_arreter();
     $('.cv-chargement', sec).remove();
   } catch (e) {
     console.error('Cerveau 3D', e);
@@ -350,8 +373,4 @@ export async function rendreCerveau(vue, { toast }) {
   }
   if (!tel && innerWidth >= 1000 && sec.isConnected) ouvrir('frontal'); // sur PC, le résumé est ouvert d'emblée
 
-  const tout_arreter = () => { fond?.arreter(); cerveau?.arreter(); liberer(); window.removeEventListener('hashchange', surHash); document.removeEventListener('keydown', surTouche); enCours = null; };
-  const surHash = () => setTimeout(() => { if (!sec.isConnected) tout_arreter(); }, 0);
-  enCours = tout_arreter;
-  window.addEventListener('hashchange', surHash);
 }

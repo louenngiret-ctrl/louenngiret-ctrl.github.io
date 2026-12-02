@@ -50,6 +50,9 @@ export const cat = (id) => CATS.find((c) => c.id === id) || ENTREES.find((c) => 
 const EUROS = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
 const EUROS0 = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 export const euros = (cts, rond = false) => (rond && Math.abs(cts) >= 10000 ? EUROS0 : EUROS).format((cts || 0) / 100);
+// une sortie (« −12,00 € ») ou une rentrée (« +12,00 € ») : pas de signe devant zéro
+export const sortie = (cts, rond = false) => `${cts ? '−' : ''}${euros(cts, rond)}`;
+export const rentree = (cts, rond = false) => `${cts ? '+' : ''}${euros(cts, rond)}`;
 /** « 12,5 » ou « 12.50 € » → 1250 centimes ; NaN si illisible. */
 export function lireMontant(t) {
   const s = String(t ?? '').replace(/\s|€/g, '').replace(',', '.');

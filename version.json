@@ -1,7 +1,22 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.4.1",
+      "date": "2026-12-02",
+      "titre": "Finitions : Mon cerveau et petits défauts",
+      "notes": [
+        "Au téléphone, quand tu ouvres une région, le cerveau remonte en haut de l’écran au lieu de rester caché sous la fiche.",
+        "Mon cerveau tient pile dans l’écran : plus de bande vide en dessous.",
+        "Plus fluide sur téléphone : le cerveau tourne à 30 images par seconde quand tu ne le touches pas, et tout s’éteint si tu quittes la page pendant qu’il se réveille.",
+        "Sur PC, les fils des étiquettes demandent moins de calcul, et les étiquettes se font plus petites quand la fiche prend de la place.",
+        "Plus de « −0,00 € » quand rien n’est dépensé (Résumé vivant, tableau de bord, Économie).",
+        "« Régler mes budgets » descend bien jusqu’aux réglages, et la page ne saute plus pendant que tu les modifies.",
+        "Les titres longs passent sur deux lignes au téléphone au lieu de se cacher sous l’étiquette « ma bourse ».",
+        "Le fil d’Ariane de l’Économie est plus facile à toucher."
+      ]
+    },
     {
       "version": "1.4.0",
       "date": "2026-12-02",

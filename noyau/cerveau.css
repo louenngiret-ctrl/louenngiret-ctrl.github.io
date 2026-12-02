@@ -5,6 +5,8 @@
   position: relative; overflow: hidden; height: 100dvh; background: #07040c; color: var(--cv-encre); isolation: isolate;
   touch-action: none;
 }
+/* la page tient pile dans l'écran : pas de marge du bas (elle sert au bouton + ailleurs) */
+#vue:has(> .cerveau) { padding-bottom: 0; }
 [data-rail="bas"] .cerveau { height: calc(100dvh - var(--rail-h) - env(safe-area-inset-bottom)); }
 [data-rail="haut"] .cerveau { height: calc(100dvh - var(--rail-h) - env(safe-area-inset-top)); }
 .cv-scene { position: absolute; inset: 0; transition: right .28s cubic-bezier(.2,.8,.3,1.05); }
@@ -57,6 +59,15 @@
 [data-appareil="pc"] .cv-etiq:nth-child(-n+2) { top: 26%; }
 [data-appareil="pc"] .cv-etiq:nth-child(n+3):nth-child(-n+4) { top: 47%; }
 [data-appareil="pc"] .cv-etiq:nth-child(n+5) { top: 68%; }
+/* PC avec la fiche ouverte sur un écran moyen : la scène rétrécit, les étiquettes se font plus petites */
+.cv-scene { container-type: inline-size; }
+@container (max-width: 640px) {
+  [data-appareil="pc"] .cv-etiq { max-width: 150px; padding: 6px 10px 5px 20px; }
+  [data-appareil="pc"] .cv-etiq b { font-size: 14px; }
+  [data-appareil="pc"] .cv-etiq small { display: none; }
+  [data-appareil="pc"] .cv-etiq:nth-child(odd) { left: 10px; }
+  [data-appareil="pc"] .cv-etiq:nth-child(even) { right: 10px; }
+}
 /* téléphone : une grille de trois sur deux, en bas */
 [data-appareil="tel"] .cv-etiquettes { inset: auto 8px 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; }
 [data-appareil="tel"] .cv-etiq { position: relative; max-width: none; padding: 6px 6px 6px 16px; clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%); background: radial-gradient(circle at 8px 50%, #07040c 0 3px, transparent 4px), linear-gradient(#e3c896, var(--cv-kraft)); }
@@ -64,6 +75,9 @@
 [data-appareil="tel"] .cv-etiq small { font-size: 13px; }
 [data-appareil="tel"] .cv-3d { height: calc(100% - 120px); }
 [data-appareil="tel"] .cv-aide { font-size: 13px; }
+/* fiche ouverte au téléphone : le cerveau remonte dans le haut de l'écran, au lieu de rester caché dessous */
+[data-appareil="tel"].avec-fiche .cv-3d { top: 64px; height: calc(34% - 40px); }
+[data-appareil="tel"].avec-fiche .cv-aide { display: none; }
 @media (max-width: 380px) { [data-appareil="tel"] .cv-etiq small { display: none; } [data-appareil="tel"] .cv-3d { height: calc(100% - 100px); } }
 
 .cv-chargement {

@@ -53,7 +53,7 @@ function billet(d) {
     <h1 id="mm-titre">Économie</h1>
     <p class="eco-solde-l">Ce que j’ai sur le compte</p>
     <p class="eco-solde">${E(s)}</p>
-    <p class="eco-sous">${b.MOIS[new Date().getMonth()]} : +${E(st.entrees)} · −${E(st.depenses)}</p>
+    <p class="eco-sous">${b.MOIS[new Date().getMonth()]} : <span class="eco-m">${b.rentree(st.entrees)}</span> · <span class="eco-m">${b.sortie(st.depenses)}</span></p>
     <button type="button" class="eco-oeil" data-oeil aria-pressed="${b.prefs().masque}" aria-label="Flouter les montants">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${b.prefs().masque ? '<path d="M3 3l18 18"/>' : ''}</svg>
     </button>
@@ -398,6 +398,7 @@ export async function rendreEconomie(vue, { pied, toast, onglet = 'mois' }) {
   if (onglet === 'saisie') { history.replaceState(null, '', '#/economie'); onglet = 'mois'; setTimeout(() => ouvrirSaisie({ toast, fin: dessiner }), 200); }
   if (!ONGLETS.some(([id]) => id === onglet)) onglet = 'mois';
   const { couleur, encre } = arbre.noeud(b.NOEUD) ? arbre.couleurs(b.NOEUD) : { couleur: '#2b4669', encre: '#eef3fb' };
+  let premier = true;
   async function dessiner() {
     const d = await b.charger();
     const k = document.activeElement?.dataset?.k, y = window.scrollY;
@@ -409,7 +410,9 @@ export async function rendreEconomie(vue, { pied, toast, onglet = 'mois' }) {
     appliquerMasque();
     if (onglet === 'notes') await monterNotes(vue, toast);
     if (k) { const el = vue.querySelector(`[data-k="${CSS.escape(k)}"]`); if (el) { el.focus({ preventScroll: true }); } window.scrollTo(0, y); }
-    if (location.hash.endsWith('#budgets')) $('#budgets', vue)?.scrollIntoView();
+    // « Régler mes budgets » : on descend jusqu'aux réglages une seule fois, après le retour en haut de page du routeur
+    if (premier && location.hash.endsWith('#budgets')) setTimeout(() => $('#budgets', vue)?.scrollIntoView({ block: 'start' }), 0);
+    premier = false;
   }
   window.removeEventListener('mm:economie-redessiner', redessiner);
   redessiner = () => { if ($('.eco-page', vue)) dessiner(); };

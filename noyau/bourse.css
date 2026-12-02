@@ -25,6 +25,10 @@
 [data-rail="haut"] .bourse-etiquette { top: calc(var(--rail-h) + env(safe-area-inset-top)); }
 [data-rail="droite"] .bourse-etiquette { right: calc(var(--rail-l) + 12px); }
 html.bl-ecrit .bourse-etiquette { display: none; }
+/* le titre de la barre ne passe pas sous l'étiquette */
+body:has(> .bourse-etiquette:not([hidden])) .barre { padding-right: 116px; }
+@media (max-width: 420px) { body:has(> .bourse-etiquette:not([hidden])) .barre .retour { min-width: 44px; } body:has(> .bourse-etiquette:not([hidden])) .barre .retour span { display: none; } }
+@media (min-width: 760px) { body:has(> .bourse-etiquette:not([hidden])) .barre { padding-right: 136px; } }
 @media (min-width: 760px) { .bourse-etiquette { right: 22px; } }
 @media print { .bourse-etiquette { display: none; } }
 
