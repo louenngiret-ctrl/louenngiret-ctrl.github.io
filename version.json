@@ -1,7 +1,22 @@
 {
-  "version": "1.8.1",
+  "version": "1.9.0",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-02",
+      "titre": "Le Journal, un vrai carnet",
+      "notes": [
+        "Nouvel onglet Journal dans la barre : un bureau en bois avec ta page du jour, tes carnets sur l’étagère et des bougies qui brûlent vraiment. Touche une mèche pour la souffler.",
+        "Plusieurs carnets, chacun sa couverture, son papier, sa police et son encre. Huit papiers : lignes, petits carreaux, points, uni, ancien, kraft, calque, nuit.",
+        "Une vraie page d’écriture : polices, tailles, couleurs, surligneur, gras, italique, titres, listes, cases à cocher, liens.",
+        "Décore à ta façon : stickers, papiers, scotch, bougies, petits mots, images et GIF à poser, déplacer, tourner, agrandir.",
+        "Pages du matin, du soir, gratitude, décharge du cerveau, rêves… avec leurs questions pour démarrer. Catégories et étiquettes à toi.",
+        "Mes écrits : retrouve n’importe quelle page par un mot, un carnet, une catégorie, une étiquette, une humeur ou un mois.",
+        "Le calendrier du Journal colore chaque jour par ton humeur. Celui du tableau de bord marque les jours écrits et propose « Écrire ce jour ».",
+        "Relie une page à un rendez-vous, une tâche, un objectif, un projet ou une habitude. Tes anciennes notes du Journal sont rangées dans un carnet, rien n’est perdu."
+      ]
+    },
     {
       "version": "1.8.1",
       "date": "2026-12-02",

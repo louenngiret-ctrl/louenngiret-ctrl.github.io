@@ -74,6 +74,7 @@ Autres bases de la même origine : `carnet` (Carnet V2 : `kv`, `thumb`, `full`).
 | `#/` | Tableau de bord (s'ouvre en premier) |
 | `#/accueil` | Grand menu (enfants de la racine) |
 | `#/n/<id>` | Un nœud : dossier en tuiles ou page en carnet. `#/s/<id>` reste un alias (anciens liens). |
+| `#/journal[/carnet/<id> \| page/<id> \| ecrire/<AAAA-MM-JJ> \| ecrits \| calendrier/<AAAA-MM>]` | Le Journal : bureau, carnet, page, nouvelle page, écrits, calendrier. La page `personnel/journal` y renvoie. |
 | `#/pc[/<épingle>/<chemin>]` | Dossiers épinglés (fichiers de l'appareil) |
 | `#/app/<id>` | Une application : livrée (pleine page) ou ajoutée (cadre isolé) |
 | `#/admin/<arbre/[id] \| apps \| sauvegardes \| corbeille>` | Administration |

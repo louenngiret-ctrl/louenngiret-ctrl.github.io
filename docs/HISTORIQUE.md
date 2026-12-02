@@ -13,6 +13,7 @@
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |
 | 1.1.0 | 26/11/2026 | Dossiers épinglés (fichiers de l’appareil dans My memories), échange entre appareils par fusion d’archive, sans serveur. |
 | 1.0.0 | 26/11/2026 | Arborescence administrable, fichiers dans les pages, apps intégrables isolées, sauvegarde complète, points de restauration, corbeille, documentation d'architecture. |
+| 1.9.0 | 02/12/2026 | Journal : bureau avec bougies animées, plusieurs carnets personnalisables, page d’écriture riche et décorée (stickers, papiers, scotch, images, GIF, petits mots), catégories tirées du Notion de Louenn, écrits filtrables, calendrier par humeur, liens vers l’agenda, les tâches, les objectifs et les projets ; anciennes notes rangées dans un carnet. |
 | 1.8.1 | 02/12/2026 | Finitions : tuile « Ma bourse » étroite, calendrier de la tirelire neutre avant le premier ticket, « avant le » des Papiers. |
 | 1.8.0 | 02/12/2026 | Réflexions (billets pliés, question pour démarrer), Moodboard (planche d’images réduites, légendes), Social (gens, anniversaires, nouvelles à prendre ; anniversaire du jour ou du lendemain dans Mon cerveau). |
 | 1.7.0 | 02/12/2026 | Listes à états : Projets (étapes, jauge), Idées (mur de post-its, « en faire un projet »), Loisirs (envies, notes sur 5), Formations, candidatures dans Professionnel (à relancer après 10 jours). |

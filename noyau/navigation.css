@@ -56,6 +56,8 @@
   [data-rail="haut"] .rail-onglet, [data-rail="bas"] .rail-onglet { flex: 1 1 0; min-width: 0; padding-inline: 0; letter-spacing: -.04em; }
   /* 1.4.0 : six onglets (avec Mon cerveau) sur 360 px : l'écriture à la main, plus étroite, pour que les noms tiennent */
   [data-rail="haut"] .rail-onglet span, [data-rail="bas"] .rail-onglet span { font: 15px/1.05 "Patrick Hand", cursive; letter-spacing: 0; }
+  /* 1.9.0 : sept onglets avec le Journal : un cran plus petit pour que chaque nom tienne dans sa case */
+  [data-rail="haut"] .rail:has([data-route="journal"]) .rail-onglet span, [data-rail="bas"] .rail:has([data-route="journal"]) .rail-onglet span { font-size: 13px; letter-spacing: -.02em; }
   [data-rail="haut"] .rail-poignee, [data-rail="bas"] .rail-poignee { width: 28px; }
   [data-rail="haut"] .rail-espace, [data-rail="bas"] .rail-espace { flex: 0 0 1px; margin: 8px 2px; }
   [data-rail="haut"] .nom-long:has(+ .nom-court), [data-rail="bas"] .nom-long:has(+ .nom-court) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

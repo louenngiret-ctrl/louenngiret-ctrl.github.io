@@ -71,7 +71,15 @@ async function sources() {
     l.push({ t: n.nom, ou: n.parent === arbre.RACINE ? 'Grande page' : parent?.nom || '', lien: arbre.lienDe(n) });
   });
   const els = await store.tout().catch(() => []);
+  const carnets = new Map(els.filter((e) => e.genre === 'carnet' && e.malle === 'personnel/journal').map((c) => [c.id, c.titre || 'Carnet']));
   els.forEach((e) => {
+    if (e.migre) return; // ancienne note du Journal, rangée depuis dans une page de carnet
+    // le Journal : les pages des carnets (titre puis texte, pour trouver un mot écrit dedans) et les carnets eux-mêmes
+    if (e.type === 'donnee' && e.malle === 'personnel/journal') {
+      if (e.genre === 'entree' && !e.jete) { const t = [e.titre, e.texte].filter((x) => String(x || '').trim()).join(' : '); if (t) l.push({ t, ou: `Journal, ${carnets.get(e.carnet) || 'carnet'}, ${dateFr(e.date)}`, lien: `#/journal/page/${encodeURIComponent(e.id)}` }); }
+      else if (e.genre === 'carnet') l.push({ t: e.titre || 'Carnet', ou: 'Carnet du Journal', lien: `#/journal/carnet/${encodeURIComponent(e.id)}` });
+      return;
+    }
     const t = libelle(e); if (!t) return;
     if (e.type === 'donnee' && e.genre === 'humeur') { l.push({ t: `${t}${e.texte ? `, ${e.texte}` : ''}`, ou: `Piste d’humeurs, ${dateFr(e.date)}`, lien: arbre.pageDe(e.malle).lien || '#/cerveau' }); return; }
     if (e.malle === 'agenda') { const r = arbre.noeud('organisation/rendez-vous'); l.push({ t, ou: `Rendez-vous, ${dateFr(e.date)}${e.heure ? ` à ${e.heure}` : ''}`, lien: r && !r.corbeille ? arbre.lienDe(r) : '#/' }); return; }
@@ -154,7 +162,7 @@ function majOnglets() {
   const route = location.hash.replace(/^#\/?/, '').split('/')[0];
   document.querySelectorAll('.rail-onglet').forEach((b) => {
     if (b.dataset.panneau) { b.setAttribute('aria-expanded', String(ouvert === b.dataset.panneau)); b.classList.toggle('actif', ouvert === b.dataset.panneau); return; }
-    const ici = !ouvert && (b.dataset.route === 'accueil' ? ['accueil', 's', 'ressources'].includes(route) : b.dataset.route === 'cerveau' ? route === 'cerveau' : route === '');
+    const ici = !ouvert && (b.dataset.route === 'accueil' ? ['accueil', 's', 'ressources'].includes(route) : ['cerveau', 'journal'].includes(b.dataset.route) ? route === b.dataset.route : route === '');
     b.classList.toggle('actif', ici);
     if (ici) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -203,6 +211,7 @@ const ICONES = {
   recherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',
   parametres: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
   cerveau: '<path d="M12 4.5c-1.2-1.3-3.6-1.4-4.8 0-1.8-.2-3.2 1.4-2.8 3.1-1.6.8-2 2.9-.8 4.2-.8 1.4-.1 3.3 1.5 3.7.2 1.8 2.1 2.8 3.7 2.2.9 1.2 2.4 1.4 3.2.3V4.5z"/><path d="M12 4.5c1.2-1.3 3.6-1.4 4.8 0 1.8-.2 3.2 1.4 2.8 3.1 1.6.8 2 2.9.8 4.2.8 1.4.1 3.3-1.5 3.7-.2 1.8-2.1 2.8-3.7 2.2-.9 1.2-2.4 1.4-3.2.3"/><path d="M8.5 9.5c1 .2 1.6 1 1.6 2M15.5 9.5c-1 .2-1.6 1-1.6 2M8 14.5c.9-.6 2-.5 2.6.2M16 14.5c-.9-.6-2-.5-2.6.2"/>',
+  journal: '<path d="M6 3h11a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H19M15 3v7l-2-1.5L11 10V3"/>',
   tableau: '<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>',
 };
 const ico = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
@@ -217,6 +226,7 @@ export function installerNavigation() {
     <button type="button" class="rail-onglet" data-panneau="recherche" aria-controls="panneau" aria-expanded="false">${ico('recherche')}<span class="nom-long">Rechercher</span><span class="nom-court" aria-hidden="true">Chercher</span></button>
     <button type="button" class="rail-onglet" data-panneau="parametres" aria-controls="panneau" aria-expanded="false">${ico('parametres')}<span class="nom-long">Paramètres</span><span class="nom-court" aria-hidden="true">Réglages</span></button>
     <span class="rail-espace" aria-hidden="true"></span>
+    <a class="rail-onglet" data-route="journal" href="#/journal">${ico('journal')}<span>Journal</span></a>
     <a class="rail-onglet" data-route="cerveau" href="#/cerveau">${ico('cerveau')}<span class="nom-long">Mon cerveau</span><span class="nom-court" aria-hidden="true">Cerveau</span></a>
     <a class="rail-onglet" data-route="tableau" href="#/">${ico('tableau')}<span class="nom-long">Tableau de bord</span><span class="nom-court" aria-hidden="true">Tableau</span></a>`;
   const pan = document.createElement('aside');
