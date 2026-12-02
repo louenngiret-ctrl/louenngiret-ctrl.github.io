@@ -250,6 +250,14 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .tb-billet b { font: 600 34px/1.05 "Bodoni Moda", Georgia, serif; }
 .t-bourse.negatif .tb-billet b { color: #8f1d16; }
 .tb-billet img { position: absolute; right: 0; top: 0; width: 56px; height: auto; opacity: .8; }
+/* tuile étroite (téléphone, deux colonnes) : la somme passe devant la lune au lieu de se cogner dedans */
+.t-bourse { container-type: inline-size; }
+@container (max-width: 200px) {
+  .tb-billet { padding-right: 0; min-height: 0; }
+  .tb-billet small { padding-right: 44px; }
+  .tb-billet b { position: relative; font-size: 26px; white-space: nowrap; }
+  .tb-billet img { width: 40px; top: -4px; opacity: .6; }
+}
 .tb-mois { margin: 0; font-size: 15px; }
 .tb-jauge { display: block; height: 9px; border: 1.5px solid #5a4520; border-radius: 2px; overflow: hidden; }
 .tb-jauge i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, #6f7d3a 0 5px, #93a05f 5px 8px); }
