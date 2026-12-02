@@ -1,7 +1,21 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-02",
+      "titre": "Organisation : les vraies pages",
+      "notes": [
+        "To do list : un post-it pour ajouter vite une chose à faire, le compte de ce qui reste, et les cases à cocher oubliées dans tes autres pages.",
+        "Rendez-vous : ton carnet, ce qui arrive et ce qui est passé, avec le lieu. Ce sont les mêmes que dans le calendrier du tableau de bord.",
+        "Habitudes : une carte de pointage. Un appui sur le jour pour le poinçonner, et le nombre de jours d’affilée.",
+        "Emploi du temps : ta semaine type. Au téléphone, un jour à la fois ; sur PC, toute la semaine. Le créneau en cours est marqué.",
+        "Objectifs : une fiche par objectif, ses étapes à cocher et une jauge, avec une date si tu veux.",
+        "Tes notes restent sous chaque outil, rien n’a bougé.",
+        "Mon cerveau : le Résumé vivant montre ta journée (créneaux du jour, habitudes pointées), et Rechercher trouve habitudes, créneaux et objectifs."
+      ]
+    },
     {
       "version": "1.4.1",
       "date": "2026-12-02",

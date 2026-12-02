@@ -63,6 +63,7 @@ const CHAMPS = ['titre', 'nom', 'name', 'title', 'label', 'texte', 'text', 'marq
 const libelle = (o) => { for (const k of CHAMPS) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim(); return ''; };
 const dateFr = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return a ? new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const OUTILS_GENRES = { habitude: 'Habitude', creneau: 'Créneau', objectif: 'Objectif' };
 async function sources() {
   const l = [];
   arbre.tous().filter((n) => n.id !== arbre.RACINE && !n.corbeille).forEach((n) => {
@@ -73,7 +74,9 @@ async function sources() {
   els.forEach((e) => {
     const t = libelle(e); if (!t) return;
     if (e.type === 'donnee' && e.genre === 'humeur') { l.push({ t: `${t}${e.texte ? `, ${e.texte}` : ''}`, ou: `Piste d’humeurs, ${dateFr(e.date)}`, lien: '#/cerveau' }); return; }
-    if (e.malle === 'agenda') { l.push({ t, ou: `Rendez-vous, ${dateFr(e.date)}${e.heure ? ` à ${e.heure}` : ''}`, lien: '#/' }); return; }
+    if (e.malle === 'agenda') { const r = arbre.noeud('organisation/rendez-vous'); l.push({ t, ou: `Rendez-vous, ${dateFr(e.date)}${e.heure ? ` à ${e.heure}` : ''}`, lien: r && !r.corbeille ? arbre.lienDe(r) : '#/' }); return; }
+    // les outils des pages (habitudes, créneaux, objectifs…) : on renvoie vers leur page
+    if (e.type === 'donnee' && OUTILS_GENRES[e.genre]) { const p = arbre.pageDe(e.malle); l.push({ t, ou: `${OUTILS_GENRES[e.genre]}, ${p.nom}`, lien: p.lien }); return; }
     if (e.type === 'donnee') { if (e.malle === 'economie' && e.genre === 'mouvement') l.push({ t: `${t} (${((e.cts || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })})`, ou: `Économie, ${e.date || ''}`, lien: '#/economie/journal' }); return; }
     const p = arbre.pageDe(e.malle);
     l.push({ t, ou: p.nom, lien: p.lien });

@@ -1,0 +1,183 @@
+/* Les outils posés au-dessus des notes de certaines pages (noyau/organisation.js) :
+   un post-it (To do list), un cahier à marge rouge (Rendez-vous), une carte de pointage (Habitudes),
+   un planning quadrillé (Emploi du temps), des fiches bristol (Objectifs). Préfixe « pm- ». */
+.pm-zone { min-width: 0; }
+.pm-notes-titre { margin: 8px 4px -4px; font-family: "Permanent Marker", cursive; font-size: 20px; font-weight: 400; color: var(--encre); transform: rotate(-1deg); }
+[data-amb="nuit"] .pm-notes-titre, .mm-page .pm-notes-titre { color: var(--e, var(--encre)); text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+
+.pm-objet {
+  position: relative; margin: 0; padding: 22px 16px 16px; border-radius: 3px; min-width: 0;
+  background: var(--papier); color: var(--encre); box-shadow: var(--ombre);
+}
+.pm-objet h2, .pm-titre-seul { margin: 0 0 10px; font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 24px; line-height: 1.15; }
+.pm-titre-seul { color: var(--e, var(--encre)); transform: rotate(-1deg); margin-left: 4px; }
+.pm-objet h3 { font-family: "Special Elite", monospace; font-weight: 400; }
+.pm-vide { margin: 6px 0 12px; font-family: "Patrick Hand", cursive; font-size: 18px; color: var(--encre-douce); }
+.pm-note { margin: 10px 0 0; font-size: 14px; }
+.pm-tampon {
+  display: inline-block; margin: -4px 0 8px; padding: 1px 8px; transform: rotate(-2deg);
+  border: 2px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: "Special Elite", monospace; font-size: 13px;
+  background: rgba(255,250,240,.35); white-space: nowrap;
+}
+.pm-petit-btn {
+  min-height: 44px; min-width: 44px; padding: 0 6px; border: 0; background: none; cursor: pointer;
+  font: 13px "Special Elite", monospace; color: var(--encre-douce); text-decoration: underline; text-underline-offset: 3px;
+}
+.pm-petit-btn.sur { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+/* champs : 16 px pour qu'Android ne zoome pas */
+.pm-objet input:not([type="checkbox"]), .pm-objet select, .pm-fiche input:not([type="checkbox"]) {
+  width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-bottom: 2px dashed var(--encre-douce); border-radius: 0;
+  background: rgba(255,255,255,.35); color: inherit; font: 16px "Special Elite", monospace;
+}
+[data-amb="nuit"] .pm-objet input:not([type="checkbox"]), [data-amb="nuit"] .pm-objet select, [data-amb="nuit"] .pm-fiche input:not([type="checkbox"]) { background: rgba(255,255,255,.05); }
+.pm-ajout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 10px; }
+.pm-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 16px; align-items: end; }
+.pm-form label { display: grid; gap: 2px; min-width: 0; }
+.pm-form label > span { font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-form .pm-large { grid-column: 1 / -1; }
+.pm-form .btn { grid-column: 1 / -1; justify-self: start; }
+.pm-objet input[type="checkbox"], .pm-fiche input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; }
+
+/* ---------- To do list : le post-it ---------- */
+.pm-postit { background: var(--postit); color: #2a1a0c; transform: rotate(-.6deg); border-radius: 2px 2px 14px 2px; }
+.pm-postit::before { content: ""; position: absolute; inset: 0 0 auto; height: 18px; background: rgba(0,0,0,.05); }
+.pm-postit .pm-tampon { background: rgba(255,250,240,.5); color: #a0221b; border-color: #a0221b; }
+.pm-postit input:not([type="checkbox"]) { border-bottom-color: rgba(42,26,12,.5) !important; background: rgba(255,255,255,.3) !important; color: #2a1a0c; }
+.pm-postit input::placeholder, .pm-postit .pm-note { color: #5a4630; }
+.pm-postit .btn { background: #2a1a0c; color: #f7e27c; }
+.pm-ailleurs { margin-top: 12px; border-top: 1.5px dashed rgba(42,26,12,.35); padding-top: 4px; }
+.pm-ailleurs summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px "Special Elite", monospace; }
+.pm-ailleurs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pm-ailleurs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
+.pm-ailleurs label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px "Patrick Hand", cursive; cursor: pointer; min-width: 0; }
+.pm-ailleurs label span { overflow-wrap: anywhere; }
+.pm-ailleurs a { font-size: 13px; color: #5a4630; display: inline-flex; align-items: center; min-height: 32px; }
+
+/* ---------- Rendez-vous : le cahier à marge rouge ---------- */
+.pm-cahier {
+  padding-left: 30px;
+  background-image: linear-gradient(90deg, transparent 20px, color-mix(in srgb, var(--accent) 55%, transparent) 20px 22px, transparent 22px),
+    repeating-linear-gradient(180deg, transparent 0 29px, var(--papier-ligne) 29px 30px);
+}
+.pm-jour { margin: 14px 0 2px; font-size: 15px; color: var(--encre-douce); text-transform: none; }
+.pm-jour::first-letter { text-transform: uppercase; }
+.pm-jour.pm-auj { color: var(--accent); }
+.pm-liste { list-style: none; margin: 0; padding: 0; }
+.pm-rdv, .pm-creneau { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px dashed var(--papier-ligne); }
+.pm-heure { font: 15px "Special Elite", monospace; display: grid; line-height: 1.2; }
+.pm-heure small { font-size: 13px; color: var(--encre-douce); }
+.pm-quoi { display: grid; min-width: 0; }
+.pm-quoi b { font: 19px/1.2 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-quoi small { font-size: 13px; color: var(--encre-douce); overflow-wrap: anywhere; }
+.pm-passes { margin-top: 14px; }
+.pm-passes summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-passes .pm-quoi b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--encre) 35%, transparent); }
+
+/* ---------- Habitudes : la carte de pointage ---------- */
+.pm-pointage { background: #ecdcb8; color: #2a1a0c; border-radius: 6px; }
+[data-amb="nuit"] .pm-pointage { background: #3b3027; color: var(--encre); }
+.pm-pointage::after { content: ""; position: absolute; top: 8px; left: 50%; width: 26px; height: 8px; margin-left: -13px; border-radius: 4px; background: var(--fond); box-shadow: inset 0 1px 2px rgba(0,0,0,.4); }
+.pm-pointage .pm-vide, .pm-pointage small { color: color-mix(in srgb, currentColor 72%, transparent); }
+.pm-grille-hab { display: grid; gap: 0; margin: 8px 0 4px; }
+.pm-hab-tete, .pm-hab { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; align-items: center; }
+.pm-hab-tete > span:first-child, .pm-hab-nom { grid-column: 1 / -1; }
+.pm-hab-tete > span:first-child { position: absolute; }
+.pm-hab-tete span { display: grid; justify-items: center; font: 13px/1.1 "Special Elite", monospace; }
+.pm-hab-tete span small { font-size: 13px; }
+.pm-hab-tete .pm-auj { color: var(--accent); font-weight: 700; }
+.pm-hab { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding: 4px 0; }
+.pm-hab-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
+.pm-hab-nom b { font: 19px/1.15 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-hab-nom small { font-size: 13px; }
+.pm-hab-nom .pm-petit-btn { min-height: 32px; padding: 0; margin-right: 4px; }
+.pm-hab span[role="cell"] { display: grid; place-items: center; }
+.pm-trou {
+  position: relative; width: 44px; height: 44px; padding: 0; color: inherit; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+}
+.pm-trou::before { content: ""; width: 20px; height: 20px; border-radius: 50%; border: 2px dashed color-mix(in srgb, currentColor 50%, transparent); transition: transform .2s cubic-bezier(.3,1.5,.5,1); }
+.pm-trou.pm-auj::before { border-style: solid; border-color: var(--accent); }
+.pm-trou.fait::before {
+  width: 24px; height: 24px; border: 0; transform: rotate(-8deg) scale(1.05);
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--accent) 70%, #fff) 0 18%, var(--accent) 40% 100%);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--accent) 60%, #000), 0 1px 0 rgba(0,0,0,.2);
+  -webkit-mask: radial-gradient(circle, #000 62%, transparent 64%); mask: radial-gradient(circle, #000 62%, transparent 64%);
+}
+@media (min-width: 640px) {
+  .pm-hab-tete, .pm-hab { grid-template-columns: minmax(0, 1fr) repeat(7, 48px); }
+  .pm-hab-tete > span:first-child { position: static; grid-column: auto; }
+  .pm-hab-nom { grid-column: auto; }
+}
+.pm-pointage .pm-ajout { margin-top: 12px; }
+.pm-pointage input:not([type="checkbox"]) { color: inherit; }
+
+/* ---------- Emploi du temps : le planning quadrillé ---------- */
+.pm-planning {
+  background-image: linear-gradient(color-mix(in srgb, var(--papier-ligne) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--papier-ligne) 70%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.pm-onglets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
+.pm-onglets button {
+  min-height: 44px; padding: 0; border: 1.5px solid var(--encre-douce); border-radius: 6px 6px 2px 2px; background: var(--papier);
+  color: var(--encre); font: 14px "Special Elite", monospace; cursor: pointer; text-transform: capitalize;
+}
+.pm-onglets button.pm-auj { border-color: var(--accent); color: var(--accent); }
+.pm-onglets button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); transform: translateY(-2px); }
+.pm-semaine { display: grid; gap: 10px; }
+.pm-col { display: none; min-width: 0; }
+.pm-planning[data-choisi="1"] [data-col="1"], .pm-planning[data-choisi="2"] [data-col="2"], .pm-planning[data-choisi="3"] [data-col="3"],
+.pm-planning[data-choisi="4"] [data-col="4"], .pm-planning[data-choisi="5"] [data-col="5"], .pm-planning[data-choisi="6"] [data-col="6"],
+.pm-planning[data-choisi="7"] [data-col="7"] { display: block; }
+.pm-col h3 { margin: 0 0 4px; font-size: 15px; text-transform: capitalize; color: var(--encre-douce); }
+.pm-col.pm-auj h3 { color: var(--accent); }
+.pm-col ul { list-style: none; margin: 0; padding: 0; }
+.pm-creneau { background: color-mix(in srgb, var(--papier) 88%, transparent); padding: 0 0 0 6px; }
+.pm-maintenant { box-shadow: inset 4px 0 0 var(--accent); }
+.pm-col .pm-vide { font-size: 17px; margin: 4px 0 8px; }
+.pm-planning .pm-form { margin-top: 16px; border-top: 1.5px dashed var(--encre-douce); padding-top: 12px; }
+
+@media (min-width: 900px) {
+  .mm-page.outil-emploi-du-temps { max-width: 1180px; }
+  .pm-onglets { display: none; }
+  .pm-semaine { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .pm-col, .pm-planning .pm-col { display: block; }
+  .pm-col .pm-creneau { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 6px 6px 0; margin-bottom: 6px; border: 1px solid var(--papier-ligne); border-radius: 3px; }
+  .pm-col .pm-heure { display: flex; gap: 4px; align-items: baseline; }
+  .pm-col .pm-heure small::before { content: "à "; }
+  .pm-col .pm-quoi b { font-size: 17px; }
+  .pm-col .pm-petit-btn { justify-self: start; min-height: 32px; padding: 0; }
+  .pm-planning .pm-form { grid-template-columns: 2fr 1fr 1fr 1fr 2fr auto; }
+  .pm-planning .pm-form .pm-large, .pm-planning .pm-form .btn { grid-column: auto; }
+}
+
+/* ---------- Objectifs : les fiches bristol ---------- */
+.pm-objectifs { display: grid; gap: 14px; }
+.pm-fiches { display: grid; gap: 16px; }
+.pm-fiche {
+  position: relative; padding: 18px 16px 10px; border-radius: 2px; transform: rotate(var(--r, 0deg));
+  background: #fffdf6 repeating-linear-gradient(180deg, transparent 0 27px, #c9d6e6 27px 28px); background-position: 0 44px;
+  color: #2a1a0c; box-shadow: var(--ombre); border-top: 3px solid #d0645c;
+}
+[data-amb="nuit"] .pm-fiche { background-color: #e9e1cf; }
+.pm-fiche h3 { margin: 0 70px 4px 0; font: 22px/1.15 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.pm-fiche .pm-tampon { color: #a0221b; border-color: #a0221b; transform: rotate(-6deg); font-size: 15px; }
+.pm-meta { margin: 0 0 6px; font-size: 14px; color: #5a4630; }
+.pm-jauge { height: 10px; border-radius: 5px; background: rgba(42,26,12,.12); overflow: hidden; margin-bottom: 6px; }
+.pm-jauge span { display: block; height: 100%; background: #5f7d36; border-radius: 5px; transition: width .3s ease-out; }
+.pm-etapes { list-style: none; margin: 0; padding: 0; }
+.pm-etapes label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px "Patrick Hand", cursive; cursor: pointer; }
+.pm-etapes input:checked + span { text-decoration: line-through; color: #6d5a44; }
+.pm-fiche .pm-petit-btn { color: #5a4630; }
+.pm-fiche.fini { opacity: .9; }
+.pm-fiche input:not([type="checkbox"]) { color: #2a1a0c; border-bottom-color: #8c775c; }
+.pm-fiche .btn-sobre { color: #2a1a0c; border-color: #8c775c; }
+.pm-objectifs > .pm-form { margin: 0; padding-top: 16px; }
+@media (min-width: 700px) { .pm-fiches { grid-template-columns: 1fr 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-trou::before, .pm-jauge span { transition: none; }
+}
+.pm-sous { margin: 18px 0 4px; font-size: 16px; padding-top: 12px; border-top: 1.5px dashed var(--encre-douce); }
+.pm-postit, .pm-fiche { color-scheme: light; }
+.pm-fiche input::placeholder { color: #7a6650; }
