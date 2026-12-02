@@ -4,8 +4,8 @@
 
 1. ~~**Pages en blocs**~~ : fait en 1.2.0. Reste à venir : tableaux, bloc « fichier » dans la feuille, glisser-déposer au
    doigt, page « qui cite celle-ci ».
-2. **Pages spécialisées** à partir des carnets : To do list, Habitudes, Emploi du temps, Économie (chaque sous-page
-   de départ a déjà ses notes : la vraie page les reprend).
+2. ~~**Pages spécialisées**~~ : bases faites de 1.5.0 à 1.8.0 (outil au-dessus des notes, D19) pour toutes les
+   sous-pages de départ (sauf Vie personnelle, en notes libres). À venir : les personnaliser avec Louenn, une tuile « Aujourd'hui » au tableau de bord.
 3. **SDK v2** : `mm.fichiers.choisir()` (sélecteur de My memories), événements `notes`, mise à disposition des
    composants visuels (boutons, étiquettes) pour que les apps ressemblent à My memories.
 4. **Dossiers épinglés, suite** : lier une page à un dossier du disque (copie dans les deux sens à chaque ouverture), recherche dans les dossiers épinglés.

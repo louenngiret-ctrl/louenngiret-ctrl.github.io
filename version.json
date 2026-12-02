@@ -1,15 +1,40 @@
 {
-  "version": "1.6.1",
+  "version": "1.8.1",
   "date": "2026-12-02",
   "historique": [
     {
-      "version": "1.6.1",
+      "version": "1.8.1",
       "date": "2026-12-02",
       "titre": "Finitions : tableau de bord et Économie",
       "notes": [
         "Au téléphone, la tuile « Ma bourse » du tableau de bord ne cogne plus la somme contre la lune.",
         "Tirelire : le calendrier des jours sans dépense attend ton premier ticket avant de se colorer, comme le compteur.",
         "Papiers : « avant le » reste sur une ligne à côté de sa date."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-02",
+      "titre": "Réflexions, moodboard et social",
+      "notes": [
+        "Réflexions : pose ce qui tourne dans ta tête sur un billet, plié et daté. Une question pour démarrer si tu veux.",
+        "Moodboard : épingle des images sur ta planche, avec un mot dessous. Elles sont réduites pour ne pas remplir ton téléphone.",
+        "Social : les gens à qui tu tiens, leurs anniversaires et la dernière fois que vous vous êtes parlé.",
+        "Mon cerveau te prévient d’un anniversaire le jour même et la veille.",
+        "Toutes les pages de départ ont maintenant leur outil au-dessus de tes notes, sauf Vie personnelle, restée en notes libres."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-02",
+      "titre": "Projets, idées, loisirs, formations, candidatures",
+      "notes": [
+        "Projets : une fiche par projet (en idée, en cours, en pause, fini), avec ses étapes à cocher et une date si tu veux.",
+        "Idées : un mur de post-its. Punaise une idée en vrac ; « En faire un projet » l’ajoute à tes Projets sans la décrocher.",
+        "Loisirs : ce que tu veux voir, lire, écouter ou faire. Une fois fini, tu lui mets une note sur 5.",
+        "Formations : celles à suivre, en cours ou finies, avec l’organisme et un lien.",
+        "Professionnel : tes candidatures, de « à envoyer » à « acceptée ». Un tampon « à relancer » apparaît dix jours après l’envoi.",
+        "Un appui sur un état (en cours, envoyée…) ne montre que ces fiches-là. Rechercher trouve tout."
       ]
     },
     {

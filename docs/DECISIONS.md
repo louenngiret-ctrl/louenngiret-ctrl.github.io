@@ -80,7 +80,7 @@ attribution) : voir `assets/cerveau/LISEZMOI.md`.
 Habitudes, Emploi du temps, Objectifs…) reste une page en blocs : l'outil se pose au-dessus de « Mes notes », rien de
 ce que Louenn avait écrit ne bouge. Le lien se fait par l'id du nœud (registre `OUTILS_PAGES` de `menus.js`) : une page
 renommée ou déplacée garde son outil, une page créée par Louenn n'en a pas. Les données sont des éléments `donnee` de la
-page (genres `habitude`, `creneau`, `objectif`, puis en 1.6.0 `traitement`, `sante`, `etape-routine`), sauf la To do list (les blocs « case » de sa feuille, pour que les cases
+page (genres `habitude`, `creneau`, `objectif`, puis en 1.6.0 `traitement`, `sante`, `etape-routine`, en 1.7.0 `projet`, `idee`, `loisir`, `formation`, `candidature`, en 1.8.0 `pensee`, `image`, `personne`), sauf la To do list (les blocs « case » de sa feuille, pour que les cases
 écrites à la main et celles de l'outil soient les mêmes) et les rendez-vous (malle `agenda`, celle du calendrier du
 tableau de bord). Ces bases restent simples exprès : Louenn les personnalisera ensuite.
 Ce qui se coche chaque jour (habitudes, routine, traitements) garde la liste des jours faits (`faits`, 400 au plus) :

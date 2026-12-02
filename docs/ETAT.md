@@ -1,4 +1,4 @@
-# État du projet (version 1.6.1, 2 décembre 2026)
+# État du projet (version 1.8.1, 2 décembre 2026)
 
 ## Marche aujourd'hui
 
@@ -21,6 +21,16 @@
   colorie après coup, bilan du mois ; mêmes éléments `humeur-AAAA-MM-JJ` que l'Humeur du jour), Santé (traitements en
   cours avec « pris aujourd'hui », notes datées : symptôme, soin, consultation, mesure), Routine (matin et soir, cases
   du jour). Le Résumé vivant compte la routine du jour ; Rechercher trouve traitements, notes de santé et étapes.
+
+- **Listes à états** (1.7.0, `noyau/listes.js`) : une liste commune (fiches, filtre par état, état à changer sur la
+  fiche) pour Projets (étapes, jauge, date visée), Loisirs (film, livre, série… ; note sur 5 une fois fini), Formations
+  (organisme, lien) et Professionnel (candidatures : à envoyer, envoyée, entretien, acceptée, refusée ; « à relancer » dix
+  jours après l'envoi). Idées : un mur de post-its, « En faire un projet » ajoute un projet sans jeter l'idée.
+
+- **Réflexions, Moodboard, Social** (1.8.0, `noyau/personnel.js`) : billets de pensées datés (avec une question pour
+  démarrer, au choix) ; planche d'images (réduites à 1400 px en WebP avant d'être gardées) avec légende ; répertoire des
+  gens (relation, anniversaire, dernier jour où vous vous êtes parlé, « prendre des nouvelles » après 30 jours). Le
+  Résumé vivant montre les anniversaires du jour et du lendemain.
 
 - **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 
