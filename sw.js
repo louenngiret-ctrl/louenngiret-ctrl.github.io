@@ -1,6 +1,6 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.3.2';
+const VERSION = '1.4.0';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
@@ -497,6 +497,9 @@ const FICHIERS_LOURDS = [
   './exemples/app-modele/style.css',
   './exemples/app-modele/icone.svg',
   './exemples/app-modele/LISEZMOI.md',
+  // 1.4.0 : Mon cerveau (moteur 3D et modèle du cerveau), pour qu'il s'ouvre hors connexion dès la première fois
+  './vendor/three/three.min.js',
+  './assets/cerveau/cerveau.bin',
 ];
 
 const COQUILLE = [
@@ -536,6 +539,10 @@ const COQUILLE = [
   './noyau/admin.css',
   './noyau/pc.js',
   './noyau/dossiers.js',
+  './noyau/cerveau.js',
+  './noyau/cerveau.css',
+  './noyau/cerveau-3d.js',
+  './noyau/fond-cerveau.js',
   './assets/fonts/unifraktur-maguntia.woff2',
   './malles/loge/index.html',
   './malles/loge/loge.css',

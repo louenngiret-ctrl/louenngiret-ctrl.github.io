@@ -1,7 +1,21 @@
 {
-  "version": "1.3.2",
-  "date": "2026-12-01",
+  "version": "1.4.0",
+  "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-02",
+      "titre": "Mon cerveau",
+      "notes": [
+        "Nouvel onglet « Mon cerveau », à côté du tableau de bord : un cerveau en 3D à faire tourner, zoomer et toucher.",
+        "Chaque région ouvre une fonction : Résumé vivant, Fil des liens, Recherche, Ce que mon cerveau retient, Raccourcis, Humeur du jour.",
+        "Le fond change sans cesse d’esthétique, tiré de ta banque d’images, et jamais deux fois pareil.",
+        "Ton humeur du jour colore le fond, se range dans « Piste d’humeurs » et s’affiche à côté des jours du Journal.",
+        "Sur téléphone, les Raccourcis ouvrent la photo ou la dictée directement ; sur PC, la vue d’ensemble du site.",
+        "Rechercher trouve aussi les rendez-vous et les humeurs.",
+        "Tout marche hors connexion, le cerveau compris."
+      ]
+    },
     {
       "version": "1.3.2",
       "date": "2026-12-01",
