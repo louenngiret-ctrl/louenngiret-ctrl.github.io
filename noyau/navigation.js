@@ -63,7 +63,7 @@ const CHAMPS = ['titre', 'nom', 'name', 'title', 'label', 'texte', 'text', 'marq
 const libelle = (o) => { for (const k of CHAMPS) if (typeof o[k] === 'string' && o[k].trim()) return o[k].trim(); return ''; };
 const dateFr = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return a ? new Date(a, m - 1, j).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 const plat = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const OUTILS_GENRES = { habitude: 'Habitude', creneau: 'Créneau', objectif: 'Objectif', traitement: 'Traitement', sante: 'Santé', 'etape-routine': 'Routine', projet: 'Projet', idee: 'Idée', loisir: 'Loisir', formation: 'Formation', candidature: 'Candidature' };
+const OUTILS_GENRES = { habitude: 'Habitude', creneau: 'Créneau', objectif: 'Objectif', traitement: 'Traitement', sante: 'Santé', 'etape-routine': 'Routine', projet: 'Projet', idee: 'Idée', loisir: 'Loisir', formation: 'Formation', candidature: 'Candidature', pensee: 'Réflexion', personne: 'Social' };
 async function sources() {
   const l = [];
   arbre.tous().filter((n) => n.id !== arbre.RACINE && !n.corbeille).forEach((n) => {

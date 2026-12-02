@@ -1,7 +1,19 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.8.0",
+      "date": "2026-12-02",
+      "titre": "Réflexions, moodboard et social",
+      "notes": [
+        "Réflexions : pose ce qui tourne dans ta tête sur un billet, plié et daté. Une question pour démarrer si tu veux.",
+        "Moodboard : épingle des images sur ta planche, avec un mot dessous. Elles sont réduites pour ne pas remplir ton téléphone.",
+        "Social : les gens à qui tu tiens, leurs anniversaires et la dernière fois que vous vous êtes parlé.",
+        "Mon cerveau te prévient d’un anniversaire le jour même et la veille.",
+        "Toutes les pages de départ ont maintenant leur outil au-dessus de tes notes, sauf Vie personnelle, restée en notes libres."
+      ]
+    },
     {
       "version": "1.7.0",
       "date": "2026-12-02",

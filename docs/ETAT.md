@@ -1,4 +1,4 @@
-# État du projet (version 1.7.0, 2 décembre 2026)
+# État du projet (version 1.8.0, 2 décembre 2026)
 
 ## Marche aujourd'hui
 
@@ -26,6 +26,11 @@
   fiche) pour Projets (étapes, jauge, date visée), Loisirs (film, livre, série… ; note sur 5 une fois fini), Formations
   (organisme, lien) et Professionnel (candidatures : à envoyer, envoyée, entretien, acceptée, refusée ; « à relancer » dix
   jours après l'envoi). Idées : un mur de post-its, « En faire un projet » ajoute un projet sans jeter l'idée.
+
+- **Réflexions, Moodboard, Social** (1.8.0, `noyau/personnel.js`) : billets de pensées datés (avec une question pour
+  démarrer, au choix) ; planche d'images (réduites à 1400 px en WebP avant d'être gardées) avec légende ; répertoire des
+  gens (relation, anniversaire, dernier jour où vous vous êtes parlé, « prendre des nouvelles » après 30 jours). Le
+  Résumé vivant montre les anniversaires du jour et du lendemain.
 
 - **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 

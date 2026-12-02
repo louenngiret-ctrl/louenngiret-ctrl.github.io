@@ -13,6 +13,7 @@
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |
 | 1.1.0 | 26/11/2026 | Dossiers épinglés (fichiers de l’appareil dans My memories), échange entre appareils par fusion d’archive, sans serveur. |
 | 1.0.0 | 26/11/2026 | Arborescence administrable, fichiers dans les pages, apps intégrables isolées, sauvegarde complète, points de restauration, corbeille, documentation d'architecture. |
+| 1.8.0 | 02/12/2026 | Réflexions (billets pliés, question pour démarrer), Moodboard (planche d’images réduites, légendes), Social (gens, anniversaires, nouvelles à prendre ; anniversaire du jour ou du lendemain dans Mon cerveau). |
 | 1.7.0 | 02/12/2026 | Listes à états : Projets (étapes, jauge), Idées (mur de post-its, « en faire un projet »), Loisirs (envies, notes sur 5), Formations, candidatures dans Professionnel (à relancer après 10 jours). |
 | 1.6.0 | 02/12/2026 | Personnel et quotidien : Piste d’humeurs (mois en couleurs, jours coloriés après coup), Santé (traitements en cours, notes datées), Routine (matin et soir, cases remises à zéro chaque jour). |
 | 1.5.0 | 02/12/2026 | Organisation : vrais outils pour To do list, Rendez-vous, Habitudes, Emploi du temps et Objectifs, au-dessus des notes de leur page ; reliés à Mon cerveau et à Rechercher. |
