@@ -75,3 +75,12 @@ définition, 30 images par seconde sur téléphone) et le cerveau un modèle all
 Samsung A14. Exception assumée à la règle « rien qui bouge en boucle » de la DA : Louenn a demandé un fond qui ne
 s'arrête jamais ; il se fige sous « réduire les animations ». Modèle sous licence CC BY-NC-SA 4.0 (usage non commercial,
 attribution) : voir `assets/cerveau/LISEZMOI.md`.
+
+**D19. Les pages spécialisées gardent leur feuille de notes.** Une page qui reçoit son outil (To do list, Rendez-vous,
+Habitudes, Emploi du temps, Objectifs…) reste une page en blocs : l'outil se pose au-dessus de « Mes notes », rien de
+ce que Louenn avait écrit ne bouge. Le lien se fait par l'id du nœud (registre `OUTILS_PAGES` de `menus.js`) : une page
+renommée ou déplacée garde son outil, une page créée par Louenn n'en a pas. Les données sont des éléments `donnee` de la
+page (genres `habitude`, `creneau`, `objectif`), sauf la To do list (les blocs « case » de sa feuille, pour que les cases
+écrites à la main et celles de l'outil soient les mêmes) et les rendez-vous (malle `agenda`, celle du calendrier du
+tableau de bord). Ces bases restent simples exprès : Louenn les personnalisera ensuite.
+

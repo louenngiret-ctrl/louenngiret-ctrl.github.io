@@ -104,6 +104,11 @@ function bandeau(n, petit = false) {
     <img class="mm-bandeau-img${/\/icones\//.test(visuel(n)) ? ' est-icone' : ''}" src="${visuel(n)}" alt="" aria-hidden="true">
   </header>`;
 }
+// Les pages qui ont leur propre outil (au-dessus de leurs notes) : id du nœud → module qui l'exporte dans OUTILS
+const OUTILS_PAGES = {
+  'organisation/a-faire': './organisation.js', 'organisation/rendez-vous': './organisation.js', 'organisation/habitudes': './organisation.js',
+  'organisation/emploi-du-temps': './organisation.js', 'organisation/objectifs': './organisation.js',
+};
 export async function rendreNoeud(vue, id, { pied, toast }) {
   const n = arbre.noeud(id);
   if (!n || n.corbeille) {
@@ -135,15 +140,17 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
     brancherMenu($('.mm-menu', vue), n.desc || n.nom);
     return;
   }
-  // une page : une feuille en blocs (noyau/blocs.js) et ses fichiers
+  // une page : une feuille en blocs (noyau/blocs.js) et ses fichiers ; certaines pages ont en plus leur outil, posé au-dessus
+  const outil = OUTILS_PAGES[n.id] ? (await import(OUTILS_PAGES[n.id])).OUTILS[n.id] : null;
   let urls = [];
   const dessiner = async () => {
     urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
     const fs = await fichiers.lister(n.id);
     const vignette = (f) => { if (!/^image\//.test(f.mime)) return `<span class="mm-fichier-type" aria-hidden="true">${esc((f.nom.split('.').pop() || '').slice(0, 4))}</span>`; const u = URL.createObjectURL(f.blob); urls.push(u); return `<img src="${u}" alt="" loading="lazy">`; };
-    vue.innerHTML = `<section class="mm-page" style="--c:${couleur};--e:${encre}" aria-labelledby="mm-titre">
+    vue.innerHTML = `<section class="mm-page${outil ? ` avec-outil outil-${esc(n.id.split('/').pop())}` : ''}" style="--c:${couleur};--e:${encre}" aria-labelledby="mm-titre">
       ${bandeau(n, true)}
       <div class="mm-carnet">
+        ${outil ? '<div class="pm-zone" data-outil></div><h2 class="pm-notes-titre">Mes notes</h2>' : ''}
         <div class="bl-support" data-doc></div>
         <section class="mm-fichiers" aria-labelledby="mm-fichiers-titre">
           <h2 id="mm-fichiers-titre">Fichiers</h2>
@@ -158,7 +165,9 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
       </div>
       <dialog class="mm-fiche" data-fiche></dialog>
     </section>${pied}`;
-    await blocs.monter($('[data-doc]', vue), n, { toast });
+    const notes = () => blocs.monter($('[data-doc]', vue), n, { toast });
+    await notes();
+    if (outil) await outil($('[data-outil]', vue), n, { toast, rafraichirNotes: notes }).catch((e) => console.error('Outil de la page', e));
   };
   await dessiner();
   const fiche = () => $('[data-fiche]', vue);
