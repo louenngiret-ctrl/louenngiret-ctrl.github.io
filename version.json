@@ -1,7 +1,19 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "date": "2026-12-02",
   "historique": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-02",
+      "titre": "Humeurs, santé et routine",
+      "notes": [
+        "Piste d’humeurs : ton mois en couleurs. Touche un jour pour le colorier, même après coup, et vois le bilan du mois.",
+        "L’humeur d’aujourd’hui est la même que dans Mon cerveau, et la page s’ouvre depuis l’Humeur du jour.",
+        "Santé : ton carnet. Les traitements en cours à cocher chaque jour, et des notes datées (symptôme, soin, consultation, mesure).",
+        "Routine : le matin et le soir, des étapes à cocher. Tout se décoche tout seul le lendemain.",
+        "Mon cerveau compte ta routine du jour, et Rechercher trouve tes notes de santé et tes étapes."
+      ]
+    },
     {
       "version": "1.5.0",
       "date": "2026-12-02",

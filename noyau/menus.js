@@ -108,6 +108,7 @@ function bandeau(n, petit = false) {
 const OUTILS_PAGES = {
   'organisation/a-faire': './organisation.js', 'organisation/rendez-vous': './organisation.js', 'organisation/habitudes': './organisation.js',
   'organisation/emploi-du-temps': './organisation.js', 'organisation/objectifs': './organisation.js',
+  'personnel/humeurs': './quotidien.js', 'quotidien/sante': './quotidien.js', 'quotidien/routine': './quotidien.js',
 };
 export async function rendreNoeud(vue, id, { pied, toast }) {
   const n = arbre.noeud(id);
