@@ -333,7 +333,7 @@ function tBourse(d) {
   const p = cible ? Math.min(100, Math.round((dep / cible) * 100)) : 0;
   return `<article class="tuile t-bourse${s < 0 ? ' negatif' : ''}" data-w="bourse" aria-label="Ma bourse"><span class="scotch" data-cle="bourse" aria-hidden="true"></span>
     <a class="tb-billet" href="#/economie"><small>ma bourse</small><b class="eco-m">${bud.euros(s)}</b><img src="assets/economie/lune.webp" alt="" aria-hidden="true"></a>
-    <p class="tb-mois">${cap(MOIS[new Date().getMonth()])} : <span class="eco-m">−${bud.euros(dep, true)}</span>${cible ? ` sur <span class="eco-m">${bud.euros(cible, true)}</span>` : ''}</p>
+    <p class="tb-mois">${cap(MOIS[new Date().getMonth()])} : <span class="eco-m">${bud.sortie(dep, true)}</span>${cible ? ` sur <span class="eco-m">${bud.euros(cible, true)}</span>` : ''}</p>
     ${cible ? `<span class="tb-jauge" aria-hidden="true"><i style="width:${p}%"></i></span>` : ''}
     <p class="tb-bas"><button type="button" class="tb-noter" data-eco-noter>Noter une dépense</button><a href="#/economie/tirelire" class="tb-tirelire">tirelire <span class="eco-m">${bud.euros(tl, true)}</span></a></p>
   </article>`;

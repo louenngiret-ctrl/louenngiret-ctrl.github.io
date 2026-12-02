@@ -18,7 +18,7 @@
 .eco-medaillon { position: absolute; right: 26px; top: 50%; width: 104px; height: 104px; margin-top: -52px; border-radius: 50%; display: grid; place-items: center;
   background: radial-gradient(circle, #f3e8c8 55%, #d9c896 56%, #d9c896 60%, #f3e8c8 61%); box-shadow: 0 0 0 2px #8b7442; }
 .eco-medaillon img { width: 64%; height: auto; }
-.eco-fil { position: relative; font-size: 13px; opacity: .8; } .eco-fil a { color: inherit; }
+.eco-fil { position: relative; font-size: 13px; opacity: .8; } .eco-fil a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; }
 .eco-billet h1 { position: relative; margin: 2px 0 0; font: 400 28px/1.1 "Permanent Marker", cursive; color: #3a2c12; }
 .eco-solde-l { position: relative; margin: 8px 0 0; font: italic 16px/1.2 "Bodoni Moda", Georgia, serif; }
 .eco-solde { position: relative; margin: 0; font: 600 clamp(36px, 11vw, 58px)/1.05 "Bodoni Moda", Georgia, serif; letter-spacing: -.01em; }
@@ -117,6 +117,7 @@
 .t-ok { color: #4d6b2e; } .t-attention { color: #b0761c; } .t-depasse { color: var(--accent); } .t-libre { color: var(--encre-douce); }
 [data-amb="nuit"] .t-ok { color: #a7c47a; } [data-amb="nuit"] .t-attention { color: #e6b35a; }
 .eco-lien-bas { margin: 12px 0 0; text-align: right; }
+.eco-lien-bas a, .eco-feuille .petit > a:only-child { display: inline-flex; align-items: center; min-height: 40px; }
 .eco-anneau { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; }
 .eco-anneau svg { width: 120px; height: 120px; transform: rotate(-90deg) scaleY(-1); }
 .eco-anneau ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }

@@ -130,9 +130,10 @@ export function lancerFond(canvas, { calme = false, leger = false } = {}) {
   function image(now) {
     if (!vivant) return;
     raf = requestAnimationFrame(image);
+    if (!canvas.isConnected) { arreter(); return; } // la page a été quittée : on rend la carte graphique
     if (leger && now - derniere < 33) return; // 30 images par seconde sur téléphone
     derniere = now;
-    if (document.hidden || !canvas.isConnected) return;
+    if (document.hidden) return;
     taille();
     const ecoule = now - debut;
     if (ecoule > duree) {
@@ -155,8 +156,13 @@ export function lancerFond(canvas, { calme = false, leger = false } = {}) {
   if (calme) { taille(); dessiner(T0, 0); }
   else raf = requestAnimationFrame(image);
 
+  function arreter() {
+    if (!vivant && gl.isContextLost()) return;
+    vivant = false; cancelAnimationFrame(raf);
+    if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
   return {
-    arreter() { vivant = false; cancelAnimationFrame(raf); gl.getExtension('WEBGL_lose_context')?.loseContext(); },
+    arreter,
     teinte(rgb, f = 0.18) { teinte = rgb; force = f; if (calme) { taille(); dessiner(T0, 0); } },
     // pour les captures et les tests : sauter à une esthétique donnée
     aller(m) { A = m % NB; sa = alea(); fondu = 0; debut = performance.now(); if (calme) { taille(); dessiner(T0, 0); } },

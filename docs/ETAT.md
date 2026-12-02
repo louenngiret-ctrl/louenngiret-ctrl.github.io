@@ -1,4 +1,4 @@
-# État du projet (version 1.4.0, 2 décembre 2026)
+# État du projet (version 1.4.1, 2 décembre 2026)
 
 ## Marche aujourd'hui
 
@@ -10,7 +10,7 @@
   Ce que mon cerveau retient (trois souvenirs anciens, le même tirage toute la journée), Raccourcis (photo, dictée,
   écrire, dépense sur téléphone ; vue d'ensemble sur PC), Humeur du jour (élément `donnee` genre `humeur`, id
   `humeur-AAAA-MM-JJ`, malle `personnel/humeurs`). Pas d'Emploi du temps structuré pour l'instant : la page reste en blocs,
-  donc rien n'est inventé à partir d'elle.
+  donc rien n'est inventé à partir d'elle. Sur téléphone (1.4.1) : sans anticrénelage, 30 images par seconde quand on ne le touche pas, cerveau remonté au-dessus de la fiche ; tout WebGL est rendu dès qu'on quitte la page, même pendant le chargement.
 
 - **Économie** (`#/economie/<onglet>`, `noyau/budget.js`, `economie.js`, `bourse.js`) : le classeur de budget de Louenn, sommes à zéro. Le mois, Journal, Fixes, Postes, Tirelire, Projets, Papiers, Outils, Notes. L'étiquette « ma bourse » (solde) pend sur toutes les pages sauf l'Économie et les apps ; tuile « Ma bourse » au tableau de bord ; raccourci « Noter une dépense ». Lit le Carnet (achats à importer, liste de courses, envies) sans le modifier.
 

@@ -88,7 +88,7 @@ const matiereEtincelles = () => new THREE.ShaderMaterial({
  */
 export async function monterCerveau(canvas, { calme = false, leger = false, surZone, survol, ancres } = {}) {
   const { g, nV, pos, zone } = await chargerModele();
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: leger ? 'low-power' : 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !leger, alpha: true, powerPreference: leger ? 'low-power' : 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, leger ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene();
@@ -180,7 +180,7 @@ export async function monterCerveau(canvas, { calme = false, leger = false, surZ
 
   /* ---------- Boucle ---------- */
   const v3 = new THREE.Vector3(), nz = new THREE.Vector3();
-  let raf = 0, vivant = true, avant = performance.now(), t = Math.random() * 100;
+  let raf = 0, vivant = true, avant = performance.now(), t = Math.random() * 100, derniere = 0;
   function taille() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -196,6 +196,9 @@ export async function monterCerveau(canvas, { calme = false, leger = false, surZ
     raf = requestAnimationFrame(boucle);
     if (!canvas.isConnected) return arreter();
     if (document.hidden) { avant = now; return; }
+    // sur téléphone, 30 images par seconde suffisent quand il tourne tout seul ; sous le doigt, on suit l'écran
+    if (leger && !pointeurs.size && now - derniere < 31) return;
+    derniere = now;
     const dt = Math.min(0.05, (now - avant) / 1000); avant = now;
     t += dt; inactif += dt;
     taille();
@@ -224,6 +227,7 @@ export async function monterCerveau(canvas, { calme = false, leger = false, surZ
   }
   raf = requestAnimationFrame(boucle);
   function arreter() {
+    if (!vivant) return;
     vivant = false; cancelAnimationFrame(raf); clearTimeout(attenteSurvol);
     g.dispose(); pg.dispose(); mat.dispose(); matE.dispose(); renderer.dispose(); renderer.forceContextLoss?.();
   }
