@@ -85,3 +85,16 @@ page (genres `habitude`, `creneau`, `objectif`, puis en 1.6.0 `traitement`, `san
 tableau de bord). Ces bases restent simples exprès : Louenn les personnalisera ensuite.
 Ce qui se coche chaque jour (habitudes, routine, traitements) garde la liste des jours faits (`faits`, 400 au plus) :
 rien à remettre à zéro, et l'échange entre appareils garde la version la plus récente de chaque élément.
+
+**D20. Le Journal est un espace à part, ses pages sont des données.** Le Journal (1.9.0) n'est plus une page en blocs : la
+route `#/journal` a son propre écran, et le nœud `personnel/journal` y renvoie (son id ne change pas, ses fichiers restent
+visibles dans « Mes écrits »). Carnets, pages et images sont des éléments `donnee` de la malle `personnel/journal`
+(genres `carnet`, `entree`, `image`) : la sauvegarde, l'échange d'archives et Rechercher les emportent sans rien changer au
+schéma. Une page garde son texte en HTML nettoyé (liste blanche de balises et de styles), plus `texte` et `extrait` en clair
+pour chercher et résumer ; ses objets sont placés en fractions de la largeur de la feuille pour rester au même endroit
+du téléphone au PC. L'humeur d'une page est celle de la Piste d'humeurs (`humeur-AAAA-MM-JJ`), une seule par jour. Les
+anciennes notes sont copiées dans des pages groupées par jour et gardées, marquées `migre` (meta `journal.migre`).
+L'éditeur utilise `execCommand` : déprécié mais le seul moyen sans bibliothèque de garder annuler et rétablir sur Android.
+Les bougies sont les images de Louenn dont la flamme peinte a été effacée ; la flamme est en CSS (transform et opacity
+seulement) et s'arrête sous « réduire les animations ». Deuxième exception à « rien qui bouge en boucle » (après D18),
+demandée par Louenn : des bougies vivantes.

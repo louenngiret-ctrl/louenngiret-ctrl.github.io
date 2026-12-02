@@ -49,10 +49,16 @@ async function lireDonnees() {
   const budget = await bud.charger().catch(() => null);
   const par = (m) => tout.filter((e) => e.malle === m);
   const ecrit = (e) => e.type !== 'donnee' && e.type !== 'bloc' && (String(e.texte || '').trim() || e.type === 'photo');
-  const journal = par(JOURNAL).filter(ecrit).sort((a, b) => (b.cree || 0) - (a.cree || 0));
+  // anciennes notes du Journal pas encore rangées dans un carnet (la migration se fait à la première ouverture du Journal)
+  const journal = par(JOURNAL).filter((e) => ecrit(e) && !e.migre).sort((a, b) => (b.cree || 0) - (a.cree || 0));
   const jours = new Map();
   for (const e of journal) { const j = jourDe(e.cree); if (!jours.has(j)) jours.set(j, []); jours.get(j).push(e); }
-  const entrees = [...jours.entries()].map(([date, els]) => ({ date, els: els.sort((a, b) => (a.ordre ?? a.cree) - (b.ordre ?? b.cree)), texte: els.map((e) => e.texte || '').join(' ') }));
+  const lj = lienPage(JOURNAL) || '#/journal';
+  const entrees = [...jours.entries()].map(([date, els]) => ({ k: `j${date}`, date, els: els.sort((a, b) => (a.ordre ?? a.cree) - (b.ordre ?? b.cree)), texte: els.map((e) => e.texte || '').join(' '), lien: lj }));
+  // les pages des carnets du Journal (noyau/journal-donnees.js)
+  par(JOURNAL).filter((e) => e.type === 'donnee' && e.genre === 'entree' && !e.jete && (String(e.texte || '').trim() || String(e.titre || '').trim() || e.objets?.length))
+    .forEach((p) => entrees.push({ k: p.id, date: p.date || jourDe(p.cree), titre: p.titre || '', texte: [p.titre, p.extrait ?? p.texte].filter(Boolean).join(' : '), lien: `#/journal/page/${encodeURIComponent(p.id)}` }));
+  entrees.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const cases = par(AFAIRE).filter((e) => e.bloc === 'case' && !e.coche && String(e.texte || '').trim()).sort((a, b) => (a.ordre ?? a.cree) - (b.ordre ?? b.cree));
   const humeurs = par(HUMEURS).filter((e) => e.genre === 'humeur').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const agenda = par('agenda').filter((e) => e.type === 'evenement' && e.date).sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
@@ -73,16 +79,16 @@ const nomPage = (malle) => arbre.pageDe(malle)?.nom || '';
 function vueResume(d) {
   const auj = jour();
   const humeurDu = new Map(d.humeurs.map((h) => [h.date, h]));
-  const lj = lienPage(JOURNAL), lt = lienPage(AFAIRE);
+  const lt = lienPage(AFAIRE);
   const prochain = d.agenda.find((e) => e.date >= auj);
   const tache = d.cases[0], prio = d.prio[0];
   const s = d.budget ? bud.solde(d.budget) : null, st = d.budget ? bud.stats(d.budget) : null;
   const pastille = (date) => { const h = humeurDu.get(date); const x = h && humeur(h.humeur); return x ? `<i class="cv-pastille" style="--c:${x[2]}" title="${esc(x[1])}"></i>` : ''; };
   return `
   <article class="cv-carte cv-carte-journal"><h3>Journal</h3>
-    ${d.entrees.length ? `<ul class="cv-entrees">${d.entrees.slice(0, 3).map((x) => `<li><span class="cv-date">${pastille(x.date)}${esc(dateLisible(x.date))}</span><span>${esc(coupe(x.texte, 120)) || '<em>une image</em>'}</span></li>`).join('')}</ul>`
+    ${d.entrees.length ? `<ul class="cv-entrees">${d.entrees.slice(0, 3).map((x) => `<li><span class="cv-date">${pastille(x.date)}${esc(dateLisible(x.date))}</span><a class="cv-entree" href="${esc(x.lien)}">${esc(coupe(x.texte, 120)) || '<em>une page décorée</em>'}</a></li>`).join('')}</ul>`
       : '<p class="cv-vide">Rien d’écrit dans le Journal pour l’instant.</p>'}
-    ${lj ? `<a class="cv-lien" href="${esc(lj)}">Ouvrir le Journal</a>` : ''}</article>
+    <a class="cv-lien" href="#/journal">Ouvrir le Journal</a></article>
   <article class="cv-carte"><h3>Prochaine tâche</h3>
     ${tache ? `<p class="cv-gros">${esc(coupe(tache.texte, 90))}</p>${d.cases.length > 1 ? `<p class="cv-petit">et ${d.cases.length - 1} autre${d.cases.length > 2 ? 's' : ''} dans la To do list</p>` : ''}`
       : prio ? `<p class="cv-gros">${esc(coupe(prio.texte, 90))}</p><p class="cv-petit">dans tes priorités du tableau de bord</p>`
@@ -119,7 +125,7 @@ const GENRES = { journal: 'Journal', depense: 'Dépense', entree: 'Rentrée', rd
 
 function filDesLiens(d) {
   const items = [];
-  d.entrees.forEach((x) => items.push({ k: `j${x.date}`, genre: 'journal', date: x.date, texte: x.texte, lien: lienPage(JOURNAL) }));
+  d.entrees.forEach((x) => items.push({ k: x.k, genre: 'journal', date: x.date, texte: x.texte, lien: x.lien }));
   (d.budget?.mouvements || []).forEach((m) => items.push({ k: m.id, genre: m.sens === 'entree' ? 'entree' : 'depense', date: m.date || '', texte: m.titre || bud.cat(m.categorie).nom, montant: m.cts, lien: '#/economie/journal' }));
   d.agenda.forEach((e) => items.push({ k: e.id, genre: 'rdv', date: e.date, texte: e.titre, lien: lienPage(RDV) || '#/' }));
   d.cases.forEach((e) => items.push({ k: e.id, genre: 'tache', date: jourDe(e.cree), texte: e.texte, lien: lienPage(AFAIRE) }));

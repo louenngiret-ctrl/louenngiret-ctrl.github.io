@@ -1,6 +1,16 @@
-# État du projet (version 1.8.1, 2 décembre 2026)
+# État du projet (version 1.9.0, 2 décembre 2026)
 
 ## Marche aujourd'hui
+
+- **Journal** (1.9.0, `#/journal`, onglet de la barre ; `noyau/journal.js`, `journal-donnees.js`, `journal-editeur.js`,
+  `bougies.js`, `journal.css`) : bureau en bois (page du jour, onglets de catégorie, étagère des carnets, dernières pages,
+  affirmation, rappels, souvenir « ce jour-là », bougies peintes avec flamme CSS qui vacille et se souffle). Carnets
+  personnalisables (couverture, teinte, papier, police, encre, ruban). Page : texte riche (contenteditable), en-tête
+  (date, catégorie, titre, humeur partagée avec la Piste d'humeurs, mot du jour), objets posés en fractions de la feuille
+  (stickers, papiers, scotch, bougies, petits mots, images et GIF importés), étiquettes, liens vers rendez-vous, tâches,
+  objectifs, projets, habitudes, idées et pages. Écrits (recherche et filtres, catégories, pages jetées) et calendrier
+  coloré par l'humeur. Le calendrier du tableau de bord, Mon cerveau et Rechercher lisent les pages. Les anciennes notes
+  de la page Journal sont rangées dans « Journal général » à la première ouverture (marquées `migre`, jamais effacées).
 
 - **Mon cerveau** (`#/cerveau`, onglet de la barre à côté du tableau de bord ; `noyau/cerveau.js`, `cerveau-3d.js`,
   `fond-cerveau.js`, `cerveau.css`) : cerveau 3D (three.js, modèle NIH « Full brain » allégé dans `assets/cerveau/`) qu'on

@@ -5,6 +5,7 @@ import * as meteo from './meteo.js';
 import * as decor from './decor.js';
 import * as cab from './curiosites.js';
 import * as bud from './budget.js';
+import { pagesEcrites, lienPage } from './journal-donnees.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -249,7 +250,7 @@ function tMeteo(m) {
 
 /* Calendrier mural + agenda (malle « agenda » dans IndexedDB) */
 let calMois = null, calJour = null;
-function tCalendrier(evts) {
+function tCalendrier(evts, ecrits = []) {
   const auj = new Date();
   if (!calMois) calMois = new Date(auj.getFullYear(), auj.getMonth(), 1);
   if (!calJour) calJour = dateLocale(auj);
@@ -257,12 +258,14 @@ function tCalendrier(evts) {
   const nb = new Date(premier.getFullYear(), premier.getMonth() + 1, 0).getDate();
   const parJour = {};
   evts.forEach((e) => { (parJour[e.date] ||= []).push(e); });
+  const pagesJour = {};
+  ecrits.forEach((p) => { if (p.date) (pagesJour[p.date] ||= []).push(p); });
   let cases = '';
   for (let i = 0; i < dec; i++) cases += '<span class="case vide" aria-hidden="true"></span>';
   for (let j = 1; j <= nb; j++) {
     const s = `${premier.getFullYear()}-${deux(premier.getMonth() + 1)}-${deux(j)}`;
-    const n = (parJour[s] || []).length;
-    cases += `<button type="button" class="case${s === dateLocale(auj) ? ' aujourdhui' : ''}${s === calJour ? ' choisi' : ''}" data-jour="${s}" aria-pressed="${s === calJour}" aria-label="${j} ${MOIS[premier.getMonth()]}${n ? `, ${n} rendez-vous` : ''}">${j}${n ? '<i aria-hidden="true"></i>' : ''}</button>`;
+    const n = (parJour[s] || []).length, nj = (pagesJour[s] || []).length;
+    cases += `<button type="button" class="case${s === dateLocale(auj) ? ' aujourdhui' : ''}${s === calJour ? ' choisi' : ''}" data-jour="${s}" aria-pressed="${s === calJour}" aria-label="${j} ${MOIS[premier.getMonth()]}${n ? `, ${n} rendez-vous` : ''}${nj ? `, ${nj} page${nj > 1 ? 's' : ''} de journal` : ''}">${j}${n ? '<i aria-hidden="true"></i>' : ''}${nj ? '<b class="cal-plume" aria-hidden="true"></b>' : ''}</button>`;
   }
   const choisi = (parJour[calJour] || []).sort((a, b) => (a.heure || '99').localeCompare(b.heure || '99'));
   const dj = new Date(calJour + 'T12:00');
@@ -283,6 +286,7 @@ function tCalendrier(evts) {
       <h3>${cap(JOURS[dj.getDay()])} ${dj.getDate()} ${MOIS[dj.getMonth()]}</h3>
       ${choisi.length ? `<ul class="rdv">${choisi.map((e) => `<li><span class="rdv-h">${esc(e.heure || 'journée')}</span><span class="rdv-t">${esc(e.titre)}</span><button type="button" class="rdv-x" data-retirer="${esc(e.id)}" aria-label="Retirer ${esc(e.titre)}">×</button></li>`).join('')}</ul>` : '<p class="petit">Rien de prévu ce jour-là.</p>'}
       <form class="rdv-ajout" data-rdv><label class="sr" for="rdv-t">Rendez-vous</label><input id="rdv-t" name="titre" placeholder="Ajouter un rendez-vous" required autocomplete="off"><label class="sr" for="rdv-h">Heure</label><input id="rdv-h" name="heure" type="time"><button class="btn">Noter</button></form>
+      <div class="cal-journal">${(pagesJour[calJour] || []).length ? `<h4>Dans ton journal</h4><ul>${pagesJour[calJour].map((p) => `<li><a href="${lienPage(p)}">${esc(p.titre || (p.extrait || '').slice(0, 42) || 'Page sans titre')}</a></li>`).join('')}</ul>` : ''}<a class="lien" href="#/journal/ecrire/${calJour}">Écrire ce jour</a></div>
     </div>
     ${avenir.length ? `<div class="cal-avenir"><h3>Bientôt</h3><ul>${avenir.map((e) => { const d = new Date(e.date + 'T12:00'); return `<li><b>${d.getDate()} ${MOIS[d.getMonth()].slice(0, 4)}.</b> ${esc(e.titre)}${e.heure ? `, ${esc(e.heure)}` : ''}</li>`; }).join('')}</ul></div>` : ''}
   </article>`;
@@ -422,9 +426,10 @@ let minuteur = 0;
 export async function rendreAccueil(vue, ctx) {
   const { malles, carteMalle, comptes, pied } = ctx;
   const now = new Date();
-  const [boite, loge, agenda, prio, routine, cabinet] = await Promise.all([
+  const [boite, loge, agenda, prio, routine, cabinet, ecrits] = await Promise.all([
     store.parMalle('boite').catch(() => []), store.parMalle('loge').catch(() => []), store.parMalle('agenda').catch(() => []),
     store.lireMeta('accueil.priorites').catch(() => null), store.lireMeta('loge.routine').catch(() => null), cab.jour().catch(() => null),
+    pagesEcrites().catch(() => []),
   ]);
   const budget = await bud.charger().catch(() => null);
   const m = meteo.releve();
@@ -435,7 +440,7 @@ export async function rendreAccueil(vue, ctx) {
   const e = cabinet || { trouves: {}, jours: [], cartes: [], carte: { n: 0 } };
   const tuiles = {
     lucarne: () => tLucarne(now, m), horloge: () => tHorloge(now), ephemeride: () => tEphemeride(now, m, evAuj), meteo: () => tMeteo(m),
-    calendrier: () => tCalendrier(agenda), priorites: () => tPriorites(prio || []), temps: () => tTemps(now),
+    calendrier: () => tCalendrier(agenda, ecrits), priorites: () => tPriorites(prio || []), temps: () => tTemps(now),
     bourse: () => tBourse(budget), courses: () => tCourses(s), armoire: () => tArmoire(s), loge: () => tLoge(loge, routine), boite: () => tBoite(boite),
     cours: () => tCours(), musique: () => tMusique(), devise: () => tDevise(), carte: () => cab.tCarte(e), cabinet: () => cab.tCabinet(e),
   };
@@ -608,8 +613,8 @@ function brancher(vue, ctx) {
   };
 }
 async function remplacerCal(vue) {
-  const agenda = await store.parMalle('agenda').catch(() => []);
-  remplacer(vue, 'calendrier', tCalendrier(agenda));
+  const [agenda, ecrits] = await Promise.all([store.parMalle('agenda').catch(() => []), pagesEcrites().catch(() => [])]);
+  remplacer(vue, 'calendrier', tCalendrier(agenda, ecrits));
   const now = new Date();
   remplacer(vue, 'ephemeride', tEphemeride(now, meteo.releve(), agenda.filter((e) => e.date === dateLocale(now))));
 }

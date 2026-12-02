@@ -406,6 +406,7 @@ vue.addEventListener('click', async (e) => {
 });
 
 /* ---------- Navigation ---------- */
+let journalOuvert = false;
 function go(h) { if (location.hash !== h) location.hash = h; else route(); }
 async function route() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -413,7 +414,8 @@ async function route() {
   fermerCapture();
   vue.onclick = vue.onchange = vue.onsubmit = null; // gestionnaires posés par l'Accueil
   if (a !== 'app') import('./hote.js').then((m) => m.quitter()).catch(() => {});
-  $('#capture-btn').hidden = a === 'app' || a === 'cerveau'; // dans une app, le bouton + ne cache pas son contenu ; dans Mon cerveau, la capture est dans les Raccourcis
+  if (a !== 'journal' && journalOuvert) { journalOuvert = false; await import('./journal.js').then((m) => m.quitterJournal()).catch(() => {}); }
+  $('#capture-btn').hidden = a === 'app' || a === 'cerveau' || (a === 'journal' && ['page', 'ecrire'].includes((b || '').split('?')[0])); // dans une app, le bouton + ne cache pas son contenu ; dans Mon cerveau, la capture est dans les Raccourcis
   if (a === 'capture') { await vueAccueil(); ouvrirCapture(); history.replaceState(null, '', '#/'); }
   else if (a === 'malle' && b) await vueMalle(b);
   else if (a === 'boite') await vueMalle('boite');
@@ -427,6 +429,7 @@ async function route() {
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
   else if (a === 'economie') { const { rendreEconomie } = await import('./economie.js'); await rendreEconomie(vue, { pied: pied(), toast, onglet: (b || 'mois').split('#')[0] }); }
+  else if (a === 'journal') { journalOuvert = true; const { rendreJournal } = await import('./journal.js'); await rendreJournal(vue, { pied: pied(), toast }, h.split('/').slice(1).join('/')); }
   else if (a === 'cerveau') { const { rendreCerveau } = await import('./cerveau.js'); await rendreCerveau(vue, { toast }); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();

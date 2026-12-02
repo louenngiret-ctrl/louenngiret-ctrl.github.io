@@ -112,6 +112,12 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .case { position: relative; min-height: 44px; border: 0; background: none; color: inherit; font: 17px "Special Elite", monospace; cursor: pointer; border-radius: 6px; font-variant-numeric: tabular-nums; }
 .case.vide { cursor: default; }
 .case i { position: absolute; left: 50%; bottom: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3f6b8f; }
+/* une page de journal ce jour-là : un petit trait de plume en haut à droite */
+.case .cal-plume { position: absolute; top: 5px; right: 6px; width: 9px; height: 3px; border-radius: 2px 0 2px 0; background: currentColor; opacity: .7; transform: rotate(-35deg); }
+.cal-journal { margin-top: 10px; font-size: 16px; }
+.cal-journal h4 { margin: 0 0 4px; font: 17px "Special Elite", monospace; }
+.cal-journal ul { margin: 0 0 6px; padding-left: 18px; }
+.cal-journal a { display: inline-block; min-height: 32px; padding: 4px 0; color: inherit; }
 .case.choisi { background: rgba(247,226,124,.65); }
 [data-amb="nuit"] .case.choisi { background: rgba(247,226,124,.18); }
 .case.aujourdhui { color: var(--accent); font-weight: bold; }

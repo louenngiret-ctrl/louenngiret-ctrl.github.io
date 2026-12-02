@@ -8,7 +8,7 @@ Aucune dépendance n'est chargée depuis internet au moment de l'usage : tout es
 | es-module-lexer | 3.0.5 | MIT | `vendor/es-module-lexer/lexer.js` | Trouver les `import` des apps pour les réécrire |
 | three.js | voir `vendor/three` | MIT | `vendor/three/` | Filtre coiffure de la Loge, cerveau 3D de Mon cerveau |
 | MediaPipe Tasks Vision | 1.2.3 | Apache 2.0 | `vendor/mediapipe/` | Suivi du visage (Loge) ; statistiques vers Google coupées |
-| Polices | — | OFL | `assets/fonts/` | Permanent Marker, Special Elite, Patrick Hand, UnifrakturMaguntia, Bodoni Moda |
+| Polices | — | OFL | `assets/fonts/` | Permanent Marker, Special Elite, Patrick Hand, UnifrakturMaguntia, Bodoni Moda ; pour le Journal (1.9.0) Caveat, Cormorant Garamond, IM Fell English (OFL) et Homemade Apple (Apache 2.0), voir `assets/journal/CREDITS.md` |
 
 Modèle 3D du cerveau : « Full brain » de Benjamin Ménard (NIH 3D, CC BY-NC-SA 4.0), allégé dans `assets/cerveau/`.
 

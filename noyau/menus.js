@@ -124,6 +124,7 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
   if (n.id === arbre.RACINE) { location.replace('#/accueil'); return; }
   if (n.type === 'lien' || n.type === 'app') { location.replace(arbre.lienDe(n)); return; }
   if (n.id === 'gestion/economie' && n.type === 'page') { location.replace('#/economie'); return; }
+  if (n.id === 'personnel/journal' && n.type === 'page') { location.replace('#/journal'); return; }
   const { couleur, encre } = arbre.couleurs(n.id);
   if (n.type === 'dossier') {
     const tous = await store.tout().catch(() => []);
