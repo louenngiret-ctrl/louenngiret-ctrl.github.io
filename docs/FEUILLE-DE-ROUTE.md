@@ -1,5 +1,8 @@
 # Feuille de route
 
+Depuis le 03/12/2026 (version 1.10.0), l'ordre des prochains chantiers suit l'[audit global](AUDIT.md), lots A à G ;
+chaque intervention est notée dans [SUIVI.md](SUIVI.md).
+
 ## Maintenant (prochaines versions, sans dépendance extérieure)
 
 1. ~~**Pages en blocs**~~ : fait en 1.2.0. Reste à venir : tableaux, bloc « fichier » dans la feuille, glisser-déposer au
