@@ -1,0 +1,44 @@
+// Registre des grands espaces de My memories (lot A de l'audit, voir docs/AUDIT.md).
+// Un espace = une route à lui (#/<route>[/…]) et, s'il remplace une page de l'arborescence, l'id de ce nœud :
+// ouvrir le nœud mène à l'espace. Le routeur (app.js) et les menus (menus.js) lisent ce registre ; pour ajouter un
+// espace, on ajoute une fiche ici au lieu de toucher au routeur.
+//
+// Fiche : {
+//   id, route,                      // route = premier segment du hash
+//   noeud,                          // id du nœud de l'arborescence remplacé par l'espace (facultatif)
+//   module: () => import(…),        // chargé seulement quand on entre
+//   rendre(m, vue, ctx, chemin),    // ctx = { pied, toast } ; chemin = ce qui suit #/<route>/
+//   quitter(m),                     // facultatif : appelé quand on quitte l'espace
+//   sansCapture(chemin),            // facultatif : true pour cacher le bouton + (il couvrirait l'écran)
+// }
+// Plus tard (lots C à E) : chercher(), aujourdhui(date), agenda(debut, fin).
+const premier = (chemin) => (chemin || '').split('/')[0].split('?')[0].split('#')[0];
+
+export const ESPACES = [
+  {
+    id: 'journal', route: 'journal', noeud: 'personnel/journal',
+    module: () => import('./journal.js'),
+    rendre: (m, vue, ctx, chemin) => m.rendreJournal(vue, ctx, chemin),
+    quitter: (m) => m.quitterJournal(),
+    sansCapture: (chemin) => ['page', 'ecrire'].includes(premier(chemin)),
+  },
+  {
+    id: 'economie', route: 'economie', noeud: 'gestion/economie',
+    module: () => import('./economie.js'),
+    rendre: (m, vue, ctx, chemin) => m.rendreEconomie(vue, { ...ctx, onglet: premier(chemin) || 'mois' }),
+  },
+  {
+    id: 'passions', route: 'passions', noeud: 'personnel/loisirs',
+    module: () => import('./passions.js'),
+    rendre: (m, vue, ctx, chemin) => m.rendrePassions(vue, ctx, chemin),
+  },
+  {
+    id: 'cerveau', route: 'cerveau',
+    module: () => import('./cerveau.js'),
+    rendre: (m, vue, ctx) => m.rendreCerveau(vue, { toast: ctx.toast }),
+    sansCapture: () => true, // la capture est dans ses Raccourcis
+  },
+];
+
+export const espaceDeRoute = (route) => ESPACES.find((e) => e.route === route) || null;
+export const espaceDuNoeud = (id) => ESPACES.find((e) => e.noeud && e.noeud === id) || null;

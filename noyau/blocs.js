@@ -10,8 +10,8 @@
 // Un bloc jeté qui avait du contenu est gardé dans « versions » (cible « blocs:<page> ») : « Blocs jetés », en bas.
 import * as store from './store.js';
 import * as arbre from './arbre.js';
+import { esc } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DATEH = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export const GENRES = {

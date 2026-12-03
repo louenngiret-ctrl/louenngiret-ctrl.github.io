@@ -11,9 +11,8 @@ import * as store from './store.js';
 import * as arbre from './arbre.js';
 import * as bud from './budget.js';
 import { chercherPartout } from './navigation.js';
+import { esc, $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const deux = (n) => String(n).padStart(2, '0');
 const jour = (d = new Date()) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 const jourDe = (t) => jour(new Date(t || 0));

@@ -2,8 +2,8 @@
 // son petit panneau, et le ticket de saisie partagé avec la page Économie (noyau/economie.js).
 // Réglages de l'appareil : localStorage « grenier.bourse » { cache, masque }.
 import * as b from './budget.js';
+import { esc } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const RACINE = new URL('../', import.meta.url).href;
 const ICI = new URL('../assets/economie/', import.meta.url).href;
 export const lienEco = (o = '') => (location.href.startsWith(`${RACINE}index.html`) || location.href.replace(/[#?].*$/, '') === RACINE ? `#/economie${o ? `/${o}` : ''}` : `${RACINE}index.html#/economie${o ? `/${o}` : ''}`);

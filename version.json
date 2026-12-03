@@ -1,7 +1,18 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "date": "2026-12-03",
   "historique": [
+    {
+      "version": "1.11.0",
+      "date": "2026-12-03",
+      "titre": "Des fondations plus solides",
+      "notes": [
+        "Rien ne change à l’écran : cette version prépare la suite de la feuille de route (audit du 3 décembre).",
+        "Les mises à jour ne se bloquent plus si une image n’arrive pas : elle sera prise la première fois que tu l’ouvres.",
+        "Les images se téléchargent six à la fois à l’installation, et celles qui ne servent plus sont rangées.",
+        "Le Journal, l’Économie, Passions et Mon cerveau sont déclarés à un seul endroit : ajouter un espace devient plus simple et plus sûr."
+      ]
+    },
     {
       "version": "1.10.0",
       "date": "2026-12-03",

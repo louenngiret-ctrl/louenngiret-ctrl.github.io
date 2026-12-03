@@ -4,6 +4,8 @@ import { MALLES, malle } from './malles.js';
 import { brancherDecor, appliquerDecor, lireDecor, UNIVERS } from './decor.js';
 import { installerNavigation } from './navigation.js';
 import * as arbre from './arbre.js';
+import { esc, $, lireCarnet } from './commun.js';
+import { espaceDeRoute } from './espaces.js';
 // carton ouvert, dessiné pour la Boîte vide
 const CARTON = `<svg class="carton-vide" viewBox="0 0 160 120" aria-hidden="true">
   <path d="M30 52 L80 64 L130 52 L130 104 L80 116 L30 104 Z" fill="#b98a55" stroke="#6e4a26" stroke-width="2"/>
@@ -16,8 +18,6 @@ const CARTON = `<svg class="carton-vide" viewBox="0 0 160 120" aria-hidden="true
 </svg>`;
 
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const vue = $('#vue');
 let VERSION = '…';
 
@@ -63,7 +63,7 @@ function carteMalle(m, compte) {
 // on le lit seulement pour afficher combien chaque malle contient.
 function comptesCarnet() {
   try {
-    const s = JSON.parse(localStorage.getItem('carnet.state') || 'null');
+    const s = lireCarnet();
     if (!s) return {};
     const items = Array.isArray(s.items) ? s.items.length : 0;
     const pieces = s.wr && Array.isArray(s.wr.pieces) ? s.wr.pieces.length : 0;
@@ -406,7 +406,7 @@ vue.addEventListener('click', async (e) => {
 });
 
 /* ---------- Navigation ---------- */
-let journalOuvert = false;
+let espaceOuvert = null; // l'espace du registre affiché (voir espaces.js)
 function go(h) { if (location.hash !== h) location.hash = h; else route(); }
 async function route() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -414,8 +414,9 @@ async function route() {
   fermerCapture();
   vue.onclick = vue.onchange = vue.onsubmit = null; // gestionnaires posés par l'Accueil
   if (a !== 'app') import('./hote.js').then((m) => m.quitter()).catch(() => {});
-  if (a !== 'journal' && journalOuvert) { journalOuvert = false; await import('./journal.js').then((m) => m.quitterJournal()).catch(() => {}); }
-  $('#capture-btn').hidden = a === 'app' || a === 'cerveau' || (a === 'journal' && ['page', 'ecrire'].includes((b || '').split('?')[0])); // dans une app, le bouton + ne cache pas son contenu ; dans Mon cerveau, la capture est dans les Raccourcis
+  const espace = espaceDeRoute(a), chemin = h.split('/').slice(1).join('/');
+  if (espaceOuvert && espaceOuvert !== espace) { const avant = espaceOuvert; espaceOuvert = null; if (avant.quitter) await avant.module().then((m) => avant.quitter(m)).catch(() => {}); }
+  $('#capture-btn').hidden = a === 'app' || Boolean(espace?.sansCapture?.(chemin)); // dans une app, le bouton + ne cache pas son contenu
   if (a === 'capture') { await vueAccueil(); ouvrirCapture(); history.replaceState(null, '', '#/'); }
   else if (a === 'malle' && b) await vueMalle(b);
   else if (a === 'boite') await vueMalle('boite');
@@ -428,10 +429,7 @@ async function route() {
   else if (a === 'admin') { const { rendreAdmin } = await import('./admin.js'); await rendreAdmin(vue, b, h.split('/').slice(2).join('/'), { barre, pied, toast }); }
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
-  else if (a === 'economie') { const { rendreEconomie } = await import('./economie.js'); await rendreEconomie(vue, { pied: pied(), toast, onglet: (b || 'mois').split('#')[0] }); }
-  else if (a === 'passions') { const { rendrePassions } = await import('./passions.js'); await rendrePassions(vue, { pied: pied(), toast }, h.split('/').slice(1).join('/')); }
-  else if (a === 'journal') { journalOuvert = true; const { rendreJournal } = await import('./journal.js'); await rendreJournal(vue, { pied: pied(), toast }, h.split('/').slice(1).join('/')); }
-  else if (a === 'cerveau') { const { rendreCerveau } = await import('./cerveau.js'); await rendreCerveau(vue, { toast }); }
+  else if (espace) { espaceOuvert = espace; await espace.rendre(await espace.module(), vue, { pied: pied(), toast }, chemin); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();
   window.scrollTo(0, 0);

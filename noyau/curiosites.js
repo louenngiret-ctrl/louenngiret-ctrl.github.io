@@ -4,8 +4,8 @@
 // État dans IndexedDB (meta « cabinet ») : { trouves: {id: date}, jours: [dates], tresor: {date, id}, carte: {date, n, vue}, cartes: [{date, n}] }
 import * as store from './store.js';
 import { DECO, tintement } from './decor.js';
+import { esc } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const deux = (n) => String(n).padStart(2, '0');
 export const aujourdhui = (d = new Date()) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 const DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });

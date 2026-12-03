@@ -1,10 +1,12 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.10.0';
+const VERSION = '1.11.0';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
 const LOURDS = 'grenier-lourds-3';
+// Dossiers pris à la demande (au premier usage) et gardés dans LOURDS : jamais nettoyés.
+const ALA_DEMANDE = ['/vendor/', '/assets/deco/', '/assets/memoires/'];
 const FICHIERS_LOURDS = [
   // Passions et découvertes : images fournies par Louenn, détourées (voir assets/passions/CREDITS.md)
   './assets/passions/affiche-cinema-rouge.webp',
@@ -712,6 +714,8 @@ const COQUILLE = [
   './noyau/store.js',
   './noyau/malles.js',
   './noyau/outils.js',
+  './noyau/commun.js',
+  './noyau/espaces.js',
   './noyau/accueil.js',
   './noyau/accueil.css',
   './noyau/journal.js',
@@ -795,10 +799,19 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     await c.addAll(COQUILLE.map((u) => new Request(u, { cache: 'reload' })));
+    // Les gros fichiers : six à la fois, et un fichier qui échoue ne bloque plus la mise à jour
+    // (il sera pris au premier usage, voir « fetch »). Avant la 1.11.0, un seul échec bloquait tout.
     const l = await caches.open(LOURDS);
-    for (const u of FICHIERS_LOURDS) {
-      if (!(await l.match(u))) await l.add(new Request(u, { cache: 'reload' }));
-    }
+    const manquants = [];
+    for (const u of FICHIERS_LOURDS) if (!(await l.match(u))) manquants.push(u);
+    let i = 0;
+    const ouvrier = async () => {
+      while (i < manquants.length) {
+        const u = manquants[i++];
+        try { await l.add(new Request(u, { cache: 'reload' })); } catch (err) { /* repris au premier usage */ }
+      }
+    };
+    await Promise.all(Array.from({ length: 6 }, ouvrier));
   })());
   // Pas de skipWaiting automatique : l'appli propose « Recharger » à Louenn.
 });
@@ -807,6 +820,13 @@ self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const cles = await caches.keys();
     await Promise.all(cles.filter((k) => k.startsWith('grenier-') && k !== CACHE && k !== LOURDS).map((k) => caches.delete(k)));
+    // Ménage du cache lourd : une image retirée de la liste (et qui n'est pas prise à la demande) s'en va.
+    const l = await caches.open(LOURDS);
+    const gardes = new Set(FICHIERS_LOURDS.map((u) => new URL(u, self.registration.scope).href));
+    for (const r of await l.keys()) {
+      const p = new URL(r.url).pathname;
+      if (new URL(r.url).origin === location.origin && !gardes.has(r.url) && !ALA_DEMANDE.some((d) => p.includes(d))) await l.delete(r);
+    }
     await self.clients.claim();
   })());
 });
@@ -830,10 +850,12 @@ self.addEventListener('fetch', (e) => {
   // Moteur d'essayage (vendor/) et modèles MediaPipe : cache d'abord, gardé entre les versions.
   const modele = url.hostname === 'storage.googleapis.com' && url.pathname.startsWith('/mediapipe-models/');
   // Les images du décor (assets/deco/) aussi : vues animées, tarot, planches, papiers peints chargés à la demande.
-  if (modele || (url.origin === location.origin && (url.pathname.includes('/vendor/') || url.pathname.includes('/assets/deco/') || url.pathname.includes('/assets/memoires/')))) {
+  // Depuis la 1.11.0, toute image de assets/ manquante (non chargée à l'installation) est prise ici et gardée.
+  const ici = url.origin === location.origin;
+  if (modele || (ici && (ALA_DEMANDE.some((d) => url.pathname.includes(d)) || url.pathname.includes('/assets/')))) {
     e.respondWith((async () => {
       const l = await caches.open(LOURDS);
-      const deja = await l.match(req);
+      const deja = await caches.match(req); // la coquille garde aussi des polices et des icônes
       if (deja) return deja;
       const rep = await fetch(req);
       if (rep.ok) l.put(req, rep.clone());

@@ -8,9 +8,8 @@
 //   Objectifs       → type « donnee », genre « objectif » { titre, echeance, etapes: [{ id, texte, fait }] }
 import * as store from './store.js';
 import * as arbre from './arbre.js';
+import { esc, $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const deux = (n) => String(n).padStart(2, '0');
 export const jour = (d = new Date()) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 const dateDe = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return new Date(a, (m || 1) - 1, j || 1); };

@@ -4,9 +4,8 @@ import * as pc from './pc.js';
 import * as arbre from './arbre.js';
 import * as fichiers from './fichiers.js';
 import { IMG, ICONE } from './plan.js';
+import { esc, $ } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
 const DATEH = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const ext = (n) => (n.includes('.') ? n.split('.').pop().slice(0, 4) : '');
 const enc = (c) => c.split('/').map(encodeURIComponent).join('/');

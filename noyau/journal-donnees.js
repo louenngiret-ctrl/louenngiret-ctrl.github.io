@@ -8,13 +8,13 @@
 // Les anciennes notes de la page Journal (blocs) sont recopiées une fois en pages, jour par jour (meta « journal.migre ») ;
 // elles restent dans la base, marquées « migre » (l'id de la page), pour que rien ne se perde.
 import * as store from './store.js';
+import { esc } from './commun.js';
 
 export const MALLE = 'personnel/journal';
 export const HUMEURS = 'personnel/humeurs';
 const deux = (n) => String(n).padStart(2, '0');
 export const jour = (d = new Date()) => `${d.getFullYear()}-${deux(d.getMonth() + 1)}-${deux(d.getDate())}`;
 export const jourDe = (t) => jour(new Date(t || 0));
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Catégories (reprises du Notion « Mon journal » de Louenn) et leurs modèles ---------- */
 const q = (t) => `<h3>${t}</h3><p><br></p>`;

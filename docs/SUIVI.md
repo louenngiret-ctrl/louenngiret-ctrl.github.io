@@ -7,17 +7,21 @@ en haut. Toujours indiquer la date et la version sur laquelle on travaille.
 
 | Date | Version | Problème identifié | Modification effectuée | Raison | Fichiers ou composants | Problèmes rencontrés | Reste à faire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 03/12/2026 | 1.10.0 | Pas de vue d'ensemble du logiciel ni de plan d'évolution | Audit des 60 écrans à 360 px et 1280 px, diagnostic classé (P1 à P3), architecture cible, feuille de route en lots A à G | Faire évoluer le logiciel par petits ensembles cohérents sans tout reconstruire | `docs/AUDIT.md`, `docs/SUIVI.md` | Aucun : 0 erreur de console, 0 défilement horizontal | Lancer le lot A après accord de Louenn sur l'ordre des lots |
+| 03/12/2026 | 1.11.0 | P1.1 : une mise à jour se bloque si un seul fichier lourd manque ; le cache lourd n'est jamais rangé | Service worker : gros fichiers six à la fois, échecs tolérés (repris au premier usage), images de `assets/` mises en cache lourd à la demande, ménage à l'activation | Les mises à jour du téléphone ne doivent jamais rester bloquées sans message | `sw.js` | Aucun : testé avec un fichier volontairement manquant (686 sur 687 en cache, mise à jour faite, image reprise ensuite) | Plus tard : précharger moins à l'installation, avec l'indicateur de stockage |
+| 03/12/2026 | 1.11.0 | P1.2 : chaque espace câblé à la main dans le routeur et les menus | Registre `noyau/espaces.js` ; le routeur et les redirections le lisent (Journal, Économie, Passions, Mon cerveau) | Ajouter un espace sans toucher au routeur ; préparer la recherche, Aujourd'hui et le calendrier commun | `noyau/espaces.js`, `app.js`, `menus.js` | Aucun : redirections et retour arrière vérifiés, bouton + toujours caché dans l'écriture du Journal et dans Mon cerveau | Lots C à E : `aujourdhui`, `chercher`, `agenda` ; styles chargés par espace (lot F) |
+| 03/12/2026 | 1.11.0 | P2.6 : `esc`, `$`, `$$` recopiés dans 22 fichiers, Carnet relu à la main | `noyau/commun.js` ; 26 fichiers l'importent, `outils.js` le ré-exporte pour les malles | Une correction à un seul endroit | `noyau/commun.js` et 26 modules du noyau | Lecture de Carnet : la copie localStorage est prise ; Carnet écrit aussi dans IndexedDB (la plus récente gagne quand on écrit, voir passions-donnees.js) | Remplacer les 7 `store.tout()` par des lectures ciblées (lot D) |
+| 03/12/2026 | 1.11.0 | P3.5 : aucune vérification automatique | `verification/verifier.js` : 63 écrans à 360 et 1280 px, console, débordement, titre, redirections, hors connexion | Voir une régression avant de publier | `verification/verifier.js` | Aucun : tout passe dans les ambiances auto, liège, kraft et nuit | L'enrichir à chaque nouvel espace |
+| 03/12/2026 | 1.10.0 | Pas de vue d'ensemble du logiciel ni de plan d'évolution | Audit des 60 écrans à 360 px et 1280 px, diagnostic classé (P1 à P3), architecture cible, feuille de route en lots A à G | Faire évoluer le logiciel par petits ensembles cohérents sans tout reconstruire | `docs/AUDIT.md`, `docs/SUIVI.md` | Aucun : 0 erreur de console, 0 défilement horizontal | Fait : lot A choisi par Louenn le 03/12/2026 |
 
 ## Idées et améliorations prévues
 
 Classées par lot de la feuille de route. Une idée faite est barrée et reportée dans le tableau de suivi.
 
 ### Lot A, fondations
-- `noyau/commun.js` : `esc`, `$`, dates, lecture de Carnet, découpe de texte (aujourd'hui recopiés dans 22 fichiers).
-- `noyau/espaces.js` : registre des espaces (route, nœud remplacé, styles, `rendre`, `chercher`, `aujourdhui`, `agenda`).
-- Service worker : préchargement léger, cache au premier usage pour les images, pas de blocage sur un fichier manquant, nettoyage du cache lourd.
-- Script de vérification (Playwright) des 60 écrans : console, débordement, textes, zones tactiles.
+- ~~`noyau/commun.js` : `esc`, `$`, dates, lecture de Carnet, découpe de texte (aujourd'hui recopiés dans 22 fichiers).~~ (1.11.0)
+- ~~`noyau/espaces.js` : registre des espaces (route, nœud remplacé, styles, `rendre`, `chercher`, `aujourdhui`, `agenda`).~~ (1.11.0)
+- ~~Service worker : préchargement léger, cache au premier usage pour les images, pas de blocage sur un fichier manquant, nettoyage du cache lourd.~~ (1.11.0)
+- ~~Script de vérification (Playwright) des 60 écrans : console, débordement, textes, zones tactiles.~~ (1.11.0)
 
 ### Lot B, navigation
 - Barre à 5 places au téléphone, un seul point de départ.
@@ -29,7 +33,7 @@ Classées par lot de la feuille de route. Une idée faite est barrée et report�
 - Décoration du tableau de bord plus bas ou repliable au téléphone.
 
 ### Lot D, recherche et liens
-- Recherche par fournisseurs, lien direct vers la fiche (œuvres, envies, souvenirs de Passions compris).
+- Recherche par fournisseurs, lien direct vers la fiche (œuvres de Passions) ; Bucket List, Wishlist, souvenirs et parcours trouvables.
 - Palette `Ctrl K` sur PC : pages, fiches et actions.
 - Liens inverses « cité dans ».
 

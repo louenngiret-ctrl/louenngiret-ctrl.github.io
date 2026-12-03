@@ -5,9 +5,8 @@
 import * as store from './store.js';
 import { HUMEURS_LISTE } from './cerveau.js';
 import { jour, lienOutil } from './organisation.js';
+import { esc, $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dateDe = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return new Date(a, (m || 1) - 1, j || 1); };
 const LONG = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 const MOIS = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });

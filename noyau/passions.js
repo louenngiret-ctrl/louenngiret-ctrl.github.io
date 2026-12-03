@@ -7,9 +7,9 @@
 import * as arbre from './arbre.js';
 import { ONGLETS, onglet, esc, lire, PAGE, pluriel } from './passions-donnees.js';
 import { LAMBREQUIN, RIDEAU, GLYCINE, FEUILLAGE, LANTERNE } from './passions-ornements.js';
+import { $ } from './commun.js';
 
 export const IMG = (n) => new URL(`../assets/passions/${n}.webp`, import.meta.url).href;
-const $ = (s, r = document) => r.querySelector(s);
 const PLUS = [['calendrier', 'Calendrier', 'horloge-romaine'], ['souvenirs', 'Souvenirs', 'tickets-admit'], ['mur', 'Mur des préférés', 'etoile-hollywood']];
 
 function scene(titre, sousTitre, fil) {

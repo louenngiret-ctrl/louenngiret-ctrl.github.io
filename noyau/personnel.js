@@ -4,9 +4,8 @@
 //   Social     → genre « personne » { titre (nom), relation, anniversaire (AAAA-MM-JJ ou --MM-JJ), contact (dernier jour où vous vous êtes parlé), note }
 import * as store from './store.js';
 import { jour } from './organisation.js';
+import { esc, $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dateDe = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return new Date(a, (m || 1) - 1, j || 1); };
 const LONG = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 const JM = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' });

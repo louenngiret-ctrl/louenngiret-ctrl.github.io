@@ -6,8 +6,8 @@
 import { esc, sur, jour, dateDe, COURT, pluriel, SORTES, GENRES, LIENS, lire, ajouter, modifier, jeter, lireUn, meta, ecrireMeta, reduireImage,
   importerLetterboxd, importerGoodreads, importerSpotify, versAgenda, ongletDeSorte } from './passions-donnees.js';
 import { IMG } from './passions.js';
+import { $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
 const etoiles = (n) => { if (!n) return ''; const p = Math.floor(n), d = n - p >= 0.5; return `<span class="ps-etoiles" aria-label="${String(n).replace('.', ',')} sur 5">${'★'.repeat(p)}${d ? '½' : ''}<i>${'☆'.repeat(5 - p - (d ? 1 : 0))}</i></span>`; };
 function surDeuxAppuis(b, texte = 'Sûr ?') {
   if (b.classList.contains('sur')) return true;

@@ -6,9 +6,9 @@ import * as arbre from './arbre.js';
 import * as fichiers from './fichiers.js';
 import * as blocs from './blocs.js';
 import { IMG, DENTELLE, EPINGLE, visuel, decoDe } from './plan.js';
+import { esc, $ } from './commun.js';
+import { espaceDuNoeud } from './espaces.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
 const HEURE = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
 const DATE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' });
 const externe = (l) => l && !l.startsWith('#');
@@ -123,9 +123,8 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
   }
   if (n.id === arbre.RACINE) { location.replace('#/accueil'); return; }
   if (n.type === 'lien' || n.type === 'app') { location.replace(arbre.lienDe(n)); return; }
-  if (n.id === 'gestion/economie' && n.type === 'page') { location.replace('#/economie'); return; }
-  if (n.id === 'personnel/journal' && n.type === 'page') { location.replace('#/journal'); return; }
-  if (n.id === 'personnel/loisirs' && n.type === 'page') { location.replace('#/passions'); return; }
+  const espace = n.type === 'page' && espaceDuNoeud(n.id); // Journal, Économie, Passions : la page mène à son espace
+  if (espace) { location.replace(`#/${espace.route}`); return; }
   const { couleur, encre } = arbre.couleurs(n.id);
   if (n.type === 'dossier') {
     const tous = await store.tout().catch(() => []);
