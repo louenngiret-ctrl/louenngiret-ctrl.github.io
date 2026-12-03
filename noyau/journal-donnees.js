@@ -188,3 +188,19 @@ export async function pagesEcrites() {
   return l.filter((e) => e.type === 'donnee' && e.genre === 'entree' && !e.jete).sort(parDate);
 }
 export const lienPage = (p) => `#/journal/page/${encodeURIComponent(p.id)}`;
+
+/* ---------- Pour la carte Aujourd'hui du tableau de bord (noyau/aujourdhui.js, lot C de l'audit) ---------- */
+/** Les pages du jour, l'humeur notée, et les pages écrites le même jour les années passées. */
+export async function aujourdhui(date = jour()) {
+  const [pages, h] = await Promise.all([pagesEcrites(), humeurDu(date).catch(() => null)]);
+  const titre = (p) => p.titre || p.extrait || 'Une page décorée';
+  const lignes = pages.filter((p) => p.date === date).map((p) => ({ texte: titre(p), lien: lienPage(p) }));
+  if (h?.titre) lignes.push({ quand: 'humeur', texte: h.titre.replace(/^Humeur : /, '') });
+  // le même jour, une autre année : un souvenir qui refait surface
+  pages.filter((p) => p.date && p.date !== date && p.date.slice(5) === date.slice(5)).slice(0, 2).forEach((p) => {
+    const n = Number(date.slice(0, 4)) - Number(p.date.slice(0, 4));
+    lignes.push({ quand: `il y a ${n} an${n > 1 ? 's' : ''}`, texte: titre(p), lien: lienPage(p) });
+  });
+  const ecrit = pages.some((p) => p.date === date);
+  return { lignes, vide: 'Pas encore de page aujourd’hui.', action: ecrit ? null : { texte: 'Écrire la page du jour', lien: `#/journal/ecrire/${date}` } };
+}

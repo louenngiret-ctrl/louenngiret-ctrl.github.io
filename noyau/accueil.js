@@ -19,7 +19,7 @@ const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 's
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const WIDGETS = [
-  ['lucarne', 'La lucarne (heure et ciel)'], ['horloge', 'L’horloge'], ['ephemeride', 'L’éphéméride'], ['meteo', 'La météo'],
+  ['aujourdhui', 'La carte Aujourd’hui'], ['lucarne', 'La lucarne (heure et ciel)'], ['horloge', 'L’horloge'], ['ephemeride', 'L’éphéméride'], ['meteo', 'La météo'],
   ['carte', 'La carte du jour'], ['cabinet', 'Le cabinet de curiosités'], ['calendrier', 'Le calendrier'], ['priorites', 'Les priorités'], ['bourse', 'Ma bourse (le solde)'], ['temps', 'Le temps qui passe'], ['courses', 'Les courses'],
   ['armoire', 'L’armoire'], ['loge', 'La Loge'], ['boite', 'La Boîte à trier'], ['cours', 'Les cours'], ['musique', 'La musique'], ['devise', 'La devise'],
 ];
@@ -446,10 +446,13 @@ export async function rendreAccueil(vue, ctx) {
   const accueil = ctx.mode === 'accueil';
   const tete = accueil ? ['lucarne'] : ['lucarne', 'ephemeride', 'horloge'];
   const corps = accueil ? ['carte', 'cabinet', 'devise'] : ['meteo', 'bourse', 'carte', 'priorites', 'devise', 'cabinet', 'cours', 'calendrier', 'courses', 'armoire', 'temps', 'loge', 'boite', 'musique'];
-  vue.innerHTML = `<section class="accueil-bento${accueil ? ' page-accueil' : ''}" aria-label="${accueil ? 'Accueil' : 'Tableau de bord'}">
+  const replie = !accueil && lire('grenier.accueil.replie', false);
+  vue.innerHTML = `<section class="accueil-bento${accueil ? ' page-accueil' : ''}${replie ? ' decor-replie' : ''}" aria-label="${accueil ? 'Accueil' : 'Tableau de bord'}">
     <h1 class="sr">${accueil ? 'Accueil' : 'Tableau de bord'}</h1>
     ${d.fanions ? guirlande() : ''}
     <div class="bento-tete">${tete.filter((id) => accueil || !caches.has(id)).map((id) => tuiles[id]()).join('')}</div>
+    ${accueil ? '' : `<button type="button" class="replier-decor" data-replier aria-expanded="${!replie}">${replie ? 'Déplier le décor' : 'Replier le décor'}</button>`}
+    ${accueil || caches.has('aujourdhui') ? '' : '<section class="tuile t-aujourdhui" data-w="aujourdhui" aria-labelledby="aj-titre" aria-busy="true"><h2 class="t-titre" id="aj-titre">Aujourd’hui</h2></section>'}
     <div class="bento">${corps.filter((id) => accueil || !caches.has(id)).map((id) => tuiles[id]()).join('')}</div>
     <section class="etagere-malles" aria-labelledby="t-malles"><h2 id="t-malles" class="t-section">Les malles</h2>
       <div class="malles">${malles.map((x) => carteMalle(x, comptes[x.id])).join('')}</div></section>
@@ -458,6 +461,7 @@ export async function rendreAccueil(vue, ctx) {
   </section>`;
   if (cabinet) cab.decorer(vue, e, d.stickers);
   brancher(vue, ctx);
+  remplirAujourdhui(vue);
   // la météo se met à jour en arrière-plan, puis on redessine ce qui en dépend
   if (meteo.lieu() && (!m || Date.now() - m.t > 30 * 60e3)) meteo.previsions().then((n) => { if (n && vue.isConnected && $('.accueil-bento', vue)) rafraichirMeteo(vue, n, agenda); });
   clearInterval(minuteur);
@@ -470,6 +474,16 @@ export async function rendreAccueil(vue, ctx) {
     remplacer(vue, 'horloge', tHorloge(new Date())); // les aiguilles repartent à l'heure exacte
     majLucarne(vue, new Date(), meteo.releve());
   };
+}
+// La carte Aujourd'hui se remplit après le reste : elle lit plusieurs espaces, le tableau de bord ne l'attend pas.
+async function remplirAujourdhui(vue) {
+  const z = $('[data-w="aujourdhui"]', vue);
+  if (!z) return;
+  try {
+    const aj = await import('./aujourdhui.js');
+    const l = await aj.sources();
+    if (z.isConnected) { z.innerHTML = aj.rendre(l); z.removeAttribute('aria-busy'); }
+  } catch (e) { z.remove(); }
 }
 // Met l'heure et le ciel à jour sans redessiner la lucarne (la vue animée et le carillon ne sautent pas).
 function majLucarne(vue, now, m) {
@@ -502,6 +516,13 @@ function brancher(vue, ctx) {
   const redessiner = () => rendreAccueil(vue, ctx);
   vue.onclick = async (e) => {
     if (e.target.closest('[data-eco-noter]')) { const { ouvrirSaisie } = await import('./bourse.js'); ouvrirSaisie({ toast: ctx.toast, fin: () => { const t = $('[data-w="bourse"]', vue); if (t) bud.charger().then((d2) => { t.outerHTML = tBourse(d2); }); } }); return; }
+    if (e.target.closest('[data-aj-ouvrir="depense"]')) { const { ouvrirSaisie } = await import('./bourse.js'); ouvrirSaisie({ toast: ctx.toast, fin: () => { remplirAujourdhui(vue); const t = $('[data-w="bourse"]', vue); if (t) bud.charger().then((d2) => { t.outerHTML = tBourse(d2); }); } }); return; }
+    const rp = e.target.closest('[data-replier]');
+    if (rp) {
+      const r = $('.accueil-bento', vue).classList.toggle('decor-replie');
+      ecrire('grenier.accueil.replie', r);
+      rp.textContent = r ? 'Déplier le décor' : 'Replier le décor'; rp.setAttribute('aria-expanded', String(!r)); return;
+    }
     const t = e.target;
     if (t.closest('[data-vue-suivante]')) {
       const v = decor.suivant('vue'); remplacer(vue, 'lucarne', tLucarne(new Date(), meteo.releve()));

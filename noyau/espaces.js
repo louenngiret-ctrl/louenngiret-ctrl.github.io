@@ -10,30 +10,36 @@
 //   rendre(m, vue, ctx, chemin),    // ctx = { pied, toast } ; chemin = ce qui suit #/<route>/
 //   quitter(m),                     // facultatif : appelé quand on quitte l'espace
 //   sansCapture(chemin),            // facultatif : true pour cacher le bouton + (il couvrirait l'écran)
+//   nom,                            // le nom montré dans la carte Aujourd'hui
+//   aujourdhui(date),               // facultatif (lot C) : ce que l'espace a pour ce jour, lu dans un module de données
+//                                   //   léger (jamais le module de l'écran) → { lignes: [{ quand, texte, lien }], vide, action }
 // }
-// Plus tard (lots C à E) : chercher(), aujourdhui(date), agenda(debut, fin).
+// Plus tard (lots D et E) : chercher(), agenda(debut, fin).
 const premier = (chemin) => (chemin || '').split('/')[0].split('?')[0].split('#')[0];
 
 export const ESPACES = [
   {
-    id: 'journal', route: 'journal', noeud: 'personnel/journal',
+    id: 'journal', route: 'journal', noeud: 'personnel/journal', nom: 'Journal',
+    aujourdhui: (date) => import('./journal-donnees.js').then((m) => m.aujourdhui(date)),
     module: () => import('./journal.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreJournal(vue, ctx, chemin),
     quitter: (m) => m.quitterJournal(),
     sansCapture: (chemin) => ['page', 'ecrire'].includes(premier(chemin)),
   },
   {
-    id: 'economie', route: 'economie', noeud: 'gestion/economie',
+    id: 'economie', route: 'economie', noeud: 'gestion/economie', nom: 'Économie',
+    aujourdhui: (date) => import('./budget.js').then((m) => m.aujourdhui(date)),
     module: () => import('./economie.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreEconomie(vue, { ...ctx, onglet: premier(chemin) || 'mois' }),
   },
   {
-    id: 'passions', route: 'passions', noeud: 'personnel/loisirs',
+    id: 'passions', route: 'passions', noeud: 'personnel/loisirs', nom: 'Passions',
+    aujourdhui: (date) => import('./passions-donnees.js').then((m) => m.aujourdhui(date)),
     module: () => import('./passions.js'),
     rendre: (m, vue, ctx, chemin) => m.rendrePassions(vue, ctx, chemin),
   },
   {
-    id: 'cerveau', route: 'cerveau',
+    id: 'cerveau', route: 'cerveau', nom: 'Mon cerveau',
     module: () => import('./cerveau.js'),
     rendre: (m, vue, ctx) => m.rendreCerveau(vue, { toast: ctx.toast }),
     sansCapture: () => true, // la capture est dans ses Raccourcis

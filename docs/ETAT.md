@@ -1,8 +1,16 @@
-# État du projet (version 1.12.0, 3 décembre 2026)
+# État du projet (version 1.13.0, 3 décembre 2026)
 
 Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies dans [SUIVI.md](SUIVI.md).
 
 ## Marche aujourd'hui
+
+- **Carte Aujourd'hui** (1.13.0, lot C de l'audit ; `noyau/aujourdhui.js`, styles `.t-aujourdhui` dans `accueil.css`) : en
+  tête du tableau de bord, sous la lucarne. Le quotidien (rendez-vous, créneaux de l'emploi du temps, anniversaires,
+  priorités, To do list, habitudes) puis chaque espace du registre qui déclare `aujourdhui(date)` : Journal (page du
+  jour, humeur, pages du même jour les années passées), Économie (dépenses notées, fixes du jour, jamais de montant),
+  Passions (prévu ce jour, en cours, défi de la semaine). Remplie après le reste ; une source en panne est laissée de
+  côté. Se cache dans Réglages comme les autres tuiles. Au téléphone, « Replier le décor » (localStorage
+  `grenier.accueil.replie`) range la fenêtre, l'éphéméride et l'horloge.
 
 - **Passions et découvertes** (1.10.0, `#/passions[/salle]`, tuile large dans Personnel ; `noyau/passions.js`,
   `passions-donnees.js`, `passions-fiches.js`, `passions-projets.js`, `passions-jeux.js`, `passions-ornements.js`,

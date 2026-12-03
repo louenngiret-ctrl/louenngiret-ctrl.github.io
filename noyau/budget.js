@@ -273,3 +273,14 @@ export function carnetResume() {
 /* ---------- Petits réglages de l'appareil (étiquette du solde) ---------- */
 export function prefs() { try { return { cache: false, masque: false, ...JSON.parse(localStorage.getItem('grenier.bourse') || '{}') }; } catch (e) { return { cache: false, masque: false }; } }
 export function ecrirePrefs(p) { const r = { ...prefs(), ...p }; try { localStorage.setItem('grenier.bourse', JSON.stringify(r)); } catch (e) { /* plein */ } window.dispatchEvent(new CustomEvent('mm:economie')); return r; }
+
+/* ---------- Pour la carte Aujourd'hui du tableau de bord (noyau/aujourdhui.js) ---------- */
+/** Les dépenses notées aujourd'hui (sans montant : la carte reste lisible par-dessus l'épaule) et les fixes du jour. */
+export async function aujourdhui(date = jourISO()) {
+  const d = await charger();
+  const n = d.mouvements.filter((m) => m.date === date && m.sens === 'depense' && !(m.source || '').startsWith('fixe:')).length;
+  const lignes = fixesAPasser(d, date.slice(0, 7)).filter((x) => Number(x.jour) === Number(date.slice(8)))
+    .map((x) => ({ quand: x.sens === 'entree' ? 'rentrée prévue' : 'à passer', texte: x.titre, lien: '#/economie/fixes' }));
+  if (n) lignes.unshift({ texte: `${n} dépense${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''} aujourd’hui`, lien: '#/economie/journal' });
+  return { lignes, vide: 'Aucune dépense notée aujourd’hui.', action: { texte: 'Noter une dépense', ouvrir: 'depense' } };
+}
