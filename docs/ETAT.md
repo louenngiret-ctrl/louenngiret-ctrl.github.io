@@ -1,4 +1,6 @@
-# État du projet (version 1.10.0, 3 décembre 2026)
+# État du projet (version 1.11.0, 3 décembre 2026)
+
+Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies dans [SUIVI.md](SUIVI.md).
 
 ## Marche aujourd'hui
 

@@ -7,8 +7,8 @@
 import { esc, jour, dateDe, COURT, pluriel, SORTES, ONGLETS, ongletDeSorte, lire, ajouter, modifier, jeter, lireUn, reduireImage,
   SOIREES, ROUE_DEPART, IDEES_SURPRISE, SORTES_SOUVENIR, defiDeLaSemaine, versAgenda } from './passions-donnees.js';
 import { IMG } from './passions.js';
+import { $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
 const auHasard = (l) => l[Math.floor(Math.random() * l.length)];
 const reduit = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 function surDeuxAppuis(b, texte = 'Sûr ?') {

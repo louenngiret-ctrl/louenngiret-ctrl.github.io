@@ -7,6 +7,7 @@
 //   genre 'ligne'      { liste, titre, ... } : matériel BTS, installation, papiers, trajets, comparateur, projets
 //   genre 'tirelire'   { titre, cible }
 // Les graines ont des identifiants fixes (eco-…) : un échange d'archives entre appareils ne crée pas de doublons.
+import { lireCarnet } from './commun.js';
 import * as store from './store.js';
 
 export const MALLE = 'economie';
@@ -244,7 +245,7 @@ export function historique(d, m = moisISO()) { return anneeScolaire(m).map((x) =
 
 /* ---------- Carnet V2 (lu seulement, localStorage « carnet.state ») ---------- */
 export function carnet() {
-  try { return JSON.parse(localStorage.getItem('carnet.state') || 'null'); } catch (e) { return null; }
+  return lireCarnet();
 }
 /** Ce que le Carnet a noté comme acheté et qui n'est pas encore dans le journal. */
 export function carnetAImporter(d) {

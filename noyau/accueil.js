@@ -6,10 +6,8 @@ import * as decor from './decor.js';
 import * as cab from './curiosites.js';
 import * as bud from './budget.js';
 import { pagesEcrites, lienPage } from './journal-donnees.js';
+import { esc, $, $$, lireCarnet } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const lire = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* plein */ } };
 const deux = (n) => String(n).padStart(2, '0');
@@ -329,7 +327,7 @@ function tPriorites(liste) {
   </article>`;
 }
 
-function carnet() { try { return JSON.parse(localStorage.getItem('carnet.state') || 'null'); } catch { return null; } }
+const carnet = lireCarnet;
 function tBourse(d) {
   if (!d) return '';
   const s = bud.solde(d), st = bud.stats(d), cible = bud.budgetTotal(d), tl = bud.tirelire(d);

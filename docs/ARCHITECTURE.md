@@ -10,6 +10,7 @@ de compilation : HTML, CSS et modules JavaScript natifs. Elle tourne sur le PC (
  Interface        accueil.js (tableau de bord)  menus.js (grand menu, dossiers, pages)  admin.js (administration)
                   navigation.js (barre, Explorer, Rechercher, Paramètres)  atelier.js  curiosites.js  hote.js (apps)
                   dossiers.js (Dossiers épinglés)  blocs.js (pages en blocs)
+ Registre         espaces.js (grands espaces : route, nœud remplacé, module)  commun.js (esc, $, plat, lireCarnet)
  Services         arbre.js (arborescence)  fichiers.js  apps.js  sauvegarde.js  pc.js (disque)  decor.js  meteo.js
  Stockage         store.js : IndexedDB « grenier », la source de vérité de l'appareil
  Coquille         sw.js (hors connexion, mises à jour)  manifest.webmanifest  index.html
@@ -68,6 +69,10 @@ Autres bases de la même origine : `carnet` (Carnet V2 : `kv`, `thumb`, `full`).
   (Rechercher les trouve).
 
 ## Routes
+
+Les grands espaces (Journal, Économie, Passions, Mon cerveau) sont déclarés dans `noyau/espaces.js` (D22) : pour en
+ajouter un, une fiche dans ce registre suffit côté routeur et menus.
+
 
 | Route | Vue |
 | --- | --- |

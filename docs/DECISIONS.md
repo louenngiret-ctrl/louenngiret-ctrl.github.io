@@ -109,3 +109,12 @@ données) et des liens de recherche. L'API Spotify et Steam demanderaient une ap
 pas sans l'accord de Louenn. Les envies de la Wishlist peuvent être écrites dans l'état de Carnet (catégories d'achats
 ou de courses), sur la copie la plus récente (`savedAt`), sans toucher au fichier de Carnet.
 
+**D22. Les espaces se déclarent dans un registre (lot A de l'audit, 1.11.0).** `noyau/espaces.js` liste les grands
+espaces qui ont leur propre route (Journal, Économie, Passions, Mon cerveau) : route, nœud de l'arborescence qu'ils
+remplacent, module chargé à l'entrée, `rendre`, `quitter`, `sansCapture`. Le routeur d'`app.js` et les redirections de
+`menus.js` lisent ce registre au lieu d'avoir une ligne par espace. Les lots suivants y ajouteront `chercher`,
+`aujourdhui` et `agenda`. Les petits outils communs (`esc`, `$`, `$$`, `plat`, `lireCarnet`) vivent dans
+`noyau/commun.js`, sans dépendance ; `outils.js` les ré-exporte pour les malles. Le service worker charge les gros
+fichiers six à la fois, ne bloque plus une mise à jour sur un échec (le fichier est pris au premier usage, toute image
+de `assets/` allant dans le cache lourd) et retire du cache lourd ce qui n'est plus dans la liste, sauf les dossiers pris
+à la demande (`ALA_DEMANDE`). Vérification : `node verification/verifier.js` (outil de développement).

@@ -9,9 +9,8 @@ import * as apps from './apps.js';
 import * as fichiers from './fichiers.js';
 import * as sauvegarde from './sauvegarde.js';
 import { STICKERS, IMG, ICONE, visuel } from './plan.js';
+import { esc, $ } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
 const DATEH = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const pl = (n, un, plusieurs = `${un}s`) => `${n} ${n > 1 ? plusieurs : un}`;
 const quand = (t) => (t ? DATEH.format(new Date(t)) : 'jamais');

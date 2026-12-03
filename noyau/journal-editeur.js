@@ -11,10 +11,8 @@ import * as arbre from './arbre.js';
 import * as jd from './journal-donnees.js';
 import { bougie, basculer, BOUGIES, srcBougie } from './bougies.js';
 import { HUMEURS_LISTE } from './cerveau.js';
+import { esc, $, $$ } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const J = new URL('../assets/journal/', import.meta.url).href;
 const DECO = new URL('../assets/deco/', import.meta.url).href;
 

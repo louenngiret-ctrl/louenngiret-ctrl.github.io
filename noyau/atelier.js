@@ -1,8 +1,8 @@
 // L'atelier de déco : on choisit l'univers, la fenêtre, l'horloge, le calendrier, les attaches…
 // Tout s'applique tout de suite, sur toutes les pages, et reste sur l'appareil.
 import * as decor from './decor.js';
+import { esc } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function choix(nom, l, val, apercu) {
   return l.map((o) => `<label class="choix-deco">

@@ -13,9 +13,10 @@
 // sont lues telles quelles : rien à migrer.
 import * as store from './store.js';
 import { jour } from './organisation.js';
+import { esc } from './commun.js';
+export { esc };
 
 export const PAGE = 'personnel/loisirs';
-export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const sur = (url) => { try { const u = new URL(url); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch (e) { return ''; } };
 export { jour };
 export const dateDe = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return new Date(a, (m || 1) - 1, j || 1); };

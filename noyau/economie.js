@@ -4,9 +4,8 @@ import * as b from './budget.js';
 import * as store from './store.js';
 import * as arbre from './arbre.js';
 import { ouvrirSaisie, appliquerMasque, IMG } from './bourse.js';
+import { esc, $ } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
 const E = (cts, rond) => `<span class="eco-m">${b.euros(cts, rond)}</span>`;
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 const DATEC = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });

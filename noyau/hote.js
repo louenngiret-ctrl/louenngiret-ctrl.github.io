@@ -8,8 +8,8 @@ import * as store from './store.js';
 import * as apps from './apps.js';
 import * as arbre from './arbre.js';
 import { lireDecor } from './decor.js';
+import { esc } from './commun.js';
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- 1. Préparer les fichiers : réécrire les références internes en marques __MM(chemin)__ ---------- */
 const MARQUE = (c) => `__MM(${c})__`;

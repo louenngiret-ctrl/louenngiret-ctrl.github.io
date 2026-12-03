@@ -10,8 +10,8 @@ import { esc, sur, jour, dateDe, COURT, pluriel, lire, ajouter, modifier, jeter,
 import { IMG } from './passions.js';
 import { THEIERE, TASSE, FEUILLAGE } from './passions-ornements.js';
 import { lienOutil } from './organisation.js';
+import { $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
 const id = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`);
 function surDeuxAppuis(b, texte = 'Sûr ?') {
   if (b.classList.contains('sur')) return true;

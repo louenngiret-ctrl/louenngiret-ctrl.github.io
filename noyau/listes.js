@@ -7,9 +7,8 @@
 //   Idées         → genre « idee »        { texte, teinte } ; « En faire un projet » crée un projet et garde l'idée
 import * as store from './store.js';
 import { jour, lienOutil } from './organisation.js';
+import { esc, $ } from './commun.js';
 
-const $ = (s, r = document) => r.querySelector(s);
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const dateDe = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return new Date(a, (m || 1) - 1, j || 1); };
 const COURT = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
 const joursDepuis = (iso) => Math.round((dateDe(jour()) - dateDe(iso)) / 864e5);

@@ -6,10 +6,9 @@ import * as store from './store.js';
 import { MALLES } from './malles.js';
 import * as arbre from './arbre.js';
 import { EPINGLE } from './plan.js';
+import { esc, $, lireCarnet } from './commun.js';
 
 const CLE = 'grenier.barre';
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = (s, r = document) => r.querySelector(s);
 const large = matchMedia('(min-width: 760px)');
 const PLACES = [['gauche', 'À gauche'], ['droite', 'À droite'], ['haut', 'En haut'], ['bas', 'En bas']];
 
@@ -91,7 +90,7 @@ async function sources() {
   });
   (await store.lireTout('fichiers').catch(() => [])).filter((f) => !f.corbeille).forEach((f) => { const p = arbre.pageDe(f.parent); l.push({ t: f.nom, ou: `Fichier, ${p.nom}`, lien: p.lien }); });
   try {
-    const c = JSON.parse(localStorage.getItem('carnet.state') || 'null');
+    const c = lireCarnet();
     if (c) {
       (Array.isArray(c.items) ? c.items : []).forEach((i) => { const t = libelle(i); if (t) l.push({ t, ou: 'Achats et courses', lien: lienMalle('achats') }); });
       (c.wr && Array.isArray(c.wr.pieces) ? c.wr.pieces : []).forEach((i) => { const t = libelle(i); if (t) l.push({ t, ou: 'Garde-robe', lien: lienMalle('garde-robe') }); });
