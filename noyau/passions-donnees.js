@@ -366,3 +366,19 @@ export const IDEES_SURPRISE = [
   ['activité', 'Apprendre trois accords de guitare ou de piano'], ['sortie', 'Un salon de thé jamais essayé'], ['activité', 'Écouter un album en entier, sans rien faire d’autre'],
   ['activité', 'Faire une partie d’échecs en ligne'], ['sortie', 'Une balade dans un jardin botanique'], ['activité', 'Regarder un court-métrage d’animation'],
 ];
+
+/* ---------- Pour la carte Aujourd'hui du tableau de bord (noyau/aujourdhui.js) ---------- */
+/** Ce qui est en cours (lecture, série, jeu…), ce qui est prévu ce jour, et le défi créatif de la semaine. */
+export async function aujourdhui(date = jour()) {
+  const tout = (await tous()).filter((e) => e.type === 'donnee' && !e.jete);
+  const fiche = (e) => `#/passions/${ongletDeSorte(e.sorte)}?fiche=${encodeURIComponent(e.id)}`;
+  const lignes = [];
+  tout.filter((e) => e.genre === 'bucket' && e.etat !== 'fait' && e.date === date).forEach((e) => lignes.push({ quand: 'prévu', texte: e.titre, lien: '#/passions/bucket' }));
+  tout.filter((e) => e.genre === 'loisir' && e.etat === 'en-cours' && e.sorte !== 'podcast')
+    .sort((a, b) => (b.modifie || b.cree || 0) - (a.modifie || a.cree || 0)).slice(0, 3)
+    .forEach((e) => lignes.push({ quand: 'en cours', texte: e.titre, lien: fiche(e) }));
+  const defi = defiDeLaSemaine(dateDe(date));
+  const releve = tout.some((e) => e.genre === 'defi' && e.semaine === defi.cle && e.fait);
+  if (!releve) lignes.push({ quand: 'défi de la semaine', texte: defi.texte, lien: '#/passions/bucket' });
+  return { lignes, vide: 'Rien en cours.' };
+}

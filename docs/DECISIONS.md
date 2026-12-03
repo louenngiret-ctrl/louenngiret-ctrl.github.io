@@ -128,3 +128,11 @@ avec l'ambiance (sans boutons quand l'univers l'impose : un lien vers l'atelier 
 tableau de bord, les liens d'administration, la version et les données. `ouvrirPanneau('explorer' | 'recherche')`
 ouvre Chercher, `ouvrirPanneau('parametres')` mène à Réglages. Les écrans d'outils (`barre()` d'`app.js`) prennent le
 bandeau des pages (`.mm-bandeau.entete-outil`) avec un fil d'Ariane qui commence par « Menu ».
+
+**D24. La carte Aujourd'hui est fournie par les espaces (lot C de l'audit, 1.13.0).** Le tableau de bord ne lit pas
+lui-même les données des espaces : chaque fiche du registre peut déclarer `aujourdhui(date)`, qui importe un module de
+données léger (`journal-donnees.js`, `budget.js`, `passions-donnees.js`, jamais le module de l'écran) et renvoie
+`{ lignes: [{ quand, texte, lien }], vide, action }`. Le quotidien (agenda, emploi du temps, anniversaires, priorités,
+To do list, habitudes) est lu dans `noyau/aujourdhui.js`, par malle, sans `store.tout()`. La carte se remplit après le
+reste du tableau de bord ; une source qui échoue est ignorée. L'Économie n'y montre aucun montant (la carte se lit
+par-dessus l'épaule). Au téléphone, le décor du haut reste affiché par défaut et se replie d'un geste, choix gardé.

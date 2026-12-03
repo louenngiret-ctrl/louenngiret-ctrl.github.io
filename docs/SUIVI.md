@@ -7,6 +7,7 @@ en haut. Toujours indiquer la date et la version sur laquelle on travaille.
 
 | Date | Version | Problème identifié | Modification effectuée | Raison | Fichiers ou composants | Problèmes rencontrés | Reste à faire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 03/12/2026 | 1.13.0 | P1.5 : pas de vue « Aujourd'hui » ; au téléphone, le décor du tableau de bord prend tout le premier écran | Carte Aujourd'hui sous la lucarne : le quotidien, puis Journal, Économie et Passions par `aujourdhui(date)` du registre ; bouton « Replier le décor » au téléphone | Savoir ce qui m'attend en ouvrant l'appli, sans passer par chaque espace | `noyau/aujourdhui.js`, `espaces.js`, `accueil.js`, `accueil.css`, `journal-donnees.js`, `budget.js`, `passions-donnees.js` | Les lignes réglées du papier ne tombaient pas sous le texte : remplacées par une marge rouge. Le bouton Replier passait sous l'étiquette du solde : rangé à gauche | Mon cerveau pourra lire les mêmes sources pour son Résumé vivant (lot D) |
 | 03/12/2026 | 1.12.0 | P1.4 : 7 onglets au téléphone, deux « accueils » | Barre à 5 places : Tableau (départ), Menu, Chercher, Journal, Cerveau ; Réglages en plus sur PC ; Accueil renommé Menu partout (barre, fils d'Ariane) | Material 3 conseille 3 à 5 destinations ; un seul point de départ | `navigation.js`, `navigation.css`, `menus.js`, fils d'Ariane de `journal.js`, `economie.js`, `passions.js`, `dossiers.js` | L'icône du Menu ressemblait à celle du Tableau : remplacée par une malle | Lot C : la carte Aujourd'hui en tête du Tableau |
 | 03/12/2026 | 1.12.0 | P2.2 : réglages à 4 endroits, ambiance bloquée par l'univers | Une seule page Réglages ; panneau Paramètres supprimé ; plus de boutons d'ambiance sans effet (lien vers l'atelier) ; Explorer fondu dans Chercher | Un réglage se trouve à un seul endroit ; « ne rien simuler » | `app.js` (`vueReglages`), `navigation.js` (`brancherReglagesBarre`), `style.css` | Les titres flottants des blocs écrasaient la grille de la barre (débordement à 360 px) : corrigé | Préférences centralisées (plus tard, P3.4) |
 | 03/12/2026 | 1.12.0 | P2.1 et P2.3 : deux systèmes d'en-tête, l'étiquette du solde sur Modifier | `barre()` rend le bandeau des pages avec un fil d'Ariane ; Modifier se range à gauche de l'étiquette (PC) ou sous elle (téléphone) | On sait toujours où l'on est et comment revenir ; aucun bouton caché | `app.js`, `menus.css`, `bourse.css` | Aucun | Composants d'en-tête partagés par tous les espaces (lot F) |
@@ -32,8 +33,8 @@ Classées par lot de la feuille de route. Une idée faite est barrée et report�
 - ~~Un en-tête commun partout, étiquette du solde rangée dedans.~~ (1.12.0)
 
 ### Lot C, Aujourd'hui
-- Carte « Aujourd'hui » en tête du tableau de bord, fournie par les espaces.
-- Décoration du tableau de bord plus bas ou repliable au téléphone.
+- ~~Carte « Aujourd'hui » en tête du tableau de bord, fournie par les espaces.~~ (1.13.0)
+- ~~Décoration du tableau de bord plus bas ou repliable au téléphone.~~ (1.13.0)
 
 ### Lot D, recherche et liens
 - Recherche par fournisseurs, lien direct vers la fiche (œuvres de Passions) ; Bucket List, Wishlist, souvenirs et parcours trouvables.

@@ -33,5 +33,5 @@ La référence complète est la Bible (titre resté « Bible du Grenier ») : ht
 - Mobile d'abord (Samsung A14), cibles tactiles de 44 px minimum, rien qui dépasse à 360 px.
 - Textes visibles et noms de fichiers livrés : vrais espaces, jamais de tirets du bas.
 - Tester en local avant d'envoyer : `node verification/verifier.js` (tous les écrans à 360 et 1280 px, console, débordement, hors connexion ; option `--ambiance=nuit`), plus un regard sur les captures.
-- Grands espaces à route propre (Journal, Économie, Passions, Mon cerveau) : déclarés dans `noyau/espaces.js` (D22), pas de nouvelle ligne dans le routeur. Outils communs (`esc`, `$`, `plat`, `lireCarnet`) : `noyau/commun.js`, ne pas les recopier.
+- Grands espaces à route propre (Journal, Économie, Passions, Mon cerveau) : déclarés dans `noyau/espaces.js` (D22), pas de nouvelle ligne dans le routeur. Ce qu'un espace a pour le jour passe par `aujourdhui(date)` de sa fiche (D24), lu dans un module de données léger. Outils communs (`esc`, `$`, `plat`, `lireCarnet`) : `noyau/commun.js`, ne pas les recopier.
 - Audit et feuille de route : `docs/AUDIT.md` ; chaque intervention ajoute une ligne datée et versionnée en tête de `docs/SUIVI.md`.

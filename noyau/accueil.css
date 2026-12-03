@@ -270,3 +270,37 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .tb-bas { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
 .tb-noter { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 4px; background: #2e2412; color: #f3e9cb; font: 15px "Special Elite", monospace; cursor: pointer; }
 .tb-tirelire { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: inherit; }
+
+/* ---------- Aujourd'hui (lot C de l'audit) : la page du jour d'un agenda papier, posée sous la lucarne ----------
+   Papier ligné, date au tampon rouge ; une rubrique par source (le quotidien, puis Journal, Économie, Passions). */
+.t-aujourdhui { color-scheme: light; margin: 0 0 12px; padding: 16px 16px 12px; color: #2a1d12; border-radius: 3px;
+  background: linear-gradient(90deg, transparent 6px, rgba(163,39,28,.35) 6px 7.5px, transparent 7.5px), var(--papier-eph);
+  box-shadow: 0 2px 0 rgba(0,0,0,.1), 0 16px 26px -14px rgba(40,20,5,.55); }
+.t-aujourdhui[aria-busy="true"] { min-height: 120px; }
+.aj-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 6px; }
+.aj-tete .t-titre { margin: 0; }
+.aj-date { margin: 0; padding: 1px 8px; border: 2px solid #a3271c; border-radius: 3px; color: #a3271c; font: 15px "Special Elite", monospace; transform: rotate(-1.5deg); }
+.aj-groupes { display: grid; gap: 10px; }
+.aj-groupe { min-width: 0; }
+.aj-groupe h3 { display: flex; align-items: center; min-height: 32px; margin: 0 0 2px; font: 13px "Special Elite", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b4d2e; }
+.aj-groupe h3 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.aj-groupe h3 a::after { content: "›"; margin-left: 6px; font-size: 16px; }
+.aj-groupe ul { list-style: none; margin: 0; padding: 0; }
+.aj-groupe li > a, .aj-groupe li > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; margin: 0; padding: 6px 0; color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(60,40,20,.18); }
+.aj-groupe li > a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.aj-groupe small { flex: 0 0 auto; font: 13px "Special Elite", monospace; color: #7a5c3c; }
+.aj-groupe span { flex: 1 1 14ch; min-width: 0; font: 19px/1.2 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.aj-vide { margin: 4px 0; font: 17px "Patrick Hand", cursive; color: #6f5a44; }
+.aj-action { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; color: #a3271c; font: 15px "Special Elite", monospace; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Le bouton pour replier le décor : au téléphone seulement (la lucarne, l'éphéméride et l'horloge prennent l'écran) */
+.replier-decor { display: block; margin: -4px auto 10px 0; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--encre); font: 14px "Special Elite", monospace; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 759px) {
+  .decor-replie .t-lucarne .vitre, .decor-replie .t-ephemeride, .decor-replie .t-horloge { display: none; }
+  .decor-replie .t-lucarne { padding-top: 4px; }
+}
+@media (min-width: 760px) {
+  .replier-decor { display: none; }
+  .t-aujourdhui { margin-bottom: 16px; padding: 18px 22px 14px; }
+  .aj-groupes { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 26px; }
+}
+[data-amb="nuit"] .t-aujourdhui { box-shadow: 0 2px 0 rgba(0,0,0,.3), 0 16px 26px -14px rgba(0,0,0,.8); }
