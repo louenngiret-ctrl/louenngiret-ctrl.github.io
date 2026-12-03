@@ -27,7 +27,8 @@ La référence complète est la Bible (titre resté « Bible du Grenier ») : ht
 - Dossiers épinglés (`noyau/pc.js`, `dossiers.js`) : poignées File System Access dans la meta `pc.epingles`, jamais dans les archives ; recopier en mémoire tout `File` du disque avant de le garder ; avant d'écraser ou de jeter un fichier du disque, garder sa version.
 - Pas de serveur pour l'instant (choix de Louenn, 26/11/2026) : échange entre appareils par archive fusionnée (`fusionnerArchive`).
 - Synchro : rien de simulé. Créer un projet Supabase (ou tout compte) seulement avec l'accord explicite de Louenn (`docs/SYNCHRO.md`).
-- Routes : `#/` tableau de bord (s'ouvre en premier), `#/accueil` grand menu, `#/cerveau` Mon cerveau, `#/journal[/…]` le Journal (voir docs/DECISIONS.md D20), `#/n/<id>` un nœud (`#/s/…` alias), `#/app/<id>`, `#/pc`, `#/admin/<arbre|apps|sauvegardes|corbeille>`, `#/ressources/<principal|categories|ressource>`.
+- Barre (D23) : cinq places au téléphone (Tableau, Menu, Chercher, Journal, Cerveau), Réglages en plus sur grand écran ; tous les réglages dans `#/reglages`. Ne pas rajouter d'onglet sans en retirer un.
+- Routes : `#/` tableau de bord (s'ouvre en premier), `#/accueil` grand menu (appelé « Menu »), `#/cerveau` Mon cerveau, `#/journal[/…]` le Journal (voir docs/DECISIONS.md D20), `#/n/<id>` un nœud (`#/s/…` alias), `#/app/<id>`, `#/pc`, `#/admin/<arbre|apps|sauvegardes|corbeille>`, `#/ressources/<principal|categories|ressource>`.
 - Licences : ne jamais mettre dans le dépôt public des fichiers dont la licence interdit la redistribution (refusés le 26/11/2026 : textures TextureVault « grunge halftone », papiers Novanture). Les remplacer par des effets CSS ou SVG.
 - Mobile d'abord (Samsung A14), cibles tactiles de 44 px minimum, rien qui dépasse à 360 px.
 - Textes visibles et noms de fichiers livrés : vrais espaces, jamais de tirets du bas.

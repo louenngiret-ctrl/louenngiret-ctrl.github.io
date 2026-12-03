@@ -32,14 +32,14 @@ export async function rendreDossiers(vue, chemin, { pied, toast }) {
   urls.forEach((u) => URL.revokeObjectURL(u)); urls = [];
   const [epId, ...reste] = (chemin || '').split('/').filter(Boolean).map(decodeURIComponent);
   if (!pc.possible()) {
-    vue.innerHTML = cadre('Dossiers épinglés', [['Accueil', '#/accueil'], ['Dossiers épinglés']], `<p class="mm-chantier">Ce navigateur ne sait pas ouvrir les dossiers de l’appareil. Ouvre My memories dans Chrome ou Edge sur le PC (ou Chrome à jour sur le téléphone).</p>`) + pied;
+    vue.innerHTML = cadre('Dossiers épinglés', [['Menu', '#/accueil'], ['Dossiers épinglés']], `<p class="mm-chantier">Ce navigateur ne sait pas ouvrir les dossiers de l’appareil. Ouvre My memories dans Chrome ou Edge sur le PC (ou Chrome à jour sur le téléphone).</p>`) + pied;
     return;
   }
   if (!epId) return accueil(vue, { pied, toast });
   const e = await pc.epingle(epId);
   if (!e) { location.replace('#/pc'); return; }
   if ((await pc.acces(e.handle)) !== 'granted') {
-    vue.innerHTML = cadre(e.nom, [['Accueil', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom]], `<div class="pc-acces"><p>Le navigateur demande ton accord à chaque nouvelle session pour ouvrir « ${esc(e.nom)} ».</p><button type="button" class="btn" data-acces>Rouvrir l’accès</button></div>`) + pied;
+    vue.innerHTML = cadre(e.nom, [['Menu', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom]], `<div class="pc-acces"><p>Le navigateur demande ton accord à chaque nouvelle session pour ouvrir « ${esc(e.nom)} ».</p><button type="button" class="btn" data-acces>Rouvrir l’accès</button></div>`) + pied;
     vue.onclick = async (ev) => { if (ev.target.closest('[data-acces]')) { if ((await pc.acces(e.handle, true)) === 'granted') rendreDossiers(vue, chemin, { pied, toast }); else toast('Accès refusé'); } };
     return;
   }
@@ -51,7 +51,7 @@ export async function rendreDossiers(vue, chemin, { pied, toast }) {
 async function accueil(vue, { pied, toast }) {
   const l = await pc.epingles();
   const etats = await Promise.all(l.map((e) => pc.acces(e.handle)));
-  vue.innerHTML = cadre('Dossiers épinglés', [['Accueil', '#/accueil'], ['Dossiers épinglés']], `
+  vue.innerHTML = cadre('Dossiers épinglés', [['Menu', '#/accueil'], ['Dossiers épinglés']], `
     <div class="pc-actions"><button type="button" class="btn" data-epingler-dossier>Épingler un dossier</button><button type="button" class="btn-sobre" data-epingler-fichiers>Épingler des fichiers</button></div>
     ${l.length ? `<ul class="pc-epingles">${l.map((e, i) => `<li class="pc-epingle">
       <a href="#/pc/${encodeURIComponent(e.id)}"><img src="${ICONE(e.genre === 'dossier' ? 'i075' : 'i089')}" alt="" aria-hidden="true"><span><b>${esc(e.nom)}</b><small>${e.genre === 'dossier' ? 'Dossier' : 'Fichier'}${etats[i] === 'granted' ? '' : ', accès à redonner'}</small></span></a>
@@ -74,7 +74,7 @@ async function dossier(vue, e, chemin, { pied, toast }) {
   try { d = await pc.dossierAu(e, chemin); } catch (err) { toast('Ce dossier n’existe plus'); location.replace(`#/pc/${encodeURIComponent(e.id)}`); return; }
   const l = await pc.entrees(d);
   const morceaux = chemin.split('/').filter(Boolean);
-  const fil = [['Accueil', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom, `#/pc/${encodeURIComponent(e.id)}`], ...morceaux.map((m, i) => [m, `#/pc/${encodeURIComponent(e.id)}/${enc(morceaux.slice(0, i + 1).join('/'))}`])];
+  const fil = [['Menu', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom, `#/pc/${encodeURIComponent(e.id)}`], ...morceaux.map((m, i) => [m, `#/pc/${encodeURIComponent(e.id)}/${enc(morceaux.slice(0, i + 1).join('/'))}`])];
   const ici = (n) => `#/pc/${encodeURIComponent(e.id)}/${enc([...morceaux, n].join('/'))}`;
   vue.innerHTML = cadre(morceaux.at(-1) || e.nom, fil, `
     <div class="pc-actions">
@@ -152,7 +152,7 @@ async function ficheFichier(vue, { e, d, chemin, fh, toast, apres }) {
   };
 }
 async function ouvrirFichierSeul(vue, e, { pied, toast }) {
-  vue.innerHTML = cadre(e.nom, [['Accueil', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom]], '<p class="petit">Fichier épinglé.</p>') + pied;
+  vue.innerHTML = cadre(e.nom, [['Menu', '#/accueil'], ['Dossiers épinglés', '#/pc'], [e.nom]], '<p class="petit">Fichier épinglé.</p>') + pied;
   try { await ficheFichier(vue, { e, d: null, chemin: '', fh: e.handle, toast, apres: null }); } catch (err) { toast(`Fichier introuvable : ${err.message}`); }
   $('[data-fiche]', vue).addEventListener('close', () => { if (location.hash.startsWith('#/pc/')) location.hash = '#/pc'; }, { once: true });
 }

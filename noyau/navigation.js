@@ -1,5 +1,6 @@
 // La barre de navigation de My memories : toujours au même endroit, comme dans un logiciel.
-// Accueil en haut, Explorer, Rechercher, Paramètres, et Tableau de bord tout en bas.
+// Depuis la 1.12.0 (lot B de l'audit) : Tableau de bord (le point de départ), Menu (le grand menu), Chercher (recherche
+// et, champ vide, l'arbre de toutes les pages), puis Journal et Mon cerveau ; Réglages en plus sur grand écran.
 // À gauche sur PC, en bas sur téléphone ; déplaçable (poignée ou Paramètres), une place par type d'écran.
 // Réglage sur l'appareil : localStorage « grenier.barre » { pc, tel, noms, ouverts }.
 import * as store from './store.js';
@@ -109,6 +110,8 @@ async function chercher(q) {
   const p = plat(q.trim());
   const res = $('#rail-resultats');
   if (!res) return;
+  const arbreVue = $('#rail-arbre');
+  if (arbreVue) arbreVue.hidden = Boolean(p); // champ vide : l'arbre de toutes les pages ; un mot : les résultats
   if (!p) { res.innerHTML = ''; return; }
   cache ||= await sources();
   const t = cache.filter((x) => plat(x.t).includes(p)).slice(0, 40);
@@ -119,35 +122,48 @@ async function chercher(q) {
 function vueRecherche() {
   return `<label class="champ-recherche"><span>Chercher dans tout My memories</span>
     <input type="search" id="rail-q" autocomplete="off" placeholder="Une page, une note, une course…" enterkeyhint="search"></label>
-    <div id="rail-resultats"></div>`;
+    <div id="rail-resultats"></div>
+    <div id="rail-arbre">${vueExplorer()}</div>`;
 }
 
-/* ---------- Paramètres ---------- */
-function vueParametres() {
+/* ---------- Réglages de la barre (affichés dans la page Réglages depuis la 1.12.0) ---------- */
+function vueReglagesBarre() {
   const p = placeActuelle(), r = lire();
-  return `<fieldset class="rail-places"><legend>La barre ${large.matches ? 'sur cet écran large' : 'sur ce téléphone'}</legend>
+  return `<fieldset class="rail-places"><legend>Sa place ${large.matches ? 'sur cet écran large' : 'sur ce téléphone'}</legend>
     <div class="rail-places-grille">${PLACES.map(([id, nom]) => `<button type="button" data-place="${id}" aria-pressed="${p === id}">${nom}</button>`).join('')}</div></fieldset>
-    <button type="button" class="rail-interrupteur" data-noms aria-pressed="${r.noms}"><span>Noms sous les icônes</span><span class="inter" aria-hidden="true"></span></button>
-    <ul class="rail-liens">
-      <li><a href="#/admin">Administration : pages, apps, sauvegardes</a></li><li><a href="#/deco">Atelier de déco</a></li><li><a href="#/reglages">Ambiance, tuiles et sauvegarde</a></li>
-      <li><a href="#/ressources">Ressources</a></li><li><a href="#/cabinet">Cabinet de curiosités</a></li><li><a href="#/nouveautes">Quoi de neuf</a></li>
-    </ul>`;
+    <button type="button" class="rail-interrupteur" data-noms aria-pressed="${r.noms}"><span>Noms sous les icônes</span><span class="inter" aria-hidden="true"></span></button>`;
+}
+/** Pose les réglages de la barre dans un conteneur (page Réglages) et les fait marcher. */
+export function brancherReglagesBarre(zone) {
+  zone.innerHTML = vueReglagesBarre();
+  zone.addEventListener('click', (e) => {
+    const p = e.target.closest('[data-place]');
+    if (p) { placer(p.dataset.place); zone.querySelectorAll('[data-place]').forEach((x) => x.setAttribute('aria-pressed', String(x === p))); return; }
+    const n = e.target.closest('[data-noms]');
+    if (n) { const v = !lire().noms; ecrire({ noms: v }); appliquer(); n.setAttribute('aria-pressed', String(v)); }
+  });
 }
 
 /* ---------- Le panneau ---------- */
-const TITRES = { explorer: 'Explorer', recherche: 'Rechercher', parametres: 'Paramètres' };
+const TITRES = { recherche: 'Chercher' };
 let ouvert = null;
-export function ouvrirPanneau(nom) { if (ouvert !== nom) ouvrir(nom); }
+// « explorer » et « recherche » ouvrent le même panneau depuis la 1.12.0 ; « parametres » mène à la page Réglages.
+export function ouvrirPanneau(nom) {
+  if (nom === 'parametres') { location.hash = '#/reglages'; return; }
+  if (ouvert !== 'recherche') ouvrir('recherche');
+}
 function ouvrir(nom) {
   const pan = $('#panneau');
   if (ouvert === nom) return fermer();
   ouvert = nom;
   pan.innerHTML = `<div class="panneau-tete"><h2 id="panneau-titre">${TITRES[nom]}</h2>
     <button type="button" class="panneau-fermer" data-fermer aria-label="Fermer le panneau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="panneau-corps">${nom === 'explorer' ? vueExplorer() : nom === 'recherche' ? vueRecherche() : vueParametres()}</div>`;
+    <div class="panneau-corps">${vueRecherche()}</div>`;
   pan.hidden = false; $('#panneau-fond').hidden = false;
   majOnglets();
-  if (nom === 'recherche') { cache = null; setTimeout(() => $('#rail-q')?.focus(), 30); }
+  cache = null;
+  // au téléphone, on ne fait pas sortir le clavier tout de suite : l'arbre reste visible
+  if (large.matches) setTimeout(() => $('#rail-q')?.focus(), 30);
   else $('#panneau-titre').tabIndex = -1, $('#panneau-titre').focus({ preventScroll: true });
 }
 function fermer(rendreFocus = true) {
@@ -157,11 +173,16 @@ function fermer(rendreFocus = true) {
   majOnglets();
   if (rendreFocus && avant) $(`.rail [data-panneau="${avant}"]`)?.focus();
 }
+// Quel onglet s'allume pour quelle route : tout ce qui se range dans l'arbre allume Menu ; les réglages allument Réglages.
+const ROUTES_ONGLET = {
+  tableau: [''], accueil: ['accueil', 'n', 's', 'ressources', 'passions', 'economie', 'pc', 'cabinet', 'boite', 'malle'],
+  reglages: ['reglages', 'admin', 'deco', 'nouveautes'],
+};
 function majOnglets() {
   const route = location.hash.replace(/^#\/?/, '').split('/')[0];
   document.querySelectorAll('.rail-onglet').forEach((b) => {
     if (b.dataset.panneau) { b.setAttribute('aria-expanded', String(ouvert === b.dataset.panneau)); b.classList.toggle('actif', ouvert === b.dataset.panneau); return; }
-    const ici = !ouvert && (b.dataset.route === 'accueil' ? ['accueil', 's', 'ressources'].includes(route) : ['cerveau', 'journal'].includes(b.dataset.route) ? route === b.dataset.route : route === '');
+    const ici = !ouvert && (ROUTES_ONGLET[b.dataset.route] || [b.dataset.route]).includes(route);
     b.classList.toggle('actif', ici);
     if (ici) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -206,6 +227,7 @@ function bordProche(x, y) {
 /* ---------- Installation ---------- */
 const ICONES = {
   accueil: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  menu: '<path d="M3 10h18v10H3z"/><path d="M4 10l2-6h12l2 6"/><path d="M10 13h4v3h-4z"/><path d="M3 15h7M14 15h7"/>',
   explorer: '<path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6"/><path d="M8 14h8M8 17h5"/>',
   recherche: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/>',
   parametres: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
@@ -220,14 +242,13 @@ export function installerNavigation() {
   const nav = document.createElement('nav');
   nav.className = 'rail'; nav.setAttribute('aria-label', 'Navigation de My memories');
   nav.innerHTML = `<button type="button" class="rail-poignee" aria-label="Déplacer la barre"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="6" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/></svg></button>
-    <a class="rail-onglet" data-route="accueil" href="#/accueil">${ico('accueil')}<span>Accueil</span></a>
-    <button type="button" class="rail-onglet" data-panneau="explorer" aria-controls="panneau" aria-expanded="false">${ico('explorer')}<span>Explorer</span></button>
-    <button type="button" class="rail-onglet" data-panneau="recherche" aria-controls="panneau" aria-expanded="false">${ico('recherche')}<span class="nom-long">Rechercher</span><span class="nom-court" aria-hidden="true">Chercher</span></button>
-    <button type="button" class="rail-onglet" data-panneau="parametres" aria-controls="panneau" aria-expanded="false">${ico('parametres')}<span class="nom-long">Paramètres</span><span class="nom-court" aria-hidden="true">Réglages</span></button>
+    <a class="rail-onglet" data-route="tableau" href="#/">${ico('tableau')}<span class="nom-long">Tableau de bord</span><span class="nom-court" aria-hidden="true">Tableau</span></a>
+    <a class="rail-onglet" data-route="accueil" href="#/accueil">${ico('menu')}<span>Menu</span></a>
+    <button type="button" class="rail-onglet" data-panneau="recherche" aria-controls="panneau" aria-expanded="false">${ico('recherche')}<span>Chercher</span></button>
     <span class="rail-espace" aria-hidden="true"></span>
     <a class="rail-onglet" data-route="journal" href="#/journal">${ico('journal')}<span>Journal</span></a>
     <a class="rail-onglet" data-route="cerveau" href="#/cerveau">${ico('cerveau')}<span class="nom-long">Mon cerveau</span><span class="nom-court" aria-hidden="true">Cerveau</span></a>
-    <a class="rail-onglet" data-route="tableau" href="#/">${ico('tableau')}<span class="nom-long">Tableau de bord</span><span class="nom-court" aria-hidden="true">Tableau</span></a>`;
+    <a class="rail-onglet rail-large-seul" data-route="reglages" href="#/reglages">${ico('parametres')}<span>Réglages</span></a>`;
   const pan = document.createElement('aside');
   pan.id = 'panneau'; pan.className = 'panneau'; pan.hidden = true; pan.setAttribute('aria-labelledby', 'panneau-titre');
   const fond = document.createElement('div');

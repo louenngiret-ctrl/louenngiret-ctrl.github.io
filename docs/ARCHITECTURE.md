@@ -8,7 +8,7 @@ de compilation : HTML, CSS et modules JavaScript natifs. Elle tourne sur le PC (
 
 ```
  Interface        accueil.js (tableau de bord)  menus.js (grand menu, dossiers, pages)  admin.js (administration)
-                  navigation.js (barre, Explorer, Rechercher, Paramètres)  atelier.js  curiosites.js  hote.js (apps)
+                  navigation.js (barre, Chercher avec l'arbre)  atelier.js  curiosites.js  hote.js (apps)
                   dossiers.js (Dossiers épinglés)  blocs.js (pages en blocs)
  Registre         espaces.js (grands espaces : route, nœud remplacé, module)  commun.js (esc, $, plat, lireCarnet)
  Services         arbre.js (arborescence)  fichiers.js  apps.js  sauvegarde.js  pc.js (disque)  decor.js  meteo.js
@@ -51,7 +51,7 @@ Autres bases de la même origine : `carnet` (Carnet V2 : `kv`, `thumb`, `full`).
 - Un identifiant ne change jamais, même si la page est renommée ou déplacée : les notes, fichiers et liens restent attachés.
 - Chaque modification garde l'ancienne version (store `versions`). Supprimer = mettre à la corbeille (`corbeille: true`).
 - Les couleurs s'héritent : une page sans couleur prend celle de son dossier.
-- Les menus, l'Explorer, Rechercher et Ressources lisent tous l'arbre. Un événement `mm:arbre` prévient les vues ouvertes.
+- Les menus, Chercher (recherche et arbre) et Ressources lisent tous l'arbre. Un événement `mm:arbre` prévient les vues ouvertes.
 
 ## Les pages en blocs (blocs.js)
 

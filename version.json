@@ -1,7 +1,20 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "date": "2026-12-03",
   "historique": [
+    {
+      "version": "1.12.0",
+      "date": "2026-12-03",
+      "titre": "Une navigation plus simple",
+      "notes": [
+        "La barre du téléphone passe à cinq places : Tableau, Menu, Chercher, Journal, Cerveau. Le tableau de bord est le point de départ.",
+        "Accueil s’appelle maintenant Menu : c’est le grand menu de toutes tes pages.",
+        "Chercher réunit la recherche et l’arbre de toutes les pages : sans mot, tu vois l’arbre ; avec un mot, les résultats.",
+        "Une seule page Réglages : la barre, l’ambiance, la déco, le tableau de bord, le rangement des pages, l’appli et tes données. Sur PC, elle a sa place dans la barre.",
+        "Réglages, Administration, Atelier, Cabinet, Boîte et Quoi de neuf ont le même en-tête que les pages, avec le chemin pour revenir.",
+        "L’étiquette « ma bourse » ne cache plus le bouton Modifier des dossiers."
+      ]
+    },
     {
       "version": "1.11.0",
       "date": "2026-12-03",

@@ -34,7 +34,7 @@ export async function rendrePassions(vue, { pied, toast }, chemin = '') {
   const [id] = String(chemin || '').split('?')[0].split('/');
   const o = onglet(id), plus = PLUS.find((p) => p[0] === id);
   const n = arbre.noeud(PAGE), nomPage = n && !n.corbeille ? n.nom : 'Passions et découvertes';
-  const fil = [['Accueil', '#/accueil'], ...(arbre.noeud('personnel') ? [[arbre.noeud('personnel').nom, '#/n/personnel']] : []), [nomPage, '#/passions'], ...(o || plus ? [[o ? o.nom : plus[1], null]] : [])];
+  const fil = [['Menu', '#/accueil'], ...(arbre.noeud('personnel') ? [[arbre.noeud('personnel').nom, '#/n/personnel']] : []), [nomPage, '#/passions'], ...(o || plus ? [[o ? o.nom : plus[1], null]] : [])];
   const titre = o ? o.nom : plus ? plus[1] : nomPage;
   const sous = o ? `${o.sous}. Bienvenue dans ${o.objet}.` : plus ? '' : 'Tout ce que tu regardes, lis, écoutes, joues, visites, découvres, apprends et rêves de faire.';
   vue.innerHTML = `<section class="ps${o ? ` ps-o-${o.id}` : plus ? ` ps-o-${plus[0]}` : ' ps-hall'}" aria-labelledby="ps-titre" style="${o ? `--teinte:${o.teinte}` : ''}">

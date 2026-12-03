@@ -156,3 +156,8 @@ a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); 
 .arbre-ligne.carnet { color: #4d3a2c; }
 .arbre-ligne.carnet .tampon-avenir { border-color: #7a5434; color: #7a5434; }
 .panneau-note:empty { display: none; }
+
+/* 1.12.0 : Réglages n'est dans la barre que sur grand écran (au téléphone : Menu, et la page Réglages) */
+@media (max-width: 759.98px) { .rail-large-seul { display: none !important; } }
+#rail-arbre { margin-top: 14px; }
+#rail-arbre[hidden] { display: none !important; }
