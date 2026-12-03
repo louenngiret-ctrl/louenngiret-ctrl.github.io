@@ -58,7 +58,7 @@
 .mm-soleil { top: -16px; right: -18px; transform: rotate(14deg); } .mm-lune { bottom: -10px; left: -18px; width: 44px; transform: rotate(-10deg); }
 
 .mm-outils { grid-area: outi; display: flex; justify-content: space-around; gap: 8px; padding: 6px 0; }
-.mm-rond { display: grid; justify-items: center; gap: 4px; min-width: 76px; padding: 0; border: 0; background: none; color: var(--encre); cursor: pointer; font-size: 13px; }
+.mm-rond { text-decoration: none; display: grid; justify-items: center; gap: 4px; min-width: 76px; padding: 0; border: 0; background: none; color: var(--encre); cursor: pointer; font-size: 13px; }
 .mm-rond svg { box-sizing: content-box; width: 28px; height: 28px; padding: 15px; border-radius: 50%; fill: none; stroke: #fbf1df; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
   background: radial-gradient(circle, rgba(255,255,255,.14) 28%, transparent 31%) 0 0 / 7px 7px, var(--encre-mm); box-shadow: 0 0 0 3px #c9993a, 0 6px 10px -4px rgba(15,8,12,.6); transition: transform .2s cubic-bezier(.3,1.5,.5,1); }
 .mm-rond:hover svg, .mm-rond:focus-visible svg { transform: translateY(-3px) rotate(-6deg); }
@@ -166,3 +166,9 @@
 .mm-sous .mm-passions .mm-fond { background: radial-gradient(120% 90% at 30% 20%, #6e1f2b, #3a0f19 70%); }
 .mm-sous .mm-passions .mm-hero { height: 86%; max-width: 54%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
 @media (min-width: 860px) { .mm-sous .taille-l { grid-row: span 2; } }
+
+/* ---------- En-tête des écrans d'outils (1.12.0, lot B de l'audit) : le bandeau des pages, en bois ---------- */
+.entete-outil { --k: 16px; --c: #5d4a3b; --e: #fbf1df; box-sizing: border-box; width: calc(100% - 2 * max(3vw, 12px)); max-width: 860px;
+  margin: 18px auto 0; min-height: 96px; padding-right: calc(var(--k) + 24px); }
+.entete-outil h1 { font-size: clamp(28px, 5vw, 42px); }
+.entete-outil + .page, .entete-outil + section { padding-top: 14px; }

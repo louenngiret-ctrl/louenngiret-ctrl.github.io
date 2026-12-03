@@ -48,7 +48,7 @@ function billet(d) {
     <svg class="eco-guilloche" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<path d="M0 ${100 + Math.sin(i) * 6} ${Array.from({ length: 21 }, (_, x) => `L${x * 20} ${100 + Math.sin(x * 0.7 + i * 0.45) * (30 + i * 4)}`).join(' ')}"/>`).join('')}</svg>
     <img class="eco-pilastre g" src="${IMG('pilastre')}" alt="" aria-hidden="true"><img class="eco-pilastre d" src="${IMG('pilastre')}" alt="" aria-hidden="true">
     <div class="eco-medaillon" aria-hidden="true"><img src="${IMG('lune')}" alt=""></div>
-    <nav class="eco-fil" aria-label="Fil d’Ariane"><a href="#/accueil">Accueil</a> › <a href="#/n/gestion">Gestion et administration</a> › <span>Économie</span></nav>
+    <nav class="eco-fil" aria-label="Fil d’Ariane"><a href="#/accueil">Menu</a> › <a href="#/n/gestion">Gestion et administration</a> › <span>Économie</span></nav>
     <h1 id="mm-titre">Économie</h1>
     <p class="eco-solde-l">Ce que j’ai sur le compte</p>
     <p class="eco-solde">${E(s)}</p>

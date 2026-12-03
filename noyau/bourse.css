@@ -97,3 +97,11 @@ body:has(> .bourse-etiquette:not([hidden])) .barre { padding-right: 116px; }
 .tk-jeter { border: 1.5px solid #a32019; background: none; color: #a32019; }
 .tk-bas { margin: 0; text-align: center; font-size: 13px; opacity: .65; letter-spacing: .06em; }
 @media (prefers-reduced-motion: reduce) { .eco-ticket[open] { animation: none; } .bourse-etiquette { transition: none; } }
+
+/* L'étiquette ne couvre plus les en-têtes (1.12.0) : au téléphone, le haut des bandeaux lui laisse sa place ;
+   sur grand écran, le bouton Modifier des dossiers se range à sa gauche. */
+@media (max-width: 759.98px) {
+  body:has(> .bourse-etiquette:not([hidden])) :is(.jr-tete, .ps-scene) :is(.jr-fil, .ps-fil) { padding-right: 104px; }
+  body:has(> .bourse-etiquette:not([hidden])) .mm-modifier { top: 66px; }
+}
+@media (min-width: 760px) { body:has(> .bourse-etiquette:not([hidden])) .mm-modifier { right: calc(var(--k) + 150px); } }

@@ -7,6 +7,9 @@ en haut. Toujours indiquer la date et la version sur laquelle on travaille.
 
 | Date | Version | Problème identifié | Modification effectuée | Raison | Fichiers ou composants | Problèmes rencontrés | Reste à faire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 03/12/2026 | 1.12.0 | P1.4 : 7 onglets au téléphone, deux « accueils » | Barre à 5 places : Tableau (départ), Menu, Chercher, Journal, Cerveau ; Réglages en plus sur PC ; Accueil renommé Menu partout (barre, fils d'Ariane) | Material 3 conseille 3 à 5 destinations ; un seul point de départ | `navigation.js`, `navigation.css`, `menus.js`, fils d'Ariane de `journal.js`, `economie.js`, `passions.js`, `dossiers.js` | L'icône du Menu ressemblait à celle du Tableau : remplacée par une malle | Lot C : la carte Aujourd'hui en tête du Tableau |
+| 03/12/2026 | 1.12.0 | P2.2 : réglages à 4 endroits, ambiance bloquée par l'univers | Une seule page Réglages ; panneau Paramètres supprimé ; plus de boutons d'ambiance sans effet (lien vers l'atelier) ; Explorer fondu dans Chercher | Un réglage se trouve à un seul endroit ; « ne rien simuler » | `app.js` (`vueReglages`), `navigation.js` (`brancherReglagesBarre`), `style.css` | Les titres flottants des blocs écrasaient la grille de la barre (débordement à 360 px) : corrigé | Préférences centralisées (plus tard, P3.4) |
+| 03/12/2026 | 1.12.0 | P2.1 et P2.3 : deux systèmes d'en-tête, l'étiquette du solde sur Modifier | `barre()` rend le bandeau des pages avec un fil d'Ariane ; Modifier se range à gauche de l'étiquette (PC) ou sous elle (téléphone) | On sait toujours où l'on est et comment revenir ; aucun bouton caché | `app.js`, `menus.css`, `bourse.css` | Aucun | Composants d'en-tête partagés par tous les espaces (lot F) |
 | 03/12/2026 | 1.11.0 | P1.1 : une mise à jour se bloque si un seul fichier lourd manque ; le cache lourd n'est jamais rangé | Service worker : gros fichiers six à la fois, échecs tolérés (repris au premier usage), images de `assets/` mises en cache lourd à la demande, ménage à l'activation | Les mises à jour du téléphone ne doivent jamais rester bloquées sans message | `sw.js` | Aucun : testé avec un fichier volontairement manquant (686 sur 687 en cache, mise à jour faite, image reprise ensuite) | Plus tard : précharger moins à l'installation, avec l'indicateur de stockage |
 | 03/12/2026 | 1.11.0 | P1.2 : chaque espace câblé à la main dans le routeur et les menus | Registre `noyau/espaces.js` ; le routeur et les redirections le lisent (Journal, Économie, Passions, Mon cerveau) | Ajouter un espace sans toucher au routeur ; préparer la recherche, Aujourd'hui et le calendrier commun | `noyau/espaces.js`, `app.js`, `menus.js` | Aucun : redirections et retour arrière vérifiés, bouton + toujours caché dans l'écriture du Journal et dans Mon cerveau | Lots C à E : `aujourdhui`, `chercher`, `agenda` ; styles chargés par espace (lot F) |
 | 03/12/2026 | 1.11.0 | P2.6 : `esc`, `$`, `$$` recopiés dans 22 fichiers, Carnet relu à la main | `noyau/commun.js` ; 26 fichiers l'importent, `outils.js` le ré-exporte pour les malles | Une correction à un seul endroit | `noyau/commun.js` et 26 modules du noyau | Lecture de Carnet : la copie localStorage est prise ; Carnet écrit aussi dans IndexedDB (la plus récente gagne quand on écrit, voir passions-donnees.js) | Remplacer les 7 `store.tout()` par des lectures ciblées (lot D) |
@@ -24,9 +27,9 @@ Classées par lot de la feuille de route. Une idée faite est barrée et report�
 - ~~Script de vérification (Playwright) des 60 écrans : console, débordement, textes, zones tactiles.~~ (1.11.0)
 
 ### Lot B, navigation
-- Barre à 5 places au téléphone, un seul point de départ.
-- Une seule page Réglages (barre, ambiance, atelier, administration, sauvegardes).
-- Un en-tête commun partout, étiquette du solde rangée dedans.
+- ~~Barre à 5 places au téléphone, un seul point de départ.~~ (1.12.0)
+- ~~Une seule page Réglages (barre, ambiance, atelier, administration, sauvegardes).~~ (1.12.0)
+- ~~Un en-tête commun partout, étiquette du solde rangée dedans.~~ (1.12.0)
 
 ### Lot C, Aujourd'hui
 - Carte « Aujourd'hui » en tête du tableau de bord, fournie par les espaces.

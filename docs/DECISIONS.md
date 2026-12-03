@@ -118,3 +118,13 @@ remplacent, module chargé à l'entrée, `rendre`, `quitter`, `sansCapture`. Le 
 fichiers six à la fois, ne bloque plus une mise à jour sur un échec (le fichier est pris au premier usage, toute image
 de `assets/` allant dans le cache lourd) et retire du cache lourd ce qui n'est plus dans la liste, sauf les dossiers pris
 à la demande (`ALA_DEMANDE`). Vérification : `node verification/verifier.js` (outil de développement).
+
+**D23. Une barre à cinq places et une seule page Réglages (lot B de l'audit, 1.12.0).** Au téléphone, la barre garde
+cinq onglets (consigne Material 3 : trois à cinq) : Tableau de bord (point de départ, en premier), Menu (le grand menu,
+ex Accueil), Chercher (un seul panneau : le champ de recherche et, tant qu'il est vide, l'arbre de toutes les pages qui
+était l'Explorer), Journal, Mon cerveau. Sur grand écran, Réglages s'ajoute en bas du rail (`.rail-large-seul`). Le
+panneau Paramètres disparaît : ses réglages (place de la barre, noms sous les icônes) vivent dans la page `#/reglages`,
+avec l'ambiance (sans boutons quand l'univers l'impose : un lien vers l'atelier à la place), l'atelier, les tuiles du
+tableau de bord, les liens d'administration, la version et les données. `ouvrirPanneau('explorer' | 'recherche')`
+ouvre Chercher, `ouvrirPanneau('parametres')` mène à Réglages. Les écrans d'outils (`barre()` d'`app.js`) prennent le
+bandeau des pages (`.mm-bandeau.entete-outil`) avec un fil d'Ariane qui commence par « Menu ».

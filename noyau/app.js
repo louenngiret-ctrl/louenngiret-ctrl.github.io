@@ -91,10 +91,13 @@ function pied() {
 
 // typographie française : « » : ; ! ? ne se retrouvent jamais seuls en début de ligne
 const insecable = (t) => String(t ?? '').replace(/« /g, '«\u00a0').replace(/ ([»:;!?])/g, '\u00a0$1');
+// En-tête des écrans d'outils (Réglages, Administration, Atelier, Cabinet, Boîte, Quoi de neuf) : depuis la 1.12.0, le même
+// bandeau que les pages, avec son fil d'Ariane (lot B de l'audit). Le bouton retour du téléphone fait le reste.
 function barre(titre, retour = '#/accueil') {
-  return `<nav class="barre"><a class="retour" href="${retour}" aria-label="Retour">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></a>
-    <h1>${esc(titre)}</h1></nav>`;
+  const fil = [['Menu', '#/accueil'], ...(retour && retour !== '#/accueil' ? [['Retour', retour]] : []), [titre]];
+  return `<header class="mm-bandeau petit-bandeau entete-outil">
+    <nav class="mm-fil" aria-label="Où tu es"><ol>${fil.map(([n, l]) => `<li>${l ? `<a href="${l}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>
+    <h1>${esc(titre)}</h1></header>`;
 }
 
 /* ---------- Malles ---------- */
@@ -227,31 +230,47 @@ async function vueReglages() {
   try { persiste = navigator.storage && (await navigator.storage.persisted()); } catch (e) { /* rien */ }
   const { WIDGETS, widgetsCaches, cacherWidgets } = await import('./accueil.js');
   const caches = new Set(widgetsCaches());
+  const univers = UNIVERS.find((x) => x.id === lireDecor().univers);
+  const impose = univers && univers.sombre !== null; // l'univers choisi dans l'atelier décide de l'ambiance : pas de bouton sans effet
   vue.innerHTML = `${barre('Réglages')}
   <section class="page reglages">
-    <a class="bloc lien-atelier" href="#/deco"><b>L’atelier de déco</b><span>Univers, fenêtre, horloge, calendrier, attaches et stickers</span></a>
+    <fieldset class="bloc">
+      <legend>La barre</legend>
+      <div id="reglages-barre"></div>
+    </fieldset>
     <fieldset class="bloc">
       <legend>Ambiance</legend>
-      ${(() => { const u = UNIVERS.find((x) => x.id === lireDecor().univers); return u && u.sombre !== null ? `<p class="petit">L’univers ${u.nom} impose l’ambiance ${u.sombre ? 'nuit' : 'claire'}. Reviens à l’univers Liège, dans l’atelier, pour choisir ici.</p>` : ''; })()}
-      <div class="ambiances">${AMBIANCES.map(([id, nom, desc]) => `
+      ${impose ? `<p class="petit">L’univers ${esc(univers.nom)} impose l’ambiance ${univers.sombre ? 'nuit' : 'claire'}. Pour choisir entre liège, kraft et nuit, reprends l’univers Liège dans l’atelier.</p>
+      <a class="btn-sobre" href="#/deco">Changer d’univers</a>` : `<div class="ambiances">${AMBIANCES.map(([id, nom, desc]) => `
         <label class="amb amb-${id}">
           <input type="radio" name="amb" value="${id}" ${id === actuelle ? 'checked' : ''}>
           <span class="amb-pastille" aria-hidden="true"></span>
           <span><b>${nom}</b><small>${desc}</small></span>
         </label>`).join('')}
-      </div>
+      </div>`}
     </fieldset>
+    <a class="bloc lien-atelier" href="#/deco"><b>L’atelier de déco</b><span>Univers, fenêtre, horloge, calendrier, attaches et stickers</span></a>
     <fieldset class="bloc">
-      <legend>L’accueil</legend>
-      <p class="petit">Coche ce que tu veux voir sur l’accueil.</p>
+      <legend>Le tableau de bord</legend>
+      <p class="petit">Coche ce que tu veux voir sur le tableau de bord.</p>
       <div class="widgets-choix">${WIDGETS.map(([id, nom]) => `
         <label class="choix"><input type="checkbox" name="w" value="${id}" ${caches.has(id) ? '' : 'checked'}><span>${nom}</span></label>`).join('')}</div>
     </fieldset>
+    <div class="bloc">
+      <h2>Ranger My memories</h2>
+      <ul class="reglages-liens">
+        <li><a href="#/admin/arbre">Pages et dossiers : créer, renommer, déplacer</a></li>
+        <li><a href="#/admin/apps">Applications</a></li>
+        <li><a href="#/admin/corbeille">Corbeille</a></li>
+        <li><a href="#/pc">Dossiers épinglés de cet appareil</a></li>
+      </ul>
+    </div>
     <div class="bloc">
       <h2>Appli</h2>
       <div id="installer-zone"></div>
       <p class="ligne"><span>Version installée</span><b>${esc(VERSION)}</b></p>
       <button type="button" class="btn-sobre" id="verifier">Chercher une mise à jour</button>
+      <a class="btn-sobre" href="#/nouveautes">Quoi de neuf</a>
     </div>
     <div class="bloc">
       <h2>Mes données</h2>
@@ -260,6 +279,7 @@ async function vueReglages() {
       <a class="btn-sobre" href="#/admin/sauvegardes">Restaurer, points de restauration, sauvegarde auto</a>
     </div>
   </section>${pied()}`;
+  import('./navigation.js').then((m) => m.brancherReglagesBarre($('#reglages-barre')));
   vue.querySelectorAll('input[name="amb"]').forEach((r) => r.addEventListener('change', () => choisirAmbiance(r.value)));
   vue.querySelectorAll('input[name="w"]').forEach((c) => c.addEventListener('change', () => {
     cacherWidgets([...vue.querySelectorAll('input[name="w"]')].filter((x) => !x.checked).map((x) => x.value));

@@ -66,15 +66,14 @@ export function rendreMenu(vue, { pied }) {
   const tuiles = grandes.map((n) => tuile(versTuile(n), { cls: `${surMesure ? `mm-${n.id} ` : ''}taille-${n.taille || 'm'}`, liste: arbre.enfants(n.id).map((x) => x.nom).join(', ') })).join('');
   const defaut = 'Choisis une grande page pour l’ouvrir. Au clavier, les flèches passent d’une tuile à l’autre.';
   vue.innerHTML = `<section class="mm-menu mm-accueil" aria-labelledby="mm-titre">
-    <h1 id="mm-titre" class="sr">Accueil de My memories</h1>
+    <h1 id="mm-titre" class="sr">Menu de My memories</h1>
     <div class="mm-grille${surMesure ? '' : ' mm-libre'}">
       ${tuiles}
       ${tuile({ nom: 'Ressources', lien: '#/ressources', couleur: '#1f1a1c', encre: '#f4ead6', img: IMG('crapaud-sorcier'), deco: 'papillon-bleu', dentelle: 0,
         desc: 'Tout ce que tu as rangé, au même endroit : le principal, par catégorie, ou la liste entière.' }, { cls: 'mm-ressources', liste: 'Principal, catégories, ressource' })}
       <div class="mm-outils" role="group" aria-label="Aller plus vite">
-        <button type="button" class="mm-rond" data-ouvrir="explorer" data-desc="Explorer : toutes les pages et leurs sous-onglets, en arbre."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/><path d="M3 7V5h6"/></svg><span>Explorer</span></button>
-        <button type="button" class="mm-rond" data-ouvrir="recherche" data-desc="Rechercher : un mot, et My memories fouille toutes les pages."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span>Rechercher</span></button>
-        <button type="button" class="mm-rond" data-ouvrir="parametres" data-desc="Paramètres : la barre, le décor, les réglages et la sauvegarde."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Paramètres</span></button>
+        <button type="button" class="mm-rond" data-ouvrir="recherche" data-desc="Chercher : un mot, et My memories fouille toutes les pages ; sans mot, l’arbre de toutes les pages."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5"/></svg><span>Chercher</span></button>
+        <a class="mm-rond" href="#/reglages" data-desc="Réglages : la barre, l’ambiance, le décor, l’organisation des pages et la sauvegarde."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><span>Réglages</span></a>
       </div>
       <div class="mm-medaillon" aria-hidden="true">
         <img class="mm-soleil" src="${IMG('soleil-rouge')}" alt=""><img class="mm-lune" src="${IMG('croissant')}" alt="">
@@ -95,7 +94,7 @@ export function rendreMenu(vue, { pied }) {
 const DATEH = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 function bandeau(n, petit = false) {
-  const fil = [['Accueil', '#/accueil'], ...arbre.chemin(n.id).map((x, i, l) => [x.nom, i < l.length - 1 ? arbre.lienDe(x) : null])];
+  const fil = [['Menu', '#/accueil'], ...arbre.chemin(n.id).map((x, i, l) => [x.nom, i < l.length - 1 ? arbre.lienDe(x) : null])];
   return `<header class="mm-bandeau${petit ? ' petit-bandeau' : ''}">
     ${filAriane(fil)}
     <h1 id="mm-titre">${esc(n.nom)}</h1>
@@ -116,7 +115,7 @@ const OUTILS_PAGES = {
 export async function rendreNoeud(vue, id, { pied, toast }) {
   const n = arbre.noeud(id);
   if (!n || n.corbeille) {
-    vue.innerHTML = `<section class="mm-page" aria-labelledby="mm-titre"><header class="mm-bandeau petit-bandeau">${filAriane([['Accueil', '#/accueil'], ['Introuvable']])}<h1 id="mm-titre">Page introuvable</h1>
+    vue.innerHTML = `<section class="mm-page" aria-labelledby="mm-titre"><header class="mm-bandeau petit-bandeau">${filAriane([['Menu', '#/accueil'], ['Introuvable']])}<h1 id="mm-titre">Page introuvable</h1>
       <p>${n ? 'Cette page est dans la corbeille.' : 'Cette page n’existe pas ou plus.'}</p></header>
       <p class="mm-retour">${n ? '<a class="btn" href="#/admin/corbeille">Ouvrir la corbeille</a> ' : ''}<a href="#/accueil">Revenir au grand menu</a></p></section>${pied}`;
     return;
@@ -288,7 +287,7 @@ export async function rendreRessources(vue, onglet = 'principal', { pied }) {
   const ongs = [['principal', 'principal'], ['categories', 'catégories'], ['ressource', 'ressource']];
   vue.innerHTML = `<section class="mm-page res" aria-labelledby="mm-titre">
     <header class="res-tete">
-      ${filAriane([['Accueil', '#/accueil'], ['Ressources']])}
+      ${filAriane([['Menu', '#/accueil'], ['Ressources']])}
       <h1 id="mm-titre">Ressources</h1>
       <p>${tous.length} chose${tous.length > 1 ? 's' : ''} rangée${tous.length > 1 ? 's' : ''} dans My memories.</p>
       <nav class="res-onglets" aria-label="Vues des ressources">${ongs.map(([id, n]) => `<a href="#/ressources/${id}" ${id === onglet ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[id]}</svg><span>${n}</span></a>`).join('')}</nav>
