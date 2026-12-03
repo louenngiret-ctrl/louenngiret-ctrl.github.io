@@ -98,3 +98,14 @@ L'éditeur utilise `execCommand` : déprécié mais le seul moyen sans biblioth�
 Les bougies sont les images de Louenn dont la flamme peinte a été effacée ; la flamme est en CSS (transform et opacity
 seulement) et s'arrête sous « réduire les animations ». Deuxième exception à « rien qui bouge en boucle » (après D18),
 demandée par Louenn : des bougies vivantes.
+
+**D21. Passions et découvertes est une grande salle à part.** La page Loisirs (`personnel/loisirs`, id gardé) ouvre la
+route `#/passions` (1.10.0), comme le Journal : un hall (programme des neuf salles, foyer) et neuf salles, plus le
+calendrier, les souvenirs et le mur. Les œuvres restent des éléments `donnee` genre `loisir` dans la malle
+`personnel/loisirs` (les fiches de la 1.7.0 y sont reprises telles quelles, sans migration), avec de nouveaux genres
+`parcours`, `bucket`, `envie`, `souvenir`, `roue`, `defi`. Connexions externes : seulement ce qui existe vraiment sans
+compte ni serveur, c'est-à-dire l'import des fichiers d'export (Letterboxd ZIP ou CSV, Goodreads CSV, Spotify ZIP de
+données) et des liens de recherche. L'API Spotify et Steam demanderaient une application développeur ou un serveur :
+pas sans l'accord de Louenn. Les envies de la Wishlist peuvent être écrites dans l'état de Carnet (catégories d'achats
+ou de courses), sur la copie la plus récente (`savedAt`), sans toucher au fichier de Carnet.
+

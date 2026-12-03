@@ -1,0 +1,449 @@
+/* Passions et découvertes (#/passions) : un vieux cinéma (rideaux de velours, enseigne à ampoules, billets, affiches)
+   qui donne sur un jardin de thé (glycine, feuillages, théière, lanternes). Couche propre, posée sur la base du Grenier.
+   Préfixe : ps-. Les surfaces (papier, velours, bois) ont leurs propres couleurs : lisibles dans les quatre ambiances. */
+.ps {
+  --ps-velours: #7a1620; --ps-velours-2: #4a0b12; --ps-or: #d7a948; --ps-or-clair: #f1d48a; --ps-creme: #f7eedb; --ps-papier: #fbf4e3;
+  --ps-encre: #2a1a12; --ps-encre-douce: #5b4434; --ps-the: #5f7d36; --ps-jade: #7fa48a; --ps-rose: #e7b7b0; --ps-glycine: #b9a0d8;
+  --teinte: #7a1620;
+  max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; color: var(--ps-encre);
+}
+[data-amb="nuit"] .ps { --ps-papier: #efe5cf; --ps-creme: #e9dec6; }
+.ps .sr, .ps .ps-sr-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ps a { color: inherit; }
+.ps-petit { font: 14px/1.4 "Special Elite", monospace; color: var(--ps-encre-douce); margin: 6px 0 0; }
+.ps-vide { font: 19px/1.4 "Patrick Hand", cursive; color: var(--ps-encre-douce); margin: 10px 0; }
+.ps-h { margin: 0 0 12px; font: 400 clamp(24px, 3.6vw, 30px)/1.1 "Permanent Marker", cursive; color: var(--ps-encre); }
+.ps-h small { font: 15px "Special Elite", monospace; color: var(--ps-encre-douce); margin-left: 6px; }
+.ps-lien { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-decoration-style: wavy; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.ps-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+
+/* ---------- La scène : lambrequin, rideaux, enseigne à ampoules, glycine ---------- */
+.ps-scene {
+  position: relative; isolation: isolate; overflow: hidden; margin: 0 -16px; padding: 58px 22px 34px; text-align: center; color: var(--ps-creme);
+  background:
+    radial-gradient(60% 70% at 50% 45%, rgba(255,205,130,.22), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 46px),
+    linear-gradient(180deg, #2b0d10, #431217 60%, #2a0a0d);
+  box-shadow: inset 0 -18px 30px rgba(0,0,0,.45);
+}
+@media (min-width: 760px) { .ps-scene { margin: 0; border-radius: 0 0 18px 18px; padding: 70px 40px 40px; } }
+.ps-lambrequin { position: absolute; z-index: 3; top: 0; left: 0; width: 100%; height: 64px; filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+@media (min-width: 760px) { .ps-lambrequin { height: 84px; } }
+.ps-rideaux { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.ps-r { position: absolute; top: 0; bottom: 0; width: min(22%, 170px); transition: transform .3s cubic-bezier(.2,.9,.3,1.15); }
+.ps-r svg { width: 100%; height: 100%; display: block; filter: drop-shadow(4px 0 8px rgba(0,0,0,.5)); }
+.ps-r-g { left: 0; transform: translateX(18%) scaleX(1.25); transform-origin: left; }
+.ps-r-d { right: 0; transform: translateX(-18%) scaleX(-1.25); transform-origin: right; }
+.ps-ouvert .ps-r-g { transform: none; }
+.ps-ouvert .ps-r-d { transform: scaleX(-1); }
+@media (max-width: 520px) { .ps-r { width: 15%; } }
+.ps-glycines { position: absolute; z-index: 4; top: 34px; left: 0; right: 0; height: 0; pointer-events: none; }
+.ps-glycine { position: absolute; width: 54px; height: auto; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.ps-glycine:nth-child(1) { left: 12%; } .ps-glycine:nth-child(2) { left: 26%; width: 40px; top: -8px; } .ps-glycine:nth-child(3) { right: 12%; transform: scaleX(-1); }
+@media (max-width: 520px) { .ps-glycine { width: 38px; } .ps-glycine:nth-child(2) { display: none; } }
+.ps-lanternes { position: absolute; z-index: 4; top: 54px; right: 24%; display: flex; gap: 24px; pointer-events: none; }
+.ps-lanterne { width: 26px; filter: drop-shadow(0 0 10px rgba(255,170,90,.55)); }
+.ps-lanterne + .ps-lanterne { margin-top: 18px; width: 20px; }
+@media (max-width: 760px) { .ps-lanternes { display: none; } }
+.ps-fil { position: relative; z-index: 5; font: 14px "Special Elite", monospace; color: #e9cfa0; }
+.ps-fil ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin: 0; padding: 0; list-style: none; }
+.ps-fil li + li::before { content: "›"; margin-right: 8px; opacity: .7; }
+.ps-fil a { display: inline-block; min-height: 32px; line-height: 32px; }
+.ps-enseigne {
+  position: relative; z-index: 5; display: inline-block; max-width: 100%; margin: 6px auto 0; padding: 14px clamp(18px, 4vw, 40px) 12px; border-radius: 12px;
+  background: linear-gradient(180deg, #5b1118, #3a080d); border: 3px solid var(--ps-or);
+  box-shadow: 0 0 0 6px #2a0508, 0 0 0 8px var(--ps-or), 0 14px 30px rgba(0,0,0,.6), inset 0 0 24px rgba(0,0,0,.6);
+}
+/* les ampoules : des points dorés tout autour du cadre, qui ne clignotent pas */
+.ps-enseigne::before {
+  content: ""; position: absolute; inset: -14px; border-radius: 18px; pointer-events: none;
+  background:
+    radial-gradient(circle, #fff4c6 0 3px, #f1c35a 3.5px 4.5px, transparent 5px) 0 0 / 22px 22px repeat-x,
+    radial-gradient(circle, #fff4c6 0 3px, #f1c35a 3.5px 4.5px, transparent 5px) 0 100% / 22px 22px repeat-x,
+    radial-gradient(circle, #fff4c6 0 3px, #f1c35a 3.5px 4.5px, transparent 5px) 0 0 / 22px 22px repeat-y,
+    radial-gradient(circle, #fff4c6 0 3px, #f1c35a 3.5px 4.5px, transparent 5px) 100% 0 / 22px 22px repeat-y;
+  filter: drop-shadow(0 0 4px rgba(255,210,120,.9));
+}
+.ps-enseigne h1 { margin: 0; font: 400 clamp(30px, 6.4vw, 58px)/1.02 "Permanent Marker", cursive; color: var(--ps-or-clair); overflow-wrap: anywhere;
+  text-shadow: 0 0 12px rgba(255,200,110,.55), 0 2px 0 #2a0508; }
+.ps-sous-titre { position: relative; z-index: 5; max-width: 640px; margin: 22px auto 0; font: 19px/1.35 "Patrick Hand", cursive; color: #f0dcc0; }
+.ps-feuilles { position: absolute; z-index: 4; left: 0; right: 0; bottom: -6px; height: 34px; pointer-events: none; }
+.ps-feuilles svg { width: 100%; height: 100%; }
+
+/* ---------- Les billets : la barre des salles ---------- */
+.ps-billets { display: flex; gap: 8px; margin: 14px -16px 22px; padding: 6px 16px 10px; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.ps-billet {
+  flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 14px 6px 8px; text-decoration: none;
+  background: var(--ps-creme); color: var(--ps-encre); font: 15px "Special Elite", monospace; border-radius: 4px; position: relative;
+  -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+          mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  box-shadow: inset 0 0 0 2px rgba(122,22,32,.25); transition: transform .18s ease-out;
+}
+.ps-billet img { width: 30px; height: 30px; object-fit: contain; }
+.ps-billet-plus { background: #e9dfc9; }
+.ps-billet[aria-current] { background: var(--ps-velours); color: var(--ps-or-clair); transform: translateY(-2px); }
+@media (hover: hover) { .ps-billet:not([aria-current]):hover { transform: translateY(-2px) rotate(-1deg); } }
+
+/* ---------- Le hall : le programme (menu façon écran-titre) ---------- */
+.ps-programme { display: block; padding: 0; }
+.ps-hall .ps-h { color: var(--encre); }
+.ps-affiches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+@media (min-width: 860px) { .ps-affiches { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: 22px 18px; } }
+.ps-affiche {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 190px; padding: 12px; border-radius: 6px; overflow: hidden; text-decoration: none;
+  color: #fff4e2; transform: rotate(var(--r)); transition: transform .2s cubic-bezier(.2,.9,.3,1.2), box-shadow .2s ease-out;
+  background: radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--teinte) 60%, #ffcf8a), var(--teinte) 55%, color-mix(in srgb, var(--teinte) 70%, #000));
+  box-shadow: 0 2px 0 rgba(0,0,0,.2), 0 12px 22px -8px rgba(0,0,0,.6);
+}
+.ps-affiche-cadre { position: absolute; inset: 6px; border: 2px solid rgba(241,212,138,.75); border-radius: 3px; pointer-events: none; }
+.ps-affiche-cadre::after { content: ""; position: absolute; inset: 3px; border: 1px dashed rgba(241,212,138,.45); }
+.ps-affiche-hero { position: absolute; top: 10px; left: 50%; width: auto; height: 58%; max-width: 74%; object-fit: contain; transform: translateX(-50%) rotate(-3deg); filter: drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+.ps-affiche-deco { position: absolute; top: 6px; right: -8px; width: 34%; max-height: 40%; object-fit: contain; transform: rotate(12deg); opacity: .9; filter: drop-shadow(0 3px 3px rgba(0,0,0,.4)); }
+.ps-affiche-texte { position: relative; display: grid; gap: 2px; padding: 8px 10px; background: rgba(28,8,10,.72); border-radius: 3px; }
+.ps-affiche-texte b { font: 400 clamp(18px, 2vw, 25px)/1.05 "Permanent Marker", cursive; color: var(--ps-or-clair); }
+.ps-affiche-texte small { font: 13px/1.25 "Special Elite", monospace; color: #f2e2c6; }
+.ps-affiche-texte em { font: 16px/1.2 "Patrick Hand", cursive; font-style: normal; color: #ffd9a0; }
+@media (max-width: 520px) { .ps-affiche-texte small { display: none; } .ps-affiche { min-height: 176px; } }
+.ps-grande { grid-column: span 2; min-height: 260px; }
+@media (min-width: 860px) { .ps-grande { grid-column: 2 / span 2; grid-row: 1 / span 2; } .ps-grande .ps-affiche-hero { height: 64%; } }
+.ps-grande .ps-affiche-texte b { font-size: clamp(26px, 3.4vw, 40px); }
+.ps-grande::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='%23f1d48a' opacity='.16'%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='50' cy='30' r='2'/%3E%3Ccircle cx='30' cy='60' r='2.5'/%3E%3Cpath d='M64 62c-6-10 4-16 10-12-2 8-6 12-10 12z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 80px 80px; pointer-events: none; }
+.ps-affiche:hover, .ps-affiche:focus-visible { transform: rotate(0) translateY(-4px) scale(1.02); box-shadow: 0 2px 0 rgba(0,0,0,.2), 0 18px 30px -10px rgba(0,0,0,.7); z-index: 2; }
+.ps-affiche:focus-visible { outline: 3px solid var(--ps-or-clair); outline-offset: 3px; }
+.ps-desc { margin-top: 16px; }
+
+/* ---------- Le foyer ---------- */
+.ps-foyer, .ps-raccourcis, .ps-notes { margin-top: 34px; }
+.ps-foyer-grille { display: grid; gap: 22px; }
+@media (min-width: 860px) {
+  .ps-foyer-grille { grid-template-columns: 1.25fr 1fr; grid-template-areas: "tele roue" "soiree roue" "soiree defi"; align-items: start; }
+  .ps-tele { grid-area: tele; } .ps-roue { grid-area: roue; } .ps-defi-mini { grid-area: defi; } .ps-soiree { grid-area: soiree; }
+}
+.ps-carton { margin: 0 0 8px; font: 400 22px/1.1 "Permanent Marker", cursive; color: var(--ps-encre); }
+.ps-tele, .ps-roue, .ps-defi-mini, .ps-soiree { position: relative; padding: 14px; border-radius: 10px; background: var(--grain), var(--ps-papier); color: var(--ps-encre); box-shadow: var(--ombre); }
+.ps-tele { padding: 10px; background: linear-gradient(180deg, #2b1a14, #1a0f0b); }
+.ps-tele-btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; overflow: hidden; }
+.ps-tele-btn img { display: block; width: 100%; height: auto; }
+.ps-ecran { position: absolute; left: 39.4%; top: 28.2%; width: 18.6%; height: 25.3%; display: grid; place-items: center; overflow: hidden; border-radius: 10% / 14%;
+  background: radial-gradient(circle at 50% 45%, #e9f6ec, #a9c7b5 70%, #6f8f7d); box-shadow: inset 0 0 14px rgba(0,0,0,.55); }
+.ps-neige { position: absolute; inset: 0; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.ps-ecran-txt { position: relative; padding: 2px; font: clamp(10px, 1.6vw, 15px)/1.05 "Special Elite", monospace; color: #183326; text-align: center; text-transform: lowercase; }
+.ps-allume .ps-neige { animation: ps-neige .45s steps(4) 1; }
+.ps-allume .ps-ecran-txt { animation: ps-allume .45s ease-out 1; }
+@keyframes ps-neige { 0%, 80% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes ps-allume { 0%, 70% { opacity: 0; } 100% { opacity: 1; } }
+.ps-tele-etiquette { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%) rotate(-2deg); padding: 6px 14px 4px; background: var(--ps-postit, #f7e27c); color: #2a1a12;
+  font: 400 clamp(16px, 2.4vw, 22px)/1 "Permanent Marker", cursive; box-shadow: 0 3px 6px rgba(0,0,0,.45); white-space: nowrap; }
+.ps-tele-btn:focus-visible { outline: 3px solid var(--ps-or-clair); outline-offset: 2px; }
+.ps-tele-res { min-height: 60px; padding: 10px 6px 4px; color: #f2e2c6; }
+.ps-tele-res .ps-petit { color: #d9c4a4; }
+.ps-vhs { display: grid; gap: 2px; margin: 0 0 8px; padding: 10px 14px; background: #fbf4e3; color: #2a1a12; border-left: 10px solid #b3261e; border-radius: 2px; transform: rotate(-.6deg); box-shadow: 0 3px 8px rgba(0,0,0,.4); }
+.ps-vhs small { font: 13px "Special Elite", monospace; text-transform: uppercase; letter-spacing: .04em; color: #7a1620; }
+.ps-vhs b { font: 22px/1.15 "Patrick Hand", cursive; }
+.ps-tele-res .pm-petit-btn { color: #f2e2c6; }
+.ps-roue { text-align: center; }
+.ps-roue-cadre { position: relative; width: min(100%, 300px); margin: 6px auto; }
+.ps-roue-svg { width: 100%; height: auto; display: block; font-family: "Special Elite", monospace; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+.ps-roue-svg [data-tourne] { transform-origin: 0 0; transform-box: view-box; }
+.ps-roue-fleche { position: absolute; z-index: 2; top: -6px; left: 50%; width: 0; height: 0; transform: translateX(-50%); border: 12px solid transparent; border-top: 22px solid #2a1a12; filter: drop-shadow(0 2px 1px rgba(255,255,255,.4)); }
+.ps-roue-res { min-height: 34px; margin: 6px 0 0; font: 400 24px/1.2 "Permanent Marker", cursive; color: var(--ps-velours); }
+.ps-roue .ps-actions { justify-content: center; }
+.ps-roue-form { display: grid; gap: 8px; margin-top: 10px; text-align: left; }
+.ps-roue-form textarea, .ps textarea { width: 100%; font: 17px/1.35 "Patrick Hand", cursive; padding: 8px; border-radius: 6px; border: 1.5px solid #b9a383; background: #fffaf0; color: var(--ps-encre); }
+.ps-defi-mini { display: grid; grid-template-columns: 70px 1fr; gap: 4px 12px; align-items: start; background: var(--grain), #f7e9c8; transform: rotate(-.6deg); }
+.ps-defi-mini img { grid-row: span 3; width: 70px; }
+.ps-defi-mini p { margin: 0; font: 19px/1.3 "Patrick Hand", cursive; }
+.ps-soiree { background: var(--grain), #f3e3e6; border: 2px solid #c79aa3; }
+.ps-soiree-ticket { position: absolute; top: -18px; right: -6px; width: 92px; transform: rotate(8deg); }
+.ps-soiree-ticket img { width: 100%; filter: drop-shadow(0 4px 4px rgba(0,0,0,.35)); }
+.ps-programme-soiree h4 { margin: 4px 0 2px; font: 400 25px/1.1 "Permanent Marker", cursive; color: #7a1620; padding-right: 74px; }
+.ps-ambiance { margin: 0 0 8px; font: italic 18px/1.3 "Patrick Hand", cursive; }
+.ps-programme-soiree dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.ps-programme-soiree dt { font: 14px/1.5 "Special Elite", monospace; color: #7a1620; }
+.ps-programme-soiree dd { margin: 0; font: 17px/1.35 "Patrick Hand", cursive; }
+@media (max-width: 420px) { .ps-programme-soiree dl { grid-template-columns: 1fr; } .ps-programme-soiree dd { margin-bottom: 4px; } }
+.ps-planning { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; white-space: nowrap; font: 14px "Special Elite", monospace; }
+.ps-planning input { min-height: 40px; font-size: 16px; }
+@media (min-width: 860px) { .ps-tele { grid-row: span 2; } }
+
+.ps-raccourcis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.ps-raccourci { display: grid; grid-template-columns: 64px 1fr; gap: 2px 12px; align-items: center; padding: 12px 14px; min-height: 84px; text-decoration: none; border-radius: 8px;
+  background: var(--grain), var(--ps-papier); color: var(--ps-encre); box-shadow: var(--ombre); transition: transform .18s ease-out; }
+.ps-raccourci img { grid-row: span 2; width: 64px; height: 64px; object-fit: contain; }
+.ps-raccourci b { font: 400 21px/1.1 "Permanent Marker", cursive; }
+.ps-raccourci small { font: 14px/1.3 "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-raccourci:hover { transform: translateY(-3px) rotate(-.5deg); }
+.ps-notes .ps-h { color: var(--encre); }
+
+/* ---------- Une salle : son décor d'objets, ses outils, sa collection ---------- */
+.ps-salle { position: relative; display: grid; gap: 24px; }
+.ps-decor-salle { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ps-d { position: absolute; width: 92px; height: auto; opacity: .95; filter: drop-shadow(0 5px 5px rgba(0,0,0,.3)); }
+.ps-d0 { top: -8px; right: 2%; width: 120px; transform: rotate(8deg); }
+.ps-d1 { top: 320px; left: -14px; transform: rotate(-12deg); }
+.ps-d2 { top: 560px; right: -10px; transform: rotate(10deg); }
+.ps-d3 { top: 900px; left: -8px; width: 70px; transform: rotate(-6deg); }
+.ps-d4 { top: 1180px; right: 0; width: 110px; transform: rotate(5deg); }
+.ps-d5 { top: 1500px; left: 0; transform: rotate(-9deg); }
+.ps-d6 { top: 1800px; right: -6px; width: 80px; transform: rotate(14deg); }
+.ps-d7 { top: 2150px; left: -10px; width: 100px; }
+.ps-d8 { top: 2500px; right: 0; width: 76px; transform: rotate(-8deg); }
+@media (max-width: 860px) { .ps-d { width: 58px; } .ps-d0 { width: 76px; top: -16px; } .ps-d1, .ps-d3, .ps-d5, .ps-d7 { left: -22px; } .ps-d2, .ps-d4, .ps-d6, .ps-d8 { right: -20px; } }
+.ps-salle > section, .ps-salle > details, .ps-salle > div:not(.ps-decor-salle), .ps-salle > article { position: relative; z-index: 1; }
+@media (min-width: 1000px) { .ps-salle > section, .ps-salle > details, .ps-salle > .ps-tables { margin-left: 70px; margin-right: 70px; } }
+
+.ps-outil { padding: 18px; border-radius: 12px; color: var(--ps-creme);
+  background: radial-gradient(100% 120% at 0 0, color-mix(in srgb, var(--teinte) 70%, #ffcf8a), var(--teinte) 50%, color-mix(in srgb, var(--teinte) 70%, #000));
+  box-shadow: inset 0 0 0 2px rgba(241,212,138,.5), inset 0 0 0 7px transparent, inset 0 0 0 8px rgba(241,212,138,.25), var(--ombre); }
+.ps-outil .ps-h { color: var(--ps-or-clair); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.ps-outil .ps-vide, .ps-outil .ps-petit, .ps-outil .ps-intro { color: #f0dfc2; }
+.ps-outil .ps-intro { font: 18px/1.35 "Patrick Hand", cursive; max-width: 60ch; }
+.ps-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.ps-stats li { display: grid; min-width: 88px; padding: 8px 12px 6px; background: rgba(20,6,8,.45); border: 1px dashed rgba(241,212,138,.5); border-radius: 4px; text-align: center; }
+.ps-stats b { font: 400 28px/1 "Permanent Marker", cursive; color: var(--ps-or-clair); }
+.ps-stats span { font: 13px/1.2 "Special Elite", monospace; color: #f0dfc2; }
+.ps-affiche-courante { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ps-affiche-courante li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 12px; background: var(--ps-creme); color: var(--ps-encre); border-radius: 3px; transform: rotate(-.5deg); font: 18px "Patrick Hand", cursive; }
+.ps-affiche-courante li:nth-child(even) { transform: rotate(.7deg); }
+.ps-affiche-courante .ps-ep { font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-encours { font: 18px/1.4 "Patrick Hand", cursive; }
+.ps-objectif { display: grid; gap: 8px; max-width: 520px; font: 18px "Patrick Hand", cursive; }
+.ps-objectif p { margin: 0; }
+.ps-objectif-form { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+.ps-objectif-form label { display: grid; font: 13px "Special Elite", monospace; }
+.ps-objectif-form input { width: 100px; min-height: 42px; font-size: 16px; }
+.ps-outil .btn-sobre { color: var(--ps-creme); border-color: rgba(241,212,138,.7); }
+.ps-jauge { display: block; height: 7px; border-radius: 4px; background: rgba(0,0,0,.18); overflow: hidden; margin-top: 4px; }
+.ps-jauge > span { display: block; height: 100%; background: linear-gradient(90deg, var(--ps-the), var(--ps-or)); }
+.ps-jauge-grande { height: 14px; background: rgba(0,0,0,.3); }
+
+.ps-collection, .ps-boite, .ps-galerie, .ps-cal, .ps-cal-jour, .ps-a-accrocher, .ps-formations { padding: 18px 16px; border-radius: 12px; background: var(--grain), var(--ps-papier); box-shadow: var(--ombre); }
+.ps-ajout { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; align-items: end; }
+.ps-ajout .ps-large { grid-column: 1 / -1; }
+.ps-ajout label { display: grid; gap: 2px; min-width: 0; font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+@media (min-width: 760px) { .ps-ajout { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) auto; } .ps-ajout .ps-large { grid-column: auto; } .ps-ajout-wish, .ps-ajout-souvenir { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ps-ajout-wish .ps-large, .ps-ajout-souvenir .ps-large { grid-column: 1 / -1; } }
+.ps input:not([type="checkbox"]):not([type="file"]), .ps select { width: 100%; min-height: 44px; font: 16px "Special Elite", monospace; padding: 6px 10px; border-radius: 6px; border: 1.5px solid #b9a383; background: #fffaf0; color: var(--ps-encre); }
+.ps .btn { min-height: 44px; }
+.ps-filtres { display: grid; gap: 8px; margin: 0 0 14px; }
+.ps-filtres [role="group"] { display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-filtres button { min-height: 38px; padding: 4px 12px; border-radius: 20px; border: 1.5px solid #c9b391; background: #fffaf0; color: var(--ps-encre); font: 14px "Special Elite", monospace; cursor: pointer; }
+.ps-filtres button[aria-pressed="true"] { background: var(--teinte); border-color: var(--teinte); color: #fff4e2; }
+.ps-filtres small { opacity: .75; }
+.ps-puce-liste { border-style: dashed !important; }
+.ps-filtres-bas { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+
+/* Les cartes : une même fiche, six habits */
+.ps-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; margin: 0; padding: 4px 0 0; list-style: none; }
+@media (max-width: 400px) { .ps-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; } }
+.ps-carte { position: relative; display: grid; transform: rotate(var(--r)); transition: transform .18s ease-out; }
+.ps-carte:hover, .ps-carte:focus-within { transform: rotate(0) translateY(-3px); z-index: 2; }
+.ps-carte-ouvrir { display: grid; grid-template-rows: auto 1fr; padding: 0; border: 0; text-align: left; cursor: pointer; background: #fffaf0; color: var(--ps-encre); border-radius: 6px; overflow: hidden; box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 8px 14px -6px rgba(40,20,5,.45); font: inherit; }
+.ps-couv { display: block; aspect-ratio: 2 / 3; background: hsl(var(--h) 38% 34%); overflow: hidden; }
+.ps-couv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ps-couv-titre { display: grid; place-items: center; height: 100%; min-height: 120px; padding: 12px; text-align: center; color: #fff4e2; font: 400 clamp(16px, 2vw, 20px)/1.15 "Permanent Marker", cursive; overflow-wrap: anywhere;
+  background: linear-gradient(160deg, hsl(var(--h, 20) 45% 42%), hsl(var(--h, 20) 45% 24%)); box-shadow: inset 0 0 0 6px rgba(255,240,210,.12), inset 0 0 0 8px rgba(255,240,210,.35); }
+.ps-carte-texte { display: grid; gap: 2px; padding: 8px 10px 10px; }
+.ps-carte-texte b { font: 18px/1.15 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.ps-carte-texte small { font: 13px/1.3 "Special Elite", monospace; color: var(--ps-encre-douce); overflow-wrap: anywhere; }
+.ps-etoiles { color: #c2861a; font-size: 16px; letter-spacing: 1px; }
+.ps-etoiles i { font-style: normal; color: #cdbb9c; }
+.ps-ep { font: 13px "Special Elite", monospace; color: #7a1620; }
+.ps-tampon { position: absolute; top: 8px; right: 6px; padding: 2px 8px; font: 13px/1.3 "Special Elite", monospace; text-transform: uppercase; color: #b3261e; border: 2px solid currentColor; border-radius: 4px; transform: rotate(8deg); background: rgba(255,250,240,.85); pointer-events: none; }
+.ps-e-fini .ps-tampon { color: #3f6b2f; }
+.ps-e-en-cours .ps-tampon { color: #8a5a12; }
+.ps-e-abandon .ps-tampon { color: #6b6b6b; }
+.ps-coeur { position: absolute; top: 6px; left: 8px; color: #e2574c; font-size: 22px; text-shadow: 0 1px 2px rgba(0,0,0,.4); pointer-events: none; }
+.ps-rapide { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; margin-top: 6px; padding: 4px 10px; border: 1.5px dashed var(--teinte); border-radius: 20px; background: rgba(255,250,240,.7); color: var(--ps-encre); font: 14px "Special Elite", monospace; cursor: pointer; }
+.ps-rapide input { width: 76px !important; min-height: 34px !important; padding: 2px 6px !important; }
+/* tickets (Watching) : bords dentelés et talon */
+.ps-ticket .ps-carte-ouvrir { border-radius: 4px; background: #fbf1dc; -webkit-mask: radial-gradient(circle 6px at 0 70%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 70%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; mask: radial-gradient(circle 6px at 0 70%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 70%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ps-ticket .ps-carte-texte { border-top: 2px dashed #c9a46a; }
+/* livres (Reading) : un dos de reliure */
+.ps-livre .ps-couv { aspect-ratio: 3 / 4.4; box-shadow: inset 8px 0 0 rgba(0,0,0,.25), inset 10px 0 0 rgba(255,255,255,.12); }
+.ps-livre .ps-carte-ouvrir { border-radius: 3px 8px 8px 3px; }
+/* vinyles (Listening) : une pochette carrée et le disque qui dépasse */
+.ps-vinyle .ps-couv { aspect-ratio: 1; position: relative; }
+.ps-vinyle .ps-carte-ouvrir { overflow: visible; }
+.ps-vinyle .ps-couv::after { content: ""; position: absolute; z-index: -1; top: 6%; right: -14%; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #d7a948 0 12%, #111 13% 15%, #222 16% 30%, #111 31% 33%, #2a2a2a 34% 48%, #111 49% 100%); }
+.ps-vinyle .ps-couv { overflow: visible; }
+.ps-vinyle .ps-couv img, .ps-vinyle .ps-couv-titre { position: relative; z-index: 1; }
+/* cartouches (Gaming) */
+.ps-cartouche .ps-carte-ouvrir { border-radius: 10px 10px 4px 4px; background: #d9d4e8; border: 3px solid #4a3e66; }
+.ps-cartouche .ps-couv { aspect-ratio: 4 / 3; margin: 8px 8px 0; border-radius: 4px; }
+/* billets (Going Out) */
+.ps-billet-c, .ps-billet .ps-carte-ouvrir { background: #fbe7d4; }
+.ps-salle-going-out .ps-couv { aspect-ratio: 16 / 10; }
+/* étiquettes (Discoveries) : spécimen de cabinet */
+.ps-etiquette .ps-carte-ouvrir { background: #f2ecd8; border: 1px solid #a8956e; box-shadow: inset 0 0 0 4px #f2ecd8, inset 0 0 0 5px #a8956e, 0 6px 12px -6px rgba(0,0,0,.4); }
+.ps-salle-discoveries .ps-couv { aspect-ratio: 1; margin: 10px; border-radius: 50%; }
+
+.ps-import { padding: 14px 16px; border-radius: 10px; background: var(--grain), #efe3c8; border: 2px dashed #b9a383; }
+.ps-import summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font: 400 20px "Permanent Marker", cursive; }
+.ps-import p { font: 17px/1.4 "Patrick Hand", cursive; max-width: 72ch; }
+.ps-import-btn { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; }
+
+/* La fiche (dialogue) */
+.ps-fiche { width: min(720px, calc(100vw - 20px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 12px; background: var(--grain), #fbf4e3; color: #2a1a12; box-shadow: 0 30px 60px rgba(0,0,0,.6); }
+.ps-fiche::backdrop { background: rgba(20,6,8,.62); }
+.ps-fiche-corps, .ps-citation-ajout { padding: 18px; display: grid; gap: 14px; }
+.ps-citation-ajout { padding-top: 0; grid-template-columns: 1fr 90px auto; align-items: end; }
+.ps-citation-ajout .ps-large { grid-column: 1 / -1; }
+.ps-fiche label { display: grid; gap: 2px; min-width: 0; font: 13px "Special Elite", monospace; color: #5b4434; }
+.ps-fiche input:not([type="checkbox"]):not([type="file"]), .ps-fiche select, .ps-fiche textarea { width: 100%; min-height: 44px; font: 16px "Special Elite", monospace; padding: 6px 10px; border-radius: 6px; border: 1.5px solid #b9a383; background: #fffaf0; color: #2a1a12; }
+.ps-fiche textarea { font: 18px/1.4 "Patrick Hand", cursive; }
+.ps-fiche-tete { display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: start; }
+.ps-fiche-image { position: relative; cursor: pointer; border-radius: 6px; overflow: hidden; aspect-ratio: 2 / 3; }
+.ps-fiche-image img { width: 100%; height: 100%; object-fit: cover; }
+.ps-fiche-image .ps-couv-titre { min-height: 100%; font-size: 16px; }
+.ps-fiche-image-txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px; text-align: center; background: rgba(20,6,8,.7); color: #fff4e2; font: 12px "Special Elite", monospace; }
+.ps-fiche-ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; align-items: end; }
+.ps-fiche-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ps-fiche-champs .ps-large { grid-column: 1 / -1; }
+.ps-case { display: flex !important; align-items: center; gap: 8px; min-height: 44px; font-size: 14px !important; }
+.ps-case input { width: 22px; height: 22px; }
+.ps-fiche-actions { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; bottom: -18px; padding: 10px 0 4px; background: linear-gradient(transparent, #fbf4e3 30%); }
+.ps-fiche-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.ps-citations ul { display: grid; gap: 8px; padding: 0; list-style: none; }
+.ps-citations li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 12px; background: #f3e6c8; border-left: 4px solid #7a1620; }
+.ps-citations q { font: 18px/1.35 "Patrick Hand", cursive; }
+.ps-citations h3 { margin: 0 0 6px; font: 400 20px "Permanent Marker", cursive; }
+@media (max-width: 520px) { .ps-fiche-tete { grid-template-columns: 84px 1fr; } .ps-fiche-ligne, .ps-fiche-champs { grid-template-columns: 1fr; } .ps-citation-ajout { grid-template-columns: 1fr auto; } }
+
+/* ---------- Mes loisirs : le salon de thé ---------- */
+.ps-salon .ps-comptoir { position: relative; padding-right: 150px; }
+@media (max-width: 620px) { .ps-salon .ps-comptoir { padding-right: 18px; padding-top: 86px; } }
+.ps-comptoir-the { position: absolute; right: 14px; top: 10px; display: flex; align-items: flex-end; gap: 2px; }
+.ps-theiere { width: 110px; } .ps-tasse { width: 56px; }
+@media (max-width: 620px) { .ps-theiere { width: 78px; } .ps-tasse { width: 42px; } }
+.ps-tables { display: grid; gap: 22px; }
+@media (min-width: 860px) { .ps-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ps-table { position: relative; padding: 16px; border-radius: 14px; background: var(--grain), #fbf4e3; color: var(--ps-encre); transform: rotate(var(--r)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 70%, #fff), 0 0 0 6px #fbf4e3, 0 0 0 7px color-mix(in srgb, var(--c) 50%, #fff), var(--ombre); }
+.ps-table::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 8px; border-radius: 0 0 8px 8px; background: repeating-linear-gradient(90deg, var(--c) 0 12px, transparent 12px 20px); opacity: .55; }
+.ps-table-tete { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
+.ps-table-tete h3 { margin: 0; font: 400 26px/1.05 "Permanent Marker", cursive; color: var(--c); }
+.ps-table-tete p { margin: 2px 0; font: italic 17px/1.3 "Patrick Hand", cursive; }
+.ps-table-tete small { font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-anneau { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #e8dcc2 0); position: relative; }
+.ps-anneau::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #fbf4e3; }
+.ps-anneau b { position: relative; font: 18px "Special Elite", monospace; }
+.ps-modules { display: grid; gap: 6px; }
+.ps-module { border-radius: 8px; background: #f4ead3; }
+.ps-module summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding: 6px 12px; cursor: pointer; font: 19px "Patrick Hand", cursive; }
+.ps-module summary small { font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-module ul { margin: 0; padding: 0 12px 6px; list-style: none; }
+.ps-module li label, .ps-etapes label { display: flex; align-items: flex-start; gap: 8px; min-height: 40px; padding: 6px 0; font: 17px/1.3 "Patrick Hand", cursive; cursor: pointer; }
+.ps-module input[type="checkbox"], .ps-etapes input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--c, var(--ps-the)); }
+.ps-module input:checked + span, .ps-etapes input:checked + span { text-decoration: line-through; text-decoration-color: rgba(122,22,32,.6); opacity: .7; }
+.ps-mini { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 6px 12px 10px; }
+.ps-table > .ps-mini { padding: 10px 0 0; }
+.ps-seance { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 12px; padding: 12px; border-radius: 8px; border: 1.5px dashed color-mix(in srgb, var(--c) 60%, #fff); align-items: end; }
+.ps-seance h4 { grid-column: 1 / -1; margin: 0; font: 400 18px "Permanent Marker", cursive; color: var(--c); }
+.ps-seance label { display: grid; font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-seance .ps-large { grid-column: 1 / -1; }
+.ps-seance .btn { grid-column: 1 / -1; justify-self: start; }
+.ps-seances { margin-top: 8px; font: 16px "Patrick Hand", cursive; }
+.ps-seances summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; font-family: "Special Elite", monospace; font-size: 14px; }
+.ps-seances ul { margin: 0; padding-left: 18px; }
+.ps-table-pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.ps-table-nouvelle { --c: #5f7d36; --r: .4deg; overflow: hidden; }
+.ps-table-nouvelle h3 { margin: 0 0 6px; font: 400 24px "Permanent Marker", cursive; color: var(--ps-the); }
+.ps-feuilles-table { display: block; height: 34px; margin: 6px -16px -16px; }
+.ps-feuilles-table svg { width: 100%; height: 100%; }
+.ps-formations ul { display: grid; gap: 6px; padding: 0; list-style: none; }
+.ps-formations li { display: grid; padding: 6px 10px; background: #f4ead3; border-radius: 6px; font: 18px "Patrick Hand", cursive; }
+.ps-formations small { font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+
+/* ---------- Creative Bucket List : des polaroids épinglés ---------- */
+.ps-defi .ps-defi-texte { margin: 0; font: 400 clamp(21px, 2.6vw, 28px)/1.25 "Patrick Hand", cursive; color: #fff4e2; max-width: 46ch; }
+.ps-tampon-fixe { display: inline-block; padding: 4px 12px; border: 3px solid var(--ps-or-clair); color: var(--ps-or-clair); font: 20px "Special Elite", monospace; text-transform: uppercase; transform: rotate(-6deg); }
+.ps-polaroids { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px 18px; margin: 0; padding: 10px 0 0; list-style: none; }
+.ps-polaroid { position: relative; padding: 16px 14px 14px; background: #fffaf0; transform: rotate(var(--r)); box-shadow: 0 2px 0 rgba(0,0,0,.1), 0 10px 18px -8px rgba(40,20,5,.5); }
+.ps-polaroid .scotch { position: absolute; top: -10px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); }
+.ps-polaroid-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; }
+.ps-polaroid h3 { margin: 0 0 4px; font: 400 21px/1.15 "Permanent Marker", cursive; overflow-wrap: anywhere; }
+.ps-meta { margin: 0 0 6px; font: 13px/1.4 "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-etapes { margin: 8px 0 0; padding: 0; list-style: none; }
+.ps-etapes li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; }
+.ps-etapes small { font: 12px "Special Elite", monospace; color: var(--ps-the); }
+.ps-polaroid .ps-mini { padding: 6px 0 0; }
+.ps-polaroid .ps-actions select { width: auto; min-height: 40px; }
+.ps-b-fait { background: #f2f7e8; }
+.ps-b-fait h3::after { content: " ✓"; color: var(--ps-the); }
+.ps-diff-extreme, .ps-diff-tres-dur { box-shadow: 0 0 0 2px #b3261e, 0 10px 18px -8px rgba(40,20,5,.5); }
+.ps-bravo { margin: 8px 0 0; padding: 8px; background: #e9f2d8; border-radius: 6px; font: 17px "Patrick Hand", cursive; }
+.ps-photo-btn { cursor: pointer; }
+.ps-bucket .ps-outil { --teinte: #9a6a34; }
+
+/* ---------- Wishlist : des étiquettes de vitrine ---------- */
+.ps-etiquettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px 16px; margin: 0; padding: 6px 0 0; list-style: none; }
+.ps-etiquette { position: relative; padding: 18px 14px 12px 30px; background: #fbefd9; color: var(--ps-encre); transform: rotate(var(--r));
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); box-shadow: 0 8px 14px -6px rgba(40,20,5,.45); filter: drop-shadow(0 4px 6px rgba(40,20,5,.25)); }
+.ps-oeillet { position: absolute; left: 12px; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translateY(-50%); background: var(--fond, #c99a62); box-shadow: 0 0 0 3px #d7a948; }
+.ps-etiquette h3 { margin: 0 0 4px; padding-right: 70px; font: 22px/1.15 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.ps-p-haute { background: #f7d9d4; } .ps-p-basse { background: #ece6d6; }
+.ps-etiquette .ps-tampon { top: 10px; right: 8px; }
+.ps-p-haute .ps-tampon { color: #b3261e; } .ps-p-moyenne .ps-tampon { color: #8a5a12; } .ps-p-basse .ps-tampon { color: #6b6b6b; }
+.ps-vers-carnet select { width: auto !important; min-height: 40px !important; font-size: 14px !important; }
+
+/* ---------- Calendrier ---------- */
+.ps-calendrier { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .ps-calendrier { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } .ps-calendrier > section { margin: 0 !important; } }
+.ps-cal-tete { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; text-align: center; }
+.ps-cal-tete .ps-h { margin: 0; text-transform: capitalize; }
+.ps-cal-tete button { min-height: 44px; font-size: 22px; }
+.ps-cal-resume { margin: 6px 0 10px; text-align: center; font: 17px "Patrick Hand", cursive; color: var(--ps-encre-douce); }
+.ps-cal-jours, .ps-cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ps-cal-jours li { text-align: center; font: 12px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-cal-j { display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; justify-items: center; gap: 2px; width: 100%; min-height: 52px; padding: 4px 2px; border: 1px solid #dccaa6; border-radius: 6px; background: #fffaf0; cursor: pointer; font: inherit; color: var(--ps-encre); }
+.ps-cal-j b { grid-column: 1 / -1; font: 14px "Special Elite", monospace; font-weight: 400; }
+.ps-cal-j i { width: 9px; height: 9px; border-radius: 50%; background: var(--t); }
+.ps-cal-j small { grid-column: 1 / -1; font-size: 11px; }
+.ps-cal-j[aria-pressed="true"] { background: #f7e2b8; border-color: #8a5a12; box-shadow: inset 0 0 0 2px #8a5a12; }
+.ps-auj b { color: #b3261e; text-decoration: underline; }
+@media (min-width: 700px) { .ps-cal-j { min-height: 74px; } .ps-cal-j i { width: 12px; height: 12px; } }
+.ps-cal-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font: 13px "Special Elite", monospace; }
+.ps-cal-legende i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; background: var(--t); }
+.ps-cal-liste { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ps-cal-liste li { display: grid; padding: 8px 12px; background: #fffaf0; border-left: 6px solid var(--t); border-radius: 4px; }
+.ps-cal-liste small { font: 12px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-cal-liste a { font: 19px "Patrick Hand", cursive; min-height: 32px; }
+
+/* ---------- Souvenirs : des tickets dans une boîte ---------- */
+.ps-boite { background: var(--grain), linear-gradient(180deg, #e7d2ae, #d8bd92); box-shadow: inset 0 0 0 6px #b48a5c, inset 0 0 30px rgba(80,40,10,.35), var(--ombre); }
+.ps-tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px 16px; margin: 0; padding: 8px 0 0; list-style: none; }
+.ps-ticket { position: relative; display: grid; grid-template-columns: 1fr 46px; background: #fbf1dc; color: var(--ps-encre); transform: rotate(var(--r)); box-shadow: 0 8px 14px -6px rgba(40,20,5,.5);
+  -webkit-mask: radial-gradient(circle 8px at calc(100% - 46px) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 46px) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 8px at calc(100% - 46px) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 8px at calc(100% - 46px) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.ps-t-cinema { background: #f9d9a8; } .ps-t-spectacle { background: #f3cfd2; } .ps-t-musee { background: #dfe8d2; } .ps-t-concert { background: #d9d4ea; }
+.ps-ticket > img { grid-column: 1 / -1; width: 100%; max-height: 200px; object-fit: cover; }
+.ps-ticket-texte { display: grid; gap: 2px; padding: 12px 12px 40px; }
+.ps-ticket-texte small { font: 12px "Special Elite", monospace; text-transform: uppercase; letter-spacing: .05em; color: #7a1620; }
+.ps-ticket-texte b { font: 400 21px/1.1 "Permanent Marker", cursive; overflow-wrap: anywhere; }
+.ps-ticket-texte span { font: 13px "Special Elite", monospace; color: var(--ps-encre-douce); }
+.ps-ticket-texte p { margin: 4px 0 0; font: 17px/1.3 "Patrick Hand", cursive; }
+.ps-talon { display: grid; place-items: center; border-left: 2px dashed rgba(122,22,32,.45); writing-mode: vertical-rl; font: 12px "Special Elite", monospace; color: #7a1620; }
+.ps-ticket-jeter { position: absolute; left: 10px; bottom: 4px; }
+
+/* ---------- Le mur des œuvres préférées ---------- */
+.ps-galerie { background: radial-gradient(90% 60% at 50% 0, rgba(255,210,140,.25), transparent 70%), repeating-linear-gradient(90deg, #3d1d1b 0 22px, #45221f 22px 44px); color: #f6e6c4; }
+.ps-galerie .ps-h, .ps-galerie .ps-h small, .ps-galerie .ps-vide { color: #f6e6c4; }
+.ps-cadres { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 20px; margin: 0; padding: 14px 4px 4px; list-style: none; }
+.ps-cadre { position: relative; display: grid; justify-items: center; gap: 8px; transform: rotate(var(--r)); }
+.ps-cadre::before { content: ""; position: absolute; top: -16px; left: 50%; width: 2px; height: 18px; background: #c9a046; }
+.ps-cadre > a { display: block; width: 100%; aspect-ratio: 2 / 3; padding: 10px; background: linear-gradient(135deg, #f1d48a, #a8771f 40%, #f1d48a 60%, #8a5a12); border-radius: 3px; box-shadow: 0 10px 18px -6px rgba(0,0,0,.7), inset 0 0 0 3px #6b4510; }
+.ps-cadre-1 > a { border-radius: 50% / 40%; padding: 12px; } .ps-cadre-3 > a { background: linear-gradient(135deg, #3a2618, #1a0f08); box-shadow: 0 10px 18px -6px rgba(0,0,0,.7), inset 0 0 0 3px #6b4a32; }
+.ps-cadre > a img, .ps-cadre > a .ps-couv-titre { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: grid; box-shadow: inset 0 0 12px rgba(0,0,0,.5); }
+.ps-cadre-1 > a img, .ps-cadre-1 > a .ps-couv-titre { border-radius: 50% / 40%; }
+.ps-cartel { display: grid; padding: 4px 10px; background: #f3e6c8; color: #2a1a12; text-align: center; border-radius: 2px; box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.ps-cartel b { font: 16px/1.15 "Patrick Hand", cursive; } .ps-cartel small { font: 11px "Special Elite", monospace; color: #5b4434; }
+.ps-cadre .pm-petit-btn { color: #f6e6c4; }
+.ps-a-accrocher ul { display: grid; gap: 6px; padding: 0; list-style: none; }
+.ps-a-accrocher li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: #fffaf0; border-radius: 6px; font: 18px "Patrick Hand", cursive; }
+.ps-a-accrocher small { font: 12px "Special Elite", monospace; color: var(--ps-encre-douce); }
+
+/* Le mouvement porteur : le rideau qui s'ouvre. Rien d'autre ne bouge en boucle. */
+@media (prefers-reduced-motion: reduce) {
+  .ps-r, .ps-affiche, .ps-carte, .ps-billet, .ps-raccourci { transition: none !important; }
+  .ps-allume .ps-neige, .ps-allume .ps-ecran-txt { animation: none !important; }
+  .ps-roue-svg [data-tourne] { transition: none !important; }
+}

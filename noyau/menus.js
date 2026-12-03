@@ -30,7 +30,7 @@ function tuile(t, { cls = '', liste = '', etat = '' } = {}) {
 /** Les données d'une tuile à partir d'un nœud de l'arbre (couleurs héritées de sa grande page). */
 const versTuile = (n) => ({ ...n, ...arbre.couleurs(n.id), img: visuel(n), lien: arbre.lienDe(n) });
 // La barre du bas dit ce que fait la tuile visée ; les flèches déplacent le focus vers la tuile voisine.
-function brancherMenu(racine, defaut) {
+export function brancherMenu(racine, defaut) {
   const bar = $('.mm-desc', racine);
   const dire = (el) => { if (bar) bar.textContent = el?.dataset.desc || defaut; };
   racine.addEventListener('focusin', (e) => dire(e.target.closest('[data-desc]')));
@@ -109,7 +109,7 @@ const OUTILS_PAGES = {
   'organisation/a-faire': './organisation.js', 'organisation/rendez-vous': './organisation.js', 'organisation/habitudes': './organisation.js',
   'organisation/emploi-du-temps': './organisation.js', 'organisation/objectifs': './organisation.js',
   'personnel/humeurs': './quotidien.js', 'quotidien/sante': './quotidien.js', 'quotidien/routine': './quotidien.js',
-  'creation/projets': './listes.js', 'creation/idees': './listes.js', 'personnel/loisirs': './listes.js',
+  'creation/projets': './listes.js', 'creation/idees': './listes.js',
   'apprentissage/formations': './listes.js', 'gestion/professionnel': './listes.js',
   'personnel/reflexions': './personnel.js', 'personnel/moodboard': './personnel.js', 'personnel/social': './personnel.js',
 };
@@ -125,6 +125,7 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
   if (n.type === 'lien' || n.type === 'app') { location.replace(arbre.lienDe(n)); return; }
   if (n.id === 'gestion/economie' && n.type === 'page') { location.replace('#/economie'); return; }
   if (n.id === 'personnel/journal' && n.type === 'page') { location.replace('#/journal'); return; }
+  if (n.id === 'personnel/loisirs' && n.type === 'page') { location.replace('#/passions'); return; }
   const { couleur, encre } = arbre.couleurs(n.id);
   if (n.type === 'dossier') {
     const tous = await store.tout().catch(() => []);
@@ -134,8 +135,9 @@ export async function rendreNoeud(vue, id, { pied, toast }) {
       if (x.type === 'page') { const k = tous.filter((e) => e.malle === x.id).length; return k ? pluriel(k, 'note') : 'vide'; }
       return 'ouvrir';
     };
-    const tuiles = enfants.map((x, i) => tuile({ ...versTuile(x), dentelle: i === 0 ? n.dentelle : null, fond: i === 0 ? n.fond : null },
-      { cls: `${i === 0 ? 'mm-premier' : ''} ${x.type === 'page' ? 'a-venir' : 'existe'} type-${x.type}`, etat: etatDe(x) })).join('');
+    const passions = (x) => x.id === 'personnel/loisirs' && x.type === 'page'; // Passions et découvertes : une grande salle, son affiche (D21)
+    const tuiles = enfants.map((x, i) => tuile({ ...versTuile(x), dentelle: i === 0 ? n.dentelle : null, fond: i === 0 ? n.fond : null, ...(passions(x) ? { img: new URL('../assets/passions/enseigne-cinema.webp', import.meta.url).href, deco: null } : {}) },
+      { cls: `${i === 0 ? 'mm-premier' : ''} ${x.type === 'page' ? 'a-venir' : 'existe'} type-${x.type}${x.taille ? ` taille-${x.taille}` : ''}${passions(x) ? ' mm-passions' : ''}`, etat: passions(x) ? 'neuf salles' : etatDe(x) })).join('');
     vue.innerHTML = `<section class="mm-menu mm-section" style="--c:${couleur};--e:${encre}" aria-labelledby="mm-titre">
       ${bandeau(n)}
       ${enfants.length ? `<div class="mm-grille mm-sous">${tuiles}</div>` : `<p class="mm-chantier">Ce dossier est vide. <a href="#/admin/arbre/${encodeURIComponent(n.id)}">Ajoute une page ou un dossier ici</a>.</p>`}

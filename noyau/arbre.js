@@ -10,7 +10,7 @@ import * as store from './store.js';
 import { GRAINE, APPS_DE_GRAINE } from './plan.js';
 
 export const RACINE = 'racine';
-const VERSION_GRAINE = 2;
+const VERSION_GRAINE = 3;
 let cache = null; // Map id -> nœud
 
 const maintenant = () => Date.now();
@@ -23,7 +23,7 @@ function graine() {
     l.push({ ...reste, parent: RACINE, ordre: i, type: 'dossier', cree: t, modifie: t });
     sous.forEach((so, j) => {
       const id = `${sec.id}/${so.id}`, app = APPS_DE_GRAINE[id];
-      const n = { id, parent: sec.id, ordre: j, nom: so.nom, desc: so.desc, sticker: so.sticker, cree: t, modifie: t };
+      const n = { id, parent: sec.id, ordre: j, nom: so.nom, desc: so.desc, sticker: so.sticker, ...(so.taille ? { taille: so.taille } : {}), cree: t, modifie: t };
       if (app) Object.assign(n, { type: 'app', app });
       else if (so.lien) Object.assign(n, { type: 'lien', lien: so.lien });
       else n.type = 'page';
@@ -55,6 +55,12 @@ async function completerGraine() {
   // 1.1 : Dossiers épinglés, dans Gestion et administration (si ce dossier existe encore)
   if (v < 2 && !cache.has('gestion/dossiers') && cache.get('gestion') && !cache.get('gestion').corbeille) {
     ops.push({ store: 'noeuds', op: 'put', obj: { id: 'gestion/dossiers', parent: 'gestion', ordre: enfants('gestion').length, type: 'lien', lien: '#/pc', nom: 'Dossiers épinglés', desc: 'Les dossiers et fichiers de cet appareil, ouverts depuis My memories.', sticker: 'chat-aile', cree: t, modifie: t } });
+  }
+  // 1.10 : Loisirs devient Passions et découvertes, une plus grande tuile (le nom n'est changé que s'il n'a pas été choisi)
+  const l = cache.get('personnel/loisirs');
+  if (v < 3 && l && !l.corbeille) {
+    ops.push(versionDe(l, 'avant Passions et découvertes (1.10)'));
+    ops.push({ store: 'noeuds', op: 'put', obj: { ...l, ...(l.nom === 'Loisirs' ? { nom: 'Passions et découvertes', desc: 'Films, livres, musique, jeux, sorties, découvertes, loisirs, rêves et envies.' } : {}), taille: 'l', modifie: t } });
   }
   if (ops.length) await store.lot(ops);
   await store.ecrireMeta('arbre.graine', VERSION_GRAINE);
