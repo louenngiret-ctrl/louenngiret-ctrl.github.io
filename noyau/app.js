@@ -429,6 +429,7 @@ async function route() {
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
   else if (a === 'economie') { const { rendreEconomie } = await import('./economie.js'); await rendreEconomie(vue, { pied: pied(), toast, onglet: (b || 'mois').split('#')[0] }); }
+  else if (a === 'passions') { const { rendrePassions } = await import('./passions.js'); await rendrePassions(vue, { pied: pied(), toast }, h.split('/').slice(1).join('/')); }
   else if (a === 'journal') { journalOuvert = true; const { rendreJournal } = await import('./journal.js'); await rendreJournal(vue, { pied: pied(), toast }, h.split('/').slice(1).join('/')); }
   else if (a === 'cerveau') { const { rendreCerveau } = await import('./cerveau.js'); await rendreCerveau(vue, { toast }); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }

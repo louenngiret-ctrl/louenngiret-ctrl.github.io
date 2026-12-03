@@ -35,14 +35,14 @@ export const SECTIONS = [
   },
   {
     id: 'personnel', nom: 'Personnel', taille: 'm', couleur: '#7d4f7e', encre: '#fbeefa', dentelle: 4,
-    desc: 'Journal, réflexions, moodboard, humeurs, loisirs, vie perso et social.',
+    desc: 'Journal, réflexions, moodboard, humeurs, passions et découvertes, vie perso et social.',
     hero: 'croissant', deco: 'fees',
     sous: [
       s('journal', 'Journal', 'Ce que tu as vécu, à ta façon.', 'chat-tasse'),
       s('reflexions', 'Réflexions', 'Les pensées qui tournent et que tu veux poser.', 'nuage-pleure'),
       s('moodboard', 'Moodboard', 'Des images, des couleurs, des envies.', 'papillon-bleu'),
       s('humeurs', 'Piste d’humeurs', 'Une couleur par jour pour suivre ton humeur.', 'soleil-rouge'),
-      s('loisirs', 'Loisirs', 'Ce que tu aimes faire, voir, lire, écouter.', 'grenouille-amanite'),
+      { ...s('loisirs', 'Passions et découvertes', 'Films, livres, musique, jeux, sorties, découvertes, loisirs, rêves et envies.', 'grenouille-amanite'), taille: 'l' },
       s('vie-perso', 'Vie personnelle', 'Ce qui compte pour toi, en dehors du reste.', 'jonquille'),
       s('social', 'Social', 'Les gens, les sorties, les nouvelles à prendre.', 'ronde-fees'),
       s('cabinet', 'Cabinet de curiosités', 'Les trésors ramassés chaque jour.', 'crapaud-chambre', '#/cabinet'),

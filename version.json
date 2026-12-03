@@ -1,7 +1,22 @@
 {
-  "version": "1.9.0",
-  "date": "2026-12-02",
+  "version": "1.10.0",
+  "date": "2026-12-03",
   "historique": [
+    {
+      "version": "1.10.0",
+      "date": "2026-12-03",
+      "titre": "Passions et découvertes, un vieux cinéma",
+      "notes": [
+        "Loisirs devient Passions et découvertes : une grande salle de cinéma qui donne sur un jardin de thé, avec rideaux, enseigne à ampoules, glycines et lanternes.",
+        "Neuf salles à l’affiche : Watching, Reading, Listening, Gaming, Going Out, Discoveries, Mes loisirs (la plus grande), Creative Bucket List et Wishlist.",
+        "Chaque œuvre a sa fiche : état, note, avis, citations, listes, progression (épisodes, pages), image. Tes anciens loisirs y sont déjà.",
+        "Import de tes exports Letterboxd, Goodreads et Spotify (fichiers que tu télécharges depuis ces services). Aucune connexion à ton compte.",
+        "Mes loisirs : tes disciplines (théâtre, échecs, danse, écriture) en modules et leçons, à suivre aussi dans Formations.",
+        "Bucket List et Wishlist reliées à la To do list, à l’agenda et à tes listes d’achats et de courses.",
+        "Le foyer : la télé Surprends-moi, une roue à personnaliser, un défi créatif par semaine et un générateur de soirée à thème.",
+        "Un calendrier des découvertes, une boîte à souvenirs (tickets, photos, dates) et un mur de tes œuvres préférées."
+      ]
+    },
     {
       "version": "1.9.0",
       "date": "2026-12-02",

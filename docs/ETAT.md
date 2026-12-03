@@ -1,6 +1,18 @@
-# État du projet (version 1.9.0, 2 décembre 2026)
+# État du projet (version 1.10.0, 3 décembre 2026)
 
 ## Marche aujourd'hui
+
+- **Passions et découvertes** (1.10.0, `#/passions[/salle]`, tuile large dans Personnel ; `noyau/passions.js`,
+  `passions-donnees.js`, `passions-fiches.js`, `passions-projets.js`, `passions-jeux.js`, `passions-ornements.js`,
+  `passions.css`, images `assets/passions/`) : un vieux cinéma sur un jardin de thé (rideaux qui s'ouvrent, enseigne à
+  ampoules, glycines, lanternes, ornements SVG dessinés). Hall : programme des neuf salles (Mes loisirs en grand), foyer
+  (télé Surprends-moi, roue personnalisable, défi créatif de la semaine, soirée à thème), raccourcis, notes de la page.
+  Six salles d'œuvres (fiches : état, note, avis, citations, listes, progression épisodes ou pages, image, favori ;
+  filtres, recherche, tri ; objectif de lecture annuel ; import Letterboxd, Goodreads, Spotify ; sorties au calendrier
+  et en souvenir). Mes loisirs : disciplines en modules et leçons, séances de pratique, suivi dans Formations. Creative
+  Bucket List : étapes, tâches dans la To do list, date au planning, photo « réalisé ». Wishlist : listes, priorités,
+  prix, vers la To do list ou vers les achats et courses de Carnet. Calendrier des découvertes, boîte à souvenirs, mur
+  des préférés. Voir D21.
 
 - **Journal** (1.9.0, `#/journal`, onglet de la barre ; `noyau/journal.js`, `journal-donnees.js`, `journal-editeur.js`,
   `bougies.js`, `journal.css`) : bureau en bois (page du jour, onglets de catégorie, étagère des carnets, dernières pages,

@@ -159,3 +159,10 @@
   .res-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .mm-tuile, .mm-hero, .mm-rond svg { transition: none; } }
+
+/* Passions et découvertes (1.10, D21) : une tuile plus grande dans Personnel, l'enseigne du cinéma */
+.mm-sous { grid-auto-flow: dense; }
+.mm-sous .taille-l { grid-column: span 2; min-height: 200px; }
+.mm-sous .mm-passions .mm-fond { background: radial-gradient(120% 90% at 30% 20%, #6e1f2b, #3a0f19 70%); }
+.mm-sous .mm-passions .mm-hero { height: 86%; max-width: 54%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+@media (min-width: 860px) { .mm-sous .taille-l { grid-row: span 2; } }
