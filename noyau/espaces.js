@@ -16,7 +16,8 @@
 //   aujourdhui(date),               // facultatif (lot C) : ce que l'espace a pour ce jour, lu dans un module de données
 //                                   //   léger (jamais le module de l'écran) → { lignes: [{ quand, texte, lien }], vide, action }
 // }
-// Plus tard (lot E) : agenda(debut, fin).
+//   agenda(debut, fin),             // facultatif (lot E) : ce qui a une date entre deux jours → [{ date, heure, titre, quoi, lien }]
+//                                   //   pour le calendrier commun #/agenda (noyau/agenda.js)
 const premier = (chemin) => (chemin || '').split('/')[0].split('?')[0].split('#')[0];
 
 export const ESPACES = [
@@ -24,6 +25,7 @@ export const ESPACES = [
     id: 'journal', route: 'journal', noeud: 'personnel/journal', nom: 'Journal',
     aujourdhui: (date) => import('./journal-donnees.js').then((m) => m.aujourdhui(date)),
     malles: ['personnel/journal'], chercher: () => import('./journal-donnees.js').then((m) => m.aChercher()),
+    agenda: (debut, fin) => import('./journal-donnees.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./journal.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreJournal(vue, ctx, chemin),
     quitter: (m) => m.quitterJournal(),
@@ -33,6 +35,7 @@ export const ESPACES = [
     id: 'economie', route: 'economie', noeud: 'gestion/economie', nom: 'Économie',
     aujourdhui: (date) => import('./budget.js').then((m) => m.aujourdhui(date)),
     malles: ['economie'], chercher: () => import('./budget.js').then((m) => m.aChercher()),
+    agenda: (debut, fin) => import('./budget.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./economie.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreEconomie(vue, { ...ctx, onglet: premier(chemin) || 'mois' }),
   },
@@ -40,6 +43,7 @@ export const ESPACES = [
     id: 'passions', route: 'passions', noeud: 'personnel/loisirs', nom: 'Passions',
     aujourdhui: (date) => import('./passions-donnees.js').then((m) => m.aujourdhui(date)),
     malles: ['personnel/loisirs'], chercher: () => import('./passions-donnees.js').then((m) => m.aChercher()),
+    agenda: (debut, fin) => import('./passions-donnees.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./passions.js'),
     rendre: (m, vue, ctx, chemin) => m.rendrePassions(vue, ctx, chemin),
   },
@@ -58,6 +62,11 @@ export const ESPACES = [
     quitter: (m) => m.quitterPiece(),
     sansCapture: () => true, // le bouton + couvrirait la page encadrée
   })),
+  {
+    id: 'agenda', route: 'agenda', nom: 'Calendrier',
+    module: () => import('./agenda.js'),
+    rendre: (m, vue, ctx, chemin) => m.rendreAgenda(vue, ctx, chemin),
+  },
 ];
 
 export const espaceDeRoute = (route) => ESPACES.find((e) => e.route === route) || null;

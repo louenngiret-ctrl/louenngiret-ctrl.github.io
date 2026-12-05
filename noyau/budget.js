@@ -295,3 +295,28 @@ export async function aChercher() {
     ...d.lignes.filter((x) => x.titre).map((x) => ({ t: x.titre, ou: `Économie, ${(LISTES[x.liste] || [x.liste])[0]}`, lien: `#/economie/${(LISTES[x.liste] || [])[1] || 'mois'}`, sorte: 'ligne' })),
   ];
 }
+
+/** Pour le calendrier commun (#/agenda, lot E) : les fixes à leur jour, les échéances et dates des listes, et combien de
+ *  dépenses chaque jour, toujours sans montant (le calendrier se lit par-dessus l'épaule, comme la carte Aujourd'hui). */
+export async function agenda(debut, fin) {
+  const d = await charger();
+  const dans = (x) => x && x >= debut && x <= fin;
+  const res = [];
+  // les fixes, chaque mois de la période
+  for (let m = debut.slice(0, 7); m <= fin.slice(0, 7); m = decalerMois(m, 1)) {
+    const [a, b] = m.split('-').map(Number), n = new Date(a, b, 0).getDate();
+    d.fixes.filter((x) => x.actif && x.cts > 0 && x.jour).forEach((x) => {
+      const date = `${m}-${deux(Math.min(Number(x.jour), n))}`;
+      if (dans(date)) res.push({ date, titre: x.titre, quoi: x.sens === 'entree' ? 'rentrée prévue' : 'fixe', lien: '#/economie/fixes' });
+    });
+  }
+  d.lignes.forEach((x) => {
+    if (x.liste === 'admin' && dans(x.echeance) && x.statut !== 'fait') res.push({ date: x.echeance, titre: x.titre, quoi: 'papier à rendre', lien: '#/economie/papiers' });
+    else if (x.liste === 'projets' && dans(x.date)) res.push({ date: x.date, titre: x.titre, quoi: 'projet', lien: '#/economie/projets' });
+    else if (x.liste === 'trajets' && dans(x.date)) res.push({ date: x.date, titre: x.titre, quoi: 'trajet', lien: '#/economie/postes' });
+  });
+  const parJour = {};
+  d.mouvements.filter((m) => dans(m.date) && m.sens === 'depense' && !(m.source || '').startsWith('fixe:')).forEach((m) => { parJour[m.date] = (parJour[m.date] || 0) + 1; });
+  Object.entries(parJour).forEach(([date, n]) => res.push({ date, titre: `${n} dépense${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''}`, quoi: 'dépenses', lien: '#/economie/journal' }));
+  return res;
+}

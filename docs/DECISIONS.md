@@ -155,3 +155,12 @@ ajoutées). Le cadre porte `data-dans-mm` : la page cache alors sa propre naviga
 d'`outils.js`) et renvoie Ctrl K à l'appli. Le hash de l'appli suit la partie ouverte (`#/armoire/tenues`) ; un
 intercalaire change la page sans nouveau pas d'historique. Les nœuds de type app `armoire`, `achats`, `loge` mènent à
 ces espaces (`espaceDeApp`), où qu'ils soient rangés. Ouvertes seules, les pages restent comme avant.
+
+**D27. Une seule vue du temps, fournie par les espaces (lot E de l'audit, 1.16.0).** `#/agenda` est un espace du
+registre comme les autres. Chaque fiche peut déclarer `agenda(debut, fin)`, qui renvoie `[{ date, heure, titre, quoi,
+lien }]` depuis son module de données léger ; le quotidien (rendez-vous, anniversaires) est lu dans `noyau/agenda.js`.
+Les calendriers du Journal (humeurs, catégories), de Passions (salles) et de l'Économie (jours sans dépense) gardent
+leur décor et leur sens propre, et renvoient au calendrier commun ; celui de Passions lit déjà `agenda()` (une seule
+lecture des dates). Pour ouvrir le calendrier sur une seule source : `#/agenda/?seul=<id>` (le `/` avant `?` est
+nécessaire au routeur). Le calendrier ne montre aucun montant. Ses styles se chargent à la première visite, premier
+pas vers le lot F.
