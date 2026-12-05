@@ -382,3 +382,23 @@ export async function aujourdhui(date = jour()) {
   if (!releve) lignes.push({ quand: 'défi de la semaine', texte: defi.texte, lien: '#/passions/bucket' });
   return { lignes, vide: 'Rien en cours.' };
 }
+
+/* ---------- Pour Chercher et la palette Ctrl K (lot D de l'audit) ---------- */
+// Chaque résultat mène à sa fiche : ?fiche= pour une œuvre (la fiche s'ouvre), ?voir= pour le reste (la carte est montrée).
+const voir = (salle, id) => `#/passions/${salle}?voir=${encodeURIComponent(id)}`;
+export async function aChercher() {
+  const res = [];
+  (await tous()).filter((e) => e.type === 'donnee' && !e.jete).forEach((e) => {
+    if (e.genre === 'loisir' && e.titre) {
+      const o = onglet(ongletDeSorte(e.sorte));
+      res.push({ t: [e.titre, e.auteur].filter(Boolean).join(', '), ou: `${o.nom}, ${SORTES[e.sorte] || e.sorte}`, lien: `#/passions/${o.id}?fiche=${encodeURIComponent(e.id)}`, sorte: 'œuvre' });
+    } else if (e.genre === 'bucket' && e.titre) res.push({ t: e.titre, ou: 'Creative Bucket List', lien: voir('bucket', e.id), sorte: 'défi' });
+    else if (e.genre === 'envie' && e.titre) res.push({ t: e.titre, ou: `Wishlist${e.obtenu ? ', obtenu' : ''}`, lien: voir('wishlist', e.id), sorte: 'envie' });
+    else if (e.genre === 'souvenir' && e.titre) res.push({ t: e.titre, ou: `Boîte à souvenirs${e.lieu ? `, ${e.lieu}` : ''}`, lien: voir('souvenirs', e.id), sorte: 'souvenir' });
+    else if (e.genre === 'parcours' && e.titre) {
+      res.push({ t: e.titre, ou: 'Mes loisirs, discipline', lien: voir('loisirs', e.id), sorte: 'discipline' });
+      (e.modules || []).forEach((m) => (m.lecons || []).forEach((x) => { if (x.titre) res.push({ t: x.titre, ou: `Mes loisirs, ${e.titre}`, lien: voir('loisirs', e.id), sorte: 'leçon' }); }));
+    }
+  });
+  return res;
+}

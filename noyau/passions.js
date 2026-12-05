@@ -50,6 +50,10 @@ export async function rendrePassions(vue, { pied, toast }, chemin = '') {
     else await rendreHall(corps, { toast });
   } catch (e) { console.error('Passions', e); corps.innerHTML = '<p class="ps-vide">Cette salle n’a pas pu s’ouvrir. Recharge la page, et dis-le si ça recommence.</p>'; }
   requestAnimationFrame(() => vue.querySelector('.ps')?.classList.add('ps-ouvert'));
+  // venu de Chercher ou de Ctrl K (?voir=<id>) : on montre la carte du défi, de l'envie, du souvenir ou de la discipline
+  const vise = new URLSearchParams(String(chemin || '').split('?')[1] || '').get('voir');
+  const cible = vise && corps.querySelector(`[data-jeter="${CSS.escape(vise)}"], [data-jeter-p="${CSS.escape(vise)}"]`)?.closest('li, article');
+  if (cible) setTimeout(() => { cible.classList.add('ps-vise'); cible.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setTimeout(() => cible.classList.remove('ps-vise'), 2600); }, 150); // après le retour en haut du routeur
 }
 
 /* ---------- Le hall : le programme des neuf salles, puis le foyer ---------- */

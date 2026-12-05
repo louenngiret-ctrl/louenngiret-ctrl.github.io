@@ -72,7 +72,8 @@ Autres bases de la même origine : `carnet` (Carnet V2 : `kv`, `thumb`, `full`).
 
 Les grands espaces (Journal, Économie, Passions, Mon cerveau) sont déclarés dans `noyau/espaces.js` (D22) : pour en
 ajouter un, une fiche dans ce registre suffit côté routeur et menus. Une fiche peut aussi déclarer `aujourdhui(date)` :
-la carte Aujourd'hui du tableau de bord (`noyau/aujourdhui.js`, D24) l'appelle.
+la carte Aujourd'hui du tableau de bord (`noyau/aujourdhui.js`, D24) l'appelle. Avec `malles` et `chercher()`, l'espace
+donne aussi ce qu'il a à chercher (D25), pour Chercher et la palette Ctrl K (`noyau/palette.js`).
 
 
 | Route | Vue |

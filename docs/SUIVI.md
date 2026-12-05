@@ -7,6 +7,7 @@ en haut. Toujours indiquer la date et la version sur laquelle on travaille.
 
 | Date | Version | Problème identifié | Modification effectuée | Raison | Fichiers ou composants | Problèmes rencontrés | Reste à faire |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 05/12/2026 | 1.14.0 | P1.3 : la recherche ignore la Bucket List, la Wishlist, les souvenirs, les parcours ; un résultat de Passions mène au hall ; pas de raccourci clavier global | Fournisseurs `chercher()` dans le registre (Journal, Économie, Passions), liens `?fiche=` et `?voir=` ; palette Ctrl K sur PC (actions, lieux, résultats) | Tout ce qu'on range doit se retrouver, et mener à sa fiche ; sur PC, aller partout sans la souris | `espaces.js`, `navigation.js`, `palette.js`, `app.js`, `navigation.css`, `journal-donnees.js`, `budget.js`, `passions-donnees.js`, `passions.js`, `passions.css` | Échap dans un champ de recherche vidait le champ au lieu de fermer la palette : champ texte et Échap géré. Le retour en haut du routeur annulait le défilement vers la carte visée : défilement décalé | Liens inverses « cité dans » ; Mon cerveau pourra lire les sources d'Aujourd'hui pour son Résumé vivant |
 | 03/12/2026 | 1.13.0 | P1.5 : pas de vue « Aujourd'hui » ; au téléphone, le décor du tableau de bord prend tout le premier écran | Carte Aujourd'hui sous la lucarne : le quotidien, puis Journal, Économie et Passions par `aujourdhui(date)` du registre ; bouton « Replier le décor » au téléphone | Savoir ce qui m'attend en ouvrant l'appli, sans passer par chaque espace | `noyau/aujourdhui.js`, `espaces.js`, `accueil.js`, `accueil.css`, `journal-donnees.js`, `budget.js`, `passions-donnees.js` | Les lignes réglées du papier ne tombaient pas sous le texte : remplacées par une marge rouge. Le bouton Replier passait sous l'étiquette du solde : rangé à gauche | Mon cerveau pourra lire les mêmes sources pour son Résumé vivant (lot D) |
 | 03/12/2026 | 1.12.0 | P1.4 : 7 onglets au téléphone, deux « accueils » | Barre à 5 places : Tableau (départ), Menu, Chercher, Journal, Cerveau ; Réglages en plus sur PC ; Accueil renommé Menu partout (barre, fils d'Ariane) | Material 3 conseille 3 à 5 destinations ; un seul point de départ | `navigation.js`, `navigation.css`, `menus.js`, fils d'Ariane de `journal.js`, `economie.js`, `passions.js`, `dossiers.js` | L'icône du Menu ressemblait à celle du Tableau : remplacée par une malle | Lot C : la carte Aujourd'hui en tête du Tableau |
 | 03/12/2026 | 1.12.0 | P2.2 : réglages à 4 endroits, ambiance bloquée par l'univers | Une seule page Réglages ; panneau Paramètres supprimé ; plus de boutons d'ambiance sans effet (lien vers l'atelier) ; Explorer fondu dans Chercher | Un réglage se trouve à un seul endroit ; « ne rien simuler » | `app.js` (`vueReglages`), `navigation.js` (`brancherReglagesBarre`), `style.css` | Les titres flottants des blocs écrasaient la grille de la barre (débordement à 360 px) : corrigé | Préférences centralisées (plus tard, P3.4) |
@@ -37,8 +38,8 @@ Classées par lot de la feuille de route. Une idée faite est barrée et report�
 - ~~Décoration du tableau de bord plus bas ou repliable au téléphone.~~ (1.13.0)
 
 ### Lot D, recherche et liens
-- Recherche par fournisseurs, lien direct vers la fiche (œuvres de Passions) ; Bucket List, Wishlist, souvenirs et parcours trouvables.
-- Palette `Ctrl K` sur PC : pages, fiches et actions.
+- ~~Recherche par fournisseurs, lien direct vers la fiche (œuvres de Passions) ; Bucket List, Wishlist, souvenirs et parcours trouvables.~~ (1.14.0)
+- ~~Palette `Ctrl K` sur PC : pages, fiches et actions.~~ (1.14.0)
 - Liens inverses « cité dans ».
 
 ### Lot E, calendrier commun

@@ -1,7 +1,19 @@
 {
-  "version": "1.13.0",
-  "date": "2026-12-03",
+  "version": "1.14.0",
+  "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.14.0",
+      "date": "2026-12-05",
+      "titre": "Tout se retrouve",
+      "notes": [
+        "Chercher trouve aussi la Creative Bucket List, la Wishlist, la boîte à souvenirs, tes disciplines et leurs leçons.",
+        "Chaque résultat mène droit à sa fiche : l’œuvre s’ouvre, ou la carte du défi, de l’envie ou du souvenir s’allume.",
+        "Dans l’Économie, Chercher trouve aussi tes fixes, tes projets, tes papiers et ton matériel.",
+        "Sur PC, Ctrl K ouvre une palette : aller à une page, chercher, ou faire une action (écrire la page du jour, noter une dépense, capturer une idée…).",
+        "Les flèches choisissent, Entrée ouvre, Échap referme."
+      ]
+    },
     {
       "version": "1.13.0",
       "date": "2026-12-03",

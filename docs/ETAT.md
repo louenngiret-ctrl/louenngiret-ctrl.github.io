@@ -1,8 +1,15 @@
-# État du projet (version 1.13.0, 3 décembre 2026)
+# État du projet (version 1.14.0, 5 décembre 2026)
 
 Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies dans [SUIVI.md](SUIVI.md).
 
 ## Marche aujourd'hui
+
+- **Recherche et palette Ctrl K** (1.14.0, lot D de l'audit). Chercher (`navigation.js`, `chercherPartout`) lit l'arbre,
+  les notes et outils des pages, Carnet, puis ce que chaque espace du registre donne par `chercher()` : le Journal (pages,
+  carnets), l'Économie (tickets, fixes, lignes des listes) et Passions (œuvres avec `?fiche=`, défis, envies, souvenirs,
+  disciplines et leçons avec `?voir=<id>`, qui fait défiler jusqu'à la carte et l'allume). Sur PC, Ctrl K (ou Cmd K)
+  ouvre la palette (`noyau/palette.js`, `<dialog>`, styles dans `navigation.css`) : actions, lieux, puis résultats ;
+  flèches, Entrée, Échap. Le panneau Chercher y renvoie sur grand écran (événement `mm:palette`).
 
 - **Carte Aujourd'hui** (1.13.0, lot C de l'audit ; `noyau/aujourdhui.js`, styles `.t-aujourdhui` dans `accueil.css`) : en
   tête du tableau de bord, sous la lucarne. Le quotidien (rendez-vous, créneaux de l'emploi du temps, anniversaires,

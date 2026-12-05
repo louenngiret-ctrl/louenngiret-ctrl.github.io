@@ -8,6 +8,7 @@ import { MALLES } from './malles.js';
 import * as arbre from './arbre.js';
 import { EPINGLE } from './plan.js';
 import { esc, $, lireCarnet } from './commun.js';
+import { ESPACES } from './espaces.js';
 
 const CLE = 'grenier.barre';
 const large = matchMedia('(min-width: 760px)');
@@ -70,22 +71,19 @@ async function sources() {
     const parent = arbre.noeud(n.parent);
     l.push({ t: n.nom, ou: n.parent === arbre.RACINE ? 'Grande page' : parent?.nom || '', lien: arbre.lienDe(n) });
   });
+  // les grands espaces (registre noyau/espaces.js) donnent eux-mêmes ce qu'ils ont à chercher, avec un lien vers la fiche
+  const espaces = ESPACES.filter((x) => x.chercher);
+  const deEspaces = new Set(espaces.flatMap((x) => x.malles || []));
+  (await Promise.all(espaces.map((x) => x.chercher().catch(() => [])))).forEach((r) => l.push(...r));
   const els = await store.tout().catch(() => []);
-  const carnets = new Map(els.filter((e) => e.genre === 'carnet' && e.malle === 'personnel/journal').map((c) => [c.id, c.titre || 'Carnet']));
   els.forEach((e) => {
-    if (e.migre) return; // ancienne note du Journal, rangée depuis dans une page de carnet
-    // le Journal : les pages des carnets (titre puis texte, pour trouver un mot écrit dedans) et les carnets eux-mêmes
-    if (e.type === 'donnee' && e.malle === 'personnel/journal') {
-      if (e.genre === 'entree' && !e.jete) { const t = [e.titre, e.texte].filter((x) => String(x || '').trim()).join(' : '); if (t) l.push({ t, ou: `Journal, ${carnets.get(e.carnet) || 'carnet'}, ${dateFr(e.date)}`, lien: `#/journal/page/${encodeURIComponent(e.id)}` }); }
-      else if (e.genre === 'carnet') l.push({ t: e.titre || 'Carnet', ou: 'Carnet du Journal', lien: `#/journal/carnet/${encodeURIComponent(e.id)}` });
-      return;
-    }
+    if (e.migre || (e.type === 'donnee' && deEspaces.has(e.malle))) return; // déjà donné par son espace ; les notes de la page restent ici
     const t = libelle(e); if (!t) return;
     if (e.type === 'donnee' && e.genre === 'humeur') { l.push({ t: `${t}${e.texte ? `, ${e.texte}` : ''}`, ou: `Piste d’humeurs, ${dateFr(e.date)}`, lien: arbre.pageDe(e.malle).lien || '#/cerveau' }); return; }
     if (e.malle === 'agenda') { const r = arbre.noeud('organisation/rendez-vous'); l.push({ t, ou: `Rendez-vous, ${dateFr(e.date)}${e.heure ? ` à ${e.heure}` : ''}`, lien: r && !r.corbeille ? arbre.lienDe(r) : '#/' }); return; }
     // les outils des pages (habitudes, créneaux, objectifs…) : on renvoie vers leur page
     if (e.type === 'donnee' && OUTILS_GENRES[e.genre]) { const p = arbre.pageDe(e.malle); l.push({ t, ou: `${OUTILS_GENRES[e.genre]}, ${p.nom}`, lien: p.lien }); return; }
-    if (e.type === 'donnee') { if (e.malle === 'economie' && e.genre === 'mouvement') l.push({ t: `${t} (${((e.cts || 0) / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })})`, ou: `Économie, ${e.date || ''}`, lien: '#/economie/journal' }); return; }
+    if (e.type === 'donnee') return;
     const p = arbre.pageDe(e.malle);
     l.push({ t, ou: p.nom, lien: p.lien });
   });
@@ -122,6 +120,7 @@ async function chercher(q) {
 function vueRecherche() {
   return `<label class="champ-recherche"><span>Chercher dans tout My memories</span>
     <input type="search" id="rail-q" autocomplete="off" placeholder="Une page, une note, une course…" enterkeyhint="search"></label>
+    ${large.matches ? '<button type="button" class="lien rail-palette" data-palette>Aller ou faire quelque chose : <kbd>Ctrl K</kbd></button>' : ''}
     <div id="rail-resultats"></div>
     <div id="rail-arbre">${vueExplorer()}</div>`;
 }
@@ -273,6 +272,7 @@ export function installerNavigation() {
   });
   pan.addEventListener('click', (e) => {
     if (e.target.closest('[data-fermer]')) return fermer();
+    if (e.target.closest('[data-palette]')) { fermer(false); window.dispatchEvent(new CustomEvent('mm:palette')); return; }
     const d = e.target.closest('[data-dossier]');
     if (d) {
       const liste = d.closest('li').querySelector(':scope > ul');

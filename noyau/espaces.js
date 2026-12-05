@@ -11,16 +11,19 @@
 //   quitter(m),                     // facultatif : appelé quand on quitte l'espace
 //   sansCapture(chemin),            // facultatif : true pour cacher le bouton + (il couvrirait l'écran)
 //   nom,                            // le nom montré dans la carte Aujourd'hui
+//   malles: [],                     // les malles dont l'espace parle lui-même dans Chercher (on ne les relit pas ailleurs)
+//   chercher(),                     // facultatif (lot D) : tout ce que l'espace donne à chercher → [{ t, ou, lien, sorte }]
 //   aujourdhui(date),               // facultatif (lot C) : ce que l'espace a pour ce jour, lu dans un module de données
 //                                   //   léger (jamais le module de l'écran) → { lignes: [{ quand, texte, lien }], vide, action }
 // }
-// Plus tard (lots D et E) : chercher(), agenda(debut, fin).
+// Plus tard (lot E) : agenda(debut, fin).
 const premier = (chemin) => (chemin || '').split('/')[0].split('?')[0].split('#')[0];
 
 export const ESPACES = [
   {
     id: 'journal', route: 'journal', noeud: 'personnel/journal', nom: 'Journal',
     aujourdhui: (date) => import('./journal-donnees.js').then((m) => m.aujourdhui(date)),
+    malles: ['personnel/journal'], chercher: () => import('./journal-donnees.js').then((m) => m.aChercher()),
     module: () => import('./journal.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreJournal(vue, ctx, chemin),
     quitter: (m) => m.quitterJournal(),
@@ -29,12 +32,14 @@ export const ESPACES = [
   {
     id: 'economie', route: 'economie', noeud: 'gestion/economie', nom: 'Économie',
     aujourdhui: (date) => import('./budget.js').then((m) => m.aujourdhui(date)),
+    malles: ['economie'], chercher: () => import('./budget.js').then((m) => m.aChercher()),
     module: () => import('./economie.js'),
     rendre: (m, vue, ctx, chemin) => m.rendreEconomie(vue, { ...ctx, onglet: premier(chemin) || 'mois' }),
   },
   {
     id: 'passions', route: 'passions', noeud: 'personnel/loisirs', nom: 'Passions',
     aujourdhui: (date) => import('./passions-donnees.js').then((m) => m.aujourdhui(date)),
+    malles: ['personnel/loisirs'], chercher: () => import('./passions-donnees.js').then((m) => m.aChercher()),
     module: () => import('./passions.js'),
     rendre: (m, vue, ctx, chemin) => m.rendrePassions(vue, ctx, chemin),
   },

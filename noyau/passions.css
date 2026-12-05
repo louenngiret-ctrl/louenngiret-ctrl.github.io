@@ -447,3 +447,7 @@
   .ps-allume .ps-neige, .ps-allume .ps-ecran-txt { animation: none !important; }
   .ps-roue-svg [data-tourne] { transition: none !important; }
 }
+
+/* Venu de Chercher ou de Ctrl K : la carte visée s'allume un instant (lot D de l'audit) */
+.ps-vise { outline: 3px solid #e0bd62; outline-offset: 4px; box-shadow: 0 0 0 8px rgba(224,189,98,.28); transition: outline-color 1s ease, box-shadow 1s ease; }
+@media (prefers-reduced-motion: reduce) { .ps-vise { transition: none; } }
