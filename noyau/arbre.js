@@ -98,7 +98,7 @@ export const descendants = (id) => { const l = []; const f = (p) => enfants(p, t
 export function lienDe(n) {
   if (!n) return '#/accueil';
   if (n.type === 'lien') return n.lien || '#/accueil';
-  if (n.type === 'app') { const e = espaceDeApp(n.app); return e ? `#/${e.route}` : `#/app/${encodeURIComponent(n.app)}`; } // Armoire, Achats, Loge : ouvertes dans l'appli (D25)
+  if (n.type === 'app') { const e = espaceDeApp(n.app); return e ? `#/${e.route}` : `#/app/${encodeURIComponent(n.app)}`; } // Armoire, Achats, Loge : ouvertes dans l'appli (D26)
   return `#/n/${n.id}`;
 }
 
