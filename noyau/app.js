@@ -411,6 +411,16 @@ $('#capture-texte').addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#capture-form').requestSubmit();
 });
 
+/* La palette Ctrl K (lot D de l'audit) : de partout, même depuis un champ ; chargée seulement quand on s'en sert.
+   Pas pendant la capture rapide, qui a sa propre fenêtre. */
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k' && !dlg.open) {
+    e.preventDefault();
+    import('./palette.js').then((m) => m.ouvrirPalette({ toast }));
+  }
+});
+window.addEventListener('mm:palette', () => import('./palette.js').then((m) => m.ouvrirPalette({ toast })));
+
 /* Jeter un post-it : deux appuis, sans fenêtre système */
 vue.addEventListener('click', async (e) => {
   const b = e.target.closest('.postit [data-jeter]'); // seulement les post-it de la Boîte (d'autres vues ont leur propre « Jeter »)

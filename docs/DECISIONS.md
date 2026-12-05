@@ -136,3 +136,11 @@ données léger (`journal-donnees.js`, `budget.js`, `passions-donnees.js`, jamai
 To do list, habitudes) est lu dans `noyau/aujourdhui.js`, par malle, sans `store.tout()`. La carte se remplit après le
 reste du tableau de bord ; une source qui échoue est ignorée. L'Économie n'y montre aucun montant (la carte se lit
 par-dessus l'épaule). Au téléphone, le décor du haut reste affiché par défaut et se replie d'un geste, choix gardé.
+
+**D25. La recherche est fournie par les espaces ; une palette Ctrl K sur PC (lot D de l'audit, 1.14.0).** Une fiche du
+registre peut déclarer `malles` et `chercher()`, qui renvoie `[{ t, ou, lien, sorte }]` depuis son module de données
+léger. Chercher ne relit plus lui-même les éléments `donnee` de ces malles (les notes en blocs de la page, si). Chaque
+résultat porte un lien vers la fiche elle-même : `?fiche=<id>` ouvre une œuvre, `?voir=<id>` montre une carte de
+Passions. La palette Ctrl K (Cmd K) est un `<dialog>` modal, chargé à la première frappe : des actions (écrire la page
+du jour, noter une dépense, capturer, ajouter un rendez-vous…), les lieux de la barre et des espaces, puis les résultats
+de `chercherPartout`. Au téléphone, pas de palette : l'onglet Chercher suffit.

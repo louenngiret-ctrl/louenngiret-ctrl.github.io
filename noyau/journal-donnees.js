@@ -204,3 +204,21 @@ export async function aujourdhui(date = jour()) {
   const ecrit = pages.some((p) => p.date === date);
   return { lignes, vide: 'Pas encore de page aujourd’hui.', action: ecrit ? null : { texte: 'Écrire la page du jour', lien: `#/journal/ecrire/${date}` } };
 }
+
+/* ---------- Pour Chercher et la palette Ctrl K (lot D de l'audit) ---------- */
+const LONGUE = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateLisible = (iso) => { const [a, m, j] = String(iso || '').split('-').map(Number); return a ? LONGUE.format(new Date(a, m - 1, j)) : ''; };
+/** Ce que le Journal donne à chercher : les pages (titre, puis texte) et les carnets. */
+export async function aChercher() {
+  const l = await store.parIndex('elements', 'malle', MALLE).catch(() => []);
+  const carnets = new Map(l.filter((e) => e.type === 'donnee' && e.genre === 'carnet').map((c) => [c.id, c.titre || 'Carnet']));
+  const res = [];
+  l.forEach((e) => {
+    if (e.type !== 'donnee' || e.jete) return;
+    if (e.genre === 'entree') {
+      const t = [e.titre, e.texte].filter((x) => String(x || '').trim()).join(' : ');
+      if (t) res.push({ t, ou: `Journal, ${carnets.get(e.carnet) || 'carnet'}${e.date ? `, ${dateLisible(e.date)}` : ''}`, lien: lienPage(e), sorte: 'page du journal' });
+    } else if (e.genre === 'carnet') res.push({ t: e.titre || 'Carnet', ou: 'Carnet du Journal', lien: `#/journal/carnet/${encodeURIComponent(e.id)}`, sorte: 'carnet' });
+  });
+  return res;
+}

@@ -284,3 +284,14 @@ export async function aujourdhui(date = jourISO()) {
   if (n) lignes.unshift({ texte: `${n} dépense${n > 1 ? 's' : ''} notée${n > 1 ? 's' : ''} aujourd’hui`, lien: '#/economie/journal' });
   return { lignes, vide: 'Aucune dépense notée aujourd’hui.', action: { texte: 'Noter une dépense', ouvrir: 'depense' } };
 }
+
+/** Pour Chercher et la palette Ctrl K (lot D) : les tickets, les fixes et les lignes des listes (projets, papiers…). */
+const LISTES = { bts: ['Matériel BTS', 'projets'], installation: ['Installation', 'projets'], projets: ['Projets', 'projets'], admin: ['Papiers', 'papiers'], trajets: ['Trajets', 'postes'], comparateur: ['Comparateur', 'postes'] };
+export async function aChercher() {
+  const d = await charger();
+  return [
+    ...d.mouvements.map((m) => ({ t: `${m.titre || cat(m.categorie).nom} (${m.sens === 'entree' ? rentree(m.cts) : sortie(m.cts)})`, ou: `Économie, ${m.sens === 'entree' ? 'rentrée' : 'dépense'}${m.date ? ` du ${m.date.split('-').reverse().join('/')}` : ''}`, lien: '#/economie/journal', sorte: 'ticket' })),
+    ...d.fixes.filter((x) => x.titre).map((x) => ({ t: x.titre, ou: 'Économie, fixes', lien: '#/economie/fixes', sorte: 'fixe' })),
+    ...d.lignes.filter((x) => x.titre).map((x) => ({ t: x.titre, ou: `Économie, ${(LISTES[x.liste] || [x.liste])[0]}`, lien: `#/economie/${(LISTES[x.liste] || [])[1] || 'mois'}`, sorte: 'ligne' })),
+  ];
+}

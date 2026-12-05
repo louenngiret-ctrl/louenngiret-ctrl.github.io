@@ -161,3 +161,29 @@ a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); 
 @media (max-width: 759.98px) { .rail-large-seul { display: none !important; } }
 #rail-arbre { margin-top: 14px; }
 #rail-arbre[hidden] { display: none !important; }
+
+/* ---------- La palette Ctrl K (lot D de l'audit) : une fiche bristol posée au-dessus de la page ---------- */
+.palette { width: min(640px, calc(100vw - 32px)); max-height: min(70vh, 620px); margin: 12vh auto auto; padding: 0; border: 0; border-radius: 4px;
+  background: var(--papier); color: var(--encre); box-shadow: 0 2px 0 rgba(0,0,0,.15), 0 30px 60px -20px rgba(20,10,0,.75);
+  font-family: "Special Elite", monospace; overflow: hidden; }
+.palette[open] { display: flex; flex-direction: column; }
+.palette::backdrop { background: rgba(30,18,8,.45); }
+.pal-champ { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 2px solid rgba(163,39,28,.45); }
+.pal-champ svg { flex: 0 0 auto; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.pal-champ input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; color: inherit; font: 19px "Patrick Hand", cursive; outline: none; }
+.pal-champ input::-webkit-search-cancel-button { display: none; }
+.palette kbd, .rail-palette kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 3px; font: 13px "Special Elite", monospace; opacity: .8; }
+.pal-note { margin: 0; padding: 0 16px; font-size: 13px; opacity: .75; }
+.pal-note:not(:empty) { padding-top: 8px; }
+.pal-liste { flex: 1; min-height: 0; margin: 0; padding: 6px 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.pal-liste li { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 10px; align-items: baseline; min-height: 44px; padding: 7px 10px; border-radius: 3px; cursor: pointer; }
+.pal-liste li b { font: 400 18px/1.2 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.pal-liste li small { grid-column: 2; font-size: 13px; opacity: .75; }
+.pal-sorte { grid-row: span 2; font-size: 13px; color: #a3271c; text-align: right; }
+.pal-liste li[aria-selected="true"] { background: rgba(224,189,98,.32); box-shadow: inset 3px 0 0 #a3271c; }
+@media (hover: hover) { .pal-liste li:hover { background: rgba(224,189,98,.2); } }
+.pal-aide { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; padding: 8px 16px 10px; border-top: 1px dashed rgba(60,40,20,.25); font-size: 13px; opacity: .8; }
+.pal-aide kbd + kbd { margin-left: -2px; }
+.pal-aide kbd:not(:first-child) { margin-left: 8px; }
+[data-amb="nuit"] .pal-sorte { color: #e0a08f; }
+.rail-palette { display: block; margin: 0 0 6px; font-size: 13px; }
