@@ -306,6 +306,3 @@
 .filtre-reglages { display: grid; gap: 4px; max-width: 520px; }
 .loge .barre { position: sticky; top: 0; z-index: 30; }
 
-/* ---------- Ouverte dans My memories (#/loge, D26) : l'appli montre l'en-tête et les rayons ---------- */
-.dans-mm .loge .barre, .dans-mm .onglets { display: none; }
-.dans-mm .loge .rayon { padding-top: 18px; }

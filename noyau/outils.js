@@ -45,6 +45,15 @@ export function appliquerAmbiance() {
       parent.document.dispatchEvent(ev);
       if (ev.defaultPrevented) { e.preventDefault(); parent.focus(); }
     });
+    // un lien vers une page de l'appli (le retour de la barre, par exemple) s'ouvre dans l'appli, pas dans le cadre
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (!a || e.defaultPrevented || a.target) return;
+      const u = new URL(a.href, location.href), p = parent.location;
+      if (u.origin !== p.origin || !/\/(index\.html)?$/.test(u.pathname) || u.pathname.startsWith(location.pathname.replace(/[^/]*$/, ''))) return;
+      e.preventDefault();
+      p.hash = u.hash || '#/';
+    });
     return;
   }
   // l'étiquette « ma bourse » (solde) pend aussi sur les pages des malles

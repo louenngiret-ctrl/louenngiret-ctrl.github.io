@@ -1,58 +1,8 @@
-/* Les pièces en cadre (Armoire, Achats et courses, la Loge) : l'en-tête commun, des intercalaires de carton,
-   puis la page posée dans un cadre qui prend toute la hauteur restante (elle défile à l'intérieur). Voir noyau/cadres.js. */
+/* Les pièces en cadre (Armoire, Achats et courses, la Loge) : la page garde son allure et son menu à étiquettes, posée
+   à côté de la barre de l'appli ; elle prend toute la hauteur restante et défile à l'intérieur. Voir noyau/cadres.js. */
 main:has(> .cadre-page) { padding-bottom: 0; }
-.cadre-page {
-  --k: 16px; --retrait: 0px;
-  display: flex; flex-direction: column; max-width: 1440px; margin: 0 auto; padding: 10px max(1.6vw, 8px) 0;
-  height: calc(100dvh - var(--retrait));
-}
+.cadre-page { --retrait: 0px; display: flex; flex-direction: column; height: calc(100dvh - var(--retrait)); }
 [data-rail="bas"] .cadre-page, [data-rail="haut"] .cadre-page { --retrait: calc(var(--rail-h) + env(safe-area-inset-bottom) + env(safe-area-inset-top)); }
-
-/* l'en-tête : le bandeau commun, en plus court (le titre de la partie est dans la page) */
-.cadre-tete { flex: none; min-height: 0; margin: 0; padding-top: 8px; padding-bottom: 10px; }
-.cadre-tete h1 { font-size: clamp(24px, 4vw, 38px); margin-bottom: 0; }
-.cadre-tete .mm-bandeau-img { height: 74px; }
-
-/* les intercalaires : des languettes de carton qui dépassent du haut du cadre */
-.cadre-onglets {
-  flex: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
-  padding: 8px 6px 0; margin: 0 2px;
-}
-.cadre-onglets::-webkit-scrollbar { display: none; }
-.cadre-onglets a {
-  flex: 0 0 auto; display: flex; align-items: center; min-height: 44px; padding: 6px 14px 9px; scroll-snap-align: start;
-  border-radius: 8px 8px 0 0; font: 15px/1.1 "Special Elite", monospace; text-decoration: none; color: #2a1c12;
-  background: color-mix(in srgb, var(--c) 34%, #efe3c8); box-shadow: inset 0 -7px 6px -6px rgba(0,0,0,.28);
-  transform: translateY(5px) rotate(var(--r, 0deg)); transition: transform .18s ease-out, background-color .18s ease-out;
-}
-.cadre-onglets a:nth-child(3n+1) { --r: -.6deg; }
-.cadre-onglets a:nth-child(3n+2) { --r: .5deg; background: color-mix(in srgb, var(--c) 22%, #f1e6cc); }
-.cadre-onglets a:nth-child(3n) { background: color-mix(in srgb, var(--c) 46%, #ead9b8); }
-.cadre-onglets a:hover { transform: translateY(2px) rotate(var(--r, 0deg)); }
-.cadre-onglets a.actif { background: #f4ead4; transform: none; box-shadow: 0 -3px 5px rgba(0,0,0,.14); font-weight: 700; }
-.cadre-onglets a:focus-visible { outline: 3px solid var(--accent, #b3261e); outline-offset: -3px; }
-[data-amb="nuit"] .cadre-onglets a { color: #f1e3c8; background: color-mix(in srgb, var(--c) 40%, #2c241f); }
-[data-amb="nuit"] .cadre-onglets a.actif { background: #3a302a; color: #fff3dc; }
-
-/* le cadre : une planche de bois fine autour de la page */
-.cadre-fond {
-  position: relative; flex: 1 1 auto; min-height: 0; display: flex;
-  padding: 5px; border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, #8c4f2e, #5d4a3b); box-shadow: 0 6px 16px -6px rgba(15,8,12,.55);
-}
-.cadre-piece { flex: 1; width: 100%; height: 100%; border: 0; border-radius: 2px; background: #f4ead4; display: block; }
-
-@media (max-width: 760px) {
-  .cadre-page { padding: 6px 0 0; }
-  .cadre-tete { padding-top: 4px; padding-bottom: 8px; }
-  .cadre-tete { padding-right: 120px; } /* l'étiquette du solde pend à droite */
-  .cadre-tete .mm-bandeau-img { display: none; }
-  /* au téléphone, le fil se réduit à la page d'où l'on vient */
-  .cadre-tete .mm-fil li { display: none; }
-  .cadre-tete .mm-fil li:nth-last-child(2) { display: flex; align-items: center; min-width: 0; white-space: nowrap; }
-  .cadre-tete .mm-fil li:nth-last-child(2) a { overflow: hidden; text-overflow: ellipsis; display: block; line-height: 32px; }
-  .cadre-tete .mm-fil li:nth-last-child(2)::before { content: "‹"; margin-right: 6px; }
-  .cadre-fond { padding: 3px 0 0; border-radius: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .cadre-onglets a { transition: none; } }
-@media print { .cadre-onglets, .cadre-fond { display: none; } }
+.cadre-fond { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+.cadre-piece { flex: 1; width: 100%; height: 100%; border: 0; display: block; background: #3a2618; }
+@media print { .cadre-fond { display: none; } }
