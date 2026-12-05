@@ -144,3 +144,14 @@ résultat porte un lien vers la fiche elle-même : `?fiche=<id>` ouvre une œuvr
 Passions. La palette Ctrl K (Cmd K) est un `<dialog>` modal, chargé à la première frappe : des actions (écrire la page
 du jour, noter une dépense, capturer, ajouter un rendez-vous…), les lieux de la barre et des espaces, puis les résultats
 de `chercherPartout`. Au téléphone, pas de palette : l'onglet Chercher suffit.
+
+**D26. Armoire, Achats et courses et la Loge s'ouvrent dans l'appli, en cadre (1.15.0).** Ces pièces (Carnet V2 et
+`malles/loge/`) faisaient quitter My memories : autre en-tête, autre barre, autre recherche, autre ambiance. Les
+réécrire aurait pris des semaines (Carnet fait 2 Mo) ; elles sont donc des espaces du registre (`#/armoire`,
+`#/achats`, `#/loge`, module `noyau/cadres.js`) qui montrent l'en-tête commun, une rangée d'intercalaires (leurs
+parties) et la page dans un cadre de même origine, sans bac à sable (pages livrées avec l'appli, pas des apps
+ajoutées). Le cadre porte `data-dans-mm` : la page cache alors sa propre navigation (`malles/carnet/dans-mm.js`,
+`.dans-mm` de `loge.css`), suit l'ambiance de l'appli, ne pend pas une deuxième étiquette du solde (`dansMM()`
+d'`outils.js`) et renvoie Ctrl K à l'appli. Le hash de l'appli suit la partie ouverte (`#/armoire/tenues`) ; un
+intercalaire change la page sans nouveau pas d'historique. Les nœuds de type app `armoire`, `achats`, `loge` mènent à
+ces espaces (`espaceDeApp`), où qu'ils soient rangés. Ouvertes seules, les pages restent comme avant.

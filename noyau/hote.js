@@ -212,7 +212,7 @@ export async function rendreApp(vue, id, { pied, toast }) {
     vue.innerHTML = `<section class="page app-hote"><h1>App introuvable</h1><p>Aucune app « ${esc(id)} » n’est installée sur cet appareil.</p><p><a class="btn" href="#/admin/apps">Voir les applications</a></p></section>${pied}`;
     return;
   }
-  if (app.integree) { location.replace(app.manifeste.entree); return; }
+  if (app.integree) { const { espaceDeApp } = await import('./espaces.js'); const e = espaceDeApp(app.id); location.replace(e ? `#/${e.route}` : app.manifeste.entree); return; }
   const n = arbre.tous().find((x) => x.type === 'app' && x.app === id && !x.corbeille);
   const retour = n ? arbre.lienDe(arbre.noeud(n.parent)) : '#/admin/apps';
   const m = app.manifeste;

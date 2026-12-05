@@ -346,7 +346,7 @@ function tCourses(s) {
   const courses = items.filter((i) => cats.get(i.cat) === 'course' && !i.checked);
   const achats = items.filter((i) => (cats.get(i.cat) || 'achat') === 'achat' && i.status !== 'done');
   const reste = achats.reduce((a, i) => a + (+i.price || 0) * (+i.qty || 1), 0);
-  return `<a class="tuile t-courses" data-w="courses" href="malles/carnet/index.html#/list/course">
+  return `<a class="tuile t-courses" data-w="courses" href="#/achats/list/course">
     <span class="spirale" aria-hidden="true"></span>
     <h2 class="t-titre">Les courses</h2>
     ${courses.length ? `<ul class="liste-courses">${courses.slice(0, 6).map((i) => `<li>${esc(i.name || 'Sans nom')}${+i.qty > 1 ? ` <small>×${esc(i.qty)}</small>` : ''}</li>`).join('')}</ul>${courses.length > 6 ? `<p class="petit">et ${courses.length - 6} autres</p>` : ''}` : '<p class="petit">Rien à acheter pour l’instant.</p>'}
@@ -358,7 +358,7 @@ function tArmoire(s) {
   const pieces = w.pieces || [], tenues = w.outfits || [];
   const prevue = w.plan?.[dateLocale()] ? tenues.find((o) => o.id === w.plan[dateLocale()]) : null;
   const coul = [...new Set(pieces.map((p) => p.color).filter(Boolean))].slice(0, 14);
-  return `<a class="tuile t-armoire" data-w="armoire" href="malles/carnet/index.html#/armoire"><span class="scotch" data-cle="armoire" aria-hidden="true"></span>
+  return `<a class="tuile t-armoire" data-w="armoire" href="#/armoire"><span class="scotch" data-cle="armoire" aria-hidden="true"></span>
     <h2 class="t-titre">L’armoire</h2>
     <div class="coupons" aria-hidden="true">${(coul.length ? coul : ['#7b5a7e', '#5e6e3a', '#c7948f', '#3b2e25', '#d8c9a8']).map((c, i) => `<i style="--c:${esc(c)};--r:${(i % 3 - 1) * 4}deg"></i>`).join('')}</div>
     <p>${pieces.length ? `<b>${pieces.length}</b> pièce${pieces.length > 1 ? 's' : ''}, <b>${tenues.length}</b> tenue${tenues.length > 1 ? 's' : ''}` : 'L’armoire attend ses premières pièces.'}</p>
@@ -371,7 +371,7 @@ function tLoge(loge, routine) {
   const faits = routine?.date === dateLocale() ? routine.faits.length : 0;
   const fin = (e) => { if (!e.ouverture || !e.mois) return null; const d = new Date(e.ouverture + 'T12:00'); d.setMonth(d.getMonth() + Number(e.mois)); return d; };
   const bientot = loge.map((e) => ({ e, f: fin(e) })).filter((x) => x.f && (x.f - Date.now()) / 864e5 <= 30).sort((a, b) => a.f - b.f);
-  return `<a class="tuile t-loge" data-w="loge" href="malles/loge/index.html#soin"><span class="scotch" data-cle="loge" aria-hidden="true"></span>
+  return `<a class="tuile t-loge" data-w="loge" href="#/loge/soin"><span class="scotch" data-cle="loge" aria-hidden="true"></span>
     <h2 class="t-titre">La Loge</h2>
     ${etapes ? `<p>Routine du jour</p><div class="metre petit-metre" role="progressbar" aria-valuemin="0" aria-valuemax="${etapes}" aria-valuenow="${Math.min(faits, etapes)}" aria-label="Routine du jour"><span style="width:${Math.min(100, faits / etapes * 100)}%"></span></div><p class="petit">${Math.min(faits, etapes)} sur ${etapes}</p>` : '<p class="petit">Ajoute tes soins pour suivre ta routine ici.</p>'}
     ${bientot.length ? `<p class="lo-alerte">${esc(bientot[0].e.titre || 'Un produit')} ${bientot[0].f < Date.now() ? 'est à jeter' : 'arrive à sa date limite'}${bientot.length > 1 ? `, et ${bientot.length - 1} autre${bientot.length > 2 ? 's' : ''}` : ''}</p>` : ''}

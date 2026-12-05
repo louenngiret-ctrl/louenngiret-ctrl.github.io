@@ -11,7 +11,7 @@ export const MALLES = [
     etiquette: '#e8cfa0',
     etat: 'ouverte',
     // Carnet V2, déménagé tel quel dans malles/carnet/
-    lien: 'malles/carnet/index.html#/home',
+    lien: '#/achats',
   },
   {
     id: 'garde-robe',
@@ -20,7 +20,7 @@ export const MALLES = [
     bois: '#5d4a3b',
     etiquette: '#d9c8d8',
     etat: 'ouverte',
-    lien: 'malles/carnet/index.html#/armoire',
+    lien: '#/armoire',
   },
   {
     id: 'loge',
@@ -29,7 +29,7 @@ export const MALLES = [
     bois: '#7a3b45',
     etiquette: '#f3dfd8',
     etat: 'ouverte',
-    lien: 'malles/loge/index.html#coiffure',
+    lien: '#/loge',
   },
   {
     id: 'cours',

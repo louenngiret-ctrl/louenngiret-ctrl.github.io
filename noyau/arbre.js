@@ -8,6 +8,7 @@
 //   « lien » : renvoie vers une adresse (#/… ou page de l'appli) ; « app » : ouvre une application (noyau/apps.js).
 import * as store from './store.js';
 import { GRAINE, APPS_DE_GRAINE } from './plan.js';
+import { espaceDeApp } from './espaces.js';
 
 export const RACINE = 'racine';
 const VERSION_GRAINE = 3;
@@ -97,7 +98,7 @@ export const descendants = (id) => { const l = []; const f = (p) => enfants(p, t
 export function lienDe(n) {
   if (!n) return '#/accueil';
   if (n.type === 'lien') return n.lien || '#/accueil';
-  if (n.type === 'app') return `#/app/${encodeURIComponent(n.app)}`;
+  if (n.type === 'app') { const e = espaceDeApp(n.app); return e ? `#/${e.route}` : `#/app/${encodeURIComponent(n.app)}`; } // Armoire, Achats, Loge : ouvertes dans l'appli (D26)
   return `#/n/${n.id}`;
 }
 

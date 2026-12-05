@@ -1,10 +1,10 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.14.0';
+const VERSION = '1.15.0';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
-const LOURDS = 'grenier-lourds-3';
+const LOURDS = 'grenier-lourds-4';
 // Dossiers pris à la demande (au premier usage) et gardés dans LOURDS : jamais nettoyés.
 const ALA_DEMANDE = ['/vendor/', '/assets/deco/', '/assets/memoires/'];
 const FICHIERS_LOURDS = [
@@ -732,6 +732,9 @@ const COQUILLE = [
   './noyau/bougies.js',
   './noyau/journal.css',
   './noyau/passions.css',
+  './noyau/cadres.css',
+  './noyau/cadres.js',
+  './malles/carnet/dans-mm.js',
   './assets/fonts/caveat.woff2',
   './assets/fonts/cormorant.woff2',
   './assets/fonts/cormorant-italique.woff2',

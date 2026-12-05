@@ -218,7 +218,7 @@ function vuePostes(d) {
     <table class="eco-table"><thead><tr><th>Rayon</th><th>Prévu</th><th>Ce mois</th></tr></thead><tbody>${b.SOUS.courses.map((s) => `<tr><td>${esc(s)}</td><td>${reg(`sousCourses.${s}`, r.sousCourses?.[s], 'cts', `aria-label="Budget ${esc(s)}"`)}</td><td>${E(somme((m) => m.categorie === 'courses' && m.sous === s))}</td></tr>`).join('')}</tbody></table>
     <div class="eco-carnet">${cn ? `<p><b>Dans le Carnet</b> : ${pluriel(cn.courses, 'article')} sur la liste${cn.coursesCts ? `, environ ${E(cn.coursesCts)}` : ''}.</p>
       ${aImporter.length ? `<button type="button" class="eco-petit-btn" data-importer>Ajouter ${pluriel(aImporter.length, 'achat')} du Carnet au journal</button>` : '<p class="petit">Tous les achats notés dans le Carnet sont déjà dans le journal.</p>'}` : '<p class="petit">Le Carnet n’a encore rien noté sur cet appareil.</p>'}
-      <a class="eco-petit-btn" href="malles/carnet/index.html#/list/course">Ouvrir la liste de courses</a></div>
+      <a class="eco-petit-btn" href="#/achats/list/course">Ouvrir la liste de courses</a></div>
     <h4>Comparateur de prix</h4>
     <div class="eco-defile"><table class="eco-table compare"><thead><tr><th>Article</th>${COLS.map(([, n]) => `<th>${n}</th>`).join('')}<th></th></tr></thead><tbody>${comp.map((c) => {
       const px = COLS.map(([k]) => c.prix?.[k] || 0); const min = Math.min(...px.filter(Boolean));
@@ -253,7 +253,7 @@ function vuePostes(d) {
     <div class="eco-grille2"><label>Dépôt de garantie ${reg('logement.depot', r.logement?.depot)} €</label><label>État des lieux ${reg('logement.edl', r.logement?.edl, 'date')}</label></div>
   </details>
   <details class="eco-poste"><summary><span class="eco-poste-ico">✿</span><span>Beauté et Loge</span><b>${E(somme((m) => m.categorie === 'beaute'))}</b></summary>
-    <p>Coiffure, make-up, soins : note les achats en catégorie Beauté. <a href="malles/loge/index.html#soin">Ouvrir la Loge</a></p>
+    <p>Coiffure, make-up, soins : note les achats en catégorie Beauté. <a href="#/loge/soin">Ouvrir la Loge</a></p>
   </details>
   </div>`;
 }
@@ -325,7 +325,7 @@ function vueProjets(d) {
     <button type="button" class="eco-mini" data-ligne="projets">+ un projet</button></details>
   <details class="eco-poste"><summary><img src="${IMG('baies')}" alt="" aria-hidden="true"><span>Envies du Carnet</span><b>${cn ? cn.envies.length : 0}</b></summary>
     ${cn?.envies.length ? `<ul class="eco-liste">${cn.envies.slice(0, 30).map((e) => `<li><span>${esc(e.nom)}</span><b>${e.cts ? E(e.cts) : ''}</b></li>`).join('')}</ul><p>Total : ${E(cn.envies.reduce((a, e) => a + e.cts, 0))}</p>` : '<p class="petit">Aucune envie dans le Carnet.</p>'}
-    <a class="eco-petit-btn" href="malles/carnet/index.html#/home">Ouvrir le Carnet</a></details>`;
+    <a class="eco-petit-btn" href="#/achats">Ouvrir Achats et courses</a></details>`;
 }
 
 /* ---------- Papiers ---------- */

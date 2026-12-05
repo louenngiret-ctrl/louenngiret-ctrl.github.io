@@ -1,7 +1,20 @@
 {
-  "version": "1.14.0",
+  "version": "1.15.0",
   "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.15.0",
+      "date": "2026-12-05",
+      "titre": "Armoire, Achats et Loge rentrent à la maison",
+      "notes": [
+        "L’Armoire, Achats et courses et la Loge s’ouvrent maintenant dans My memories : même en-tête, même barre, le fil d’Ariane pour revenir.",
+        "Leurs parties (Lookbook, Courses, Soins…) sont des intercalaires en haut de la page, et le retour arrière marche d’une partie à l’autre.",
+        "Plus de deuxième menu, de deuxième barre ni de bouton « My memories » à l’intérieur ; plus de fenêtre de bienvenue « Carnet ».",
+        "L’ambiance de ces pages suit celle de My memories ; Ctrl K ouvre la recherche de l’appli même depuis ces pages.",
+        "Dans les listes d’achats et de courses, un menu Catégorie ou Rayon remplace le menu latéral.",
+        "La Loge prend les titres de l’appli et ses fiches de routine deviennent des feuilles de papier."
+      ]
+    },
     {
       "version": "1.14.0",
       "date": "2026-12-05",
