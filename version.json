@@ -1,7 +1,18 @@
 {
-  "version": "1.16.1",
+  "version": "1.17.0",
   "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.17.0",
+      "date": "2026-12-05",
+      "titre": "Plus fluide",
+      "notes": [
+        "En revenant en arrière, tu retrouves ta place dans la page au lieu de remonter tout en haut.",
+        "Un fondu doux à chaque changement d’écran, coupé si ton appareil demande moins d’animations.",
+        "Quoi de neuf montre les trois dernières versions ; les autres sont repliées, une ligne chacune.",
+        "Dans l’Économie, changer d’onglet ne s’ajoute plus à l’historique : le retour du téléphone te ramène d’où tu venais."
+      ]
+    },
     {
       "version": "1.16.1",
       "date": "2026-12-05",

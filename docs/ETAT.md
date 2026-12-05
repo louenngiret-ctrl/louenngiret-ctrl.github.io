@@ -4,6 +4,11 @@ Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies 
 
 ## Marche aujourd'hui
 
+- **Fluidité** (1.17.0, lot G de l'audit ; routeur d'`app.js`). Chaque étape de l'historique reçoit un numéro
+  (`history.state.mm`) ; sa position est notée en la quittant (`sessionStorage` `mm.positions`) et rendue au retour, une
+  nouvelle page s'ouvre en haut. Fondu de 180 ms sur l'opacité de `#vue` (`.vue-entre`), coupé par
+  `prefers-reduced-motion`. Quoi de neuf : trois versions dépliées, les autres en `<details>`. Onglets de l'Économie
+  en `location.replace`.
 - **Calendrier commun** (1.16.0, lot E de l'audit ; `#/agenda[/AAAA-MM][?seul=<espace>]`, `noyau/agenda.js`,
   `agenda.css` chargé à la première visite). Le quotidien (rendez-vous de la malle `agenda`, anniversaires de Social),
   puis chaque espace du registre qui déclare `agenda(debut, fin)` : Journal (pages, humeurs), Passions (œuvres finies,
