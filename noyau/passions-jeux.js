@@ -4,7 +4,7 @@
 //   #/passions/calendrier : les découvertes au fil des mois ;
 //   #/passions/souvenirs : la boîte à souvenirs (tickets, billets, entrées, photos) ;
 //   #/passions/mur : le mur des œuvres préférées, en cadres.
-import { esc, jour, dateDe, COURT, pluriel, SORTES, ONGLETS, ongletDeSorte, lire, ajouter, modifier, jeter, lireUn, reduireImage,
+import { agenda, esc, jour, dateDe, COURT, pluriel, SORTES, ONGLETS, ongletDeSorte, lire, ajouter, modifier, jeter, lireUn, reduireImage,
   SOIREES, ROUE_DEPART, IDEES_SURPRISE, SORTES_SOUVENIR, defiDeLaSemaine, versAgenda } from './passions-donnees.js';
 import { IMG } from './passions.js';
 import { $ } from './commun.js';
@@ -143,11 +143,8 @@ const deux = (n) => String(n).padStart(2, '0');
 async function calendrier(zone) {
   let curseur = new Date(); curseur.setDate(1);
   let choisi = jour();
-  const [l, s, b] = await Promise.all([lire('loisir'), lire('souvenir'), lire('bucket')]);
-  const evts = [];
-  l.forEach((e) => { if (e.date && e.etat === 'fini') evts.push({ d: e.date, t: e.titre, quoi: SORTES[e.sorte] || '', o: ongletDeSorte(e.sorte), lien: lienFiche(e) }); if (e.prevu && e.etat !== 'fini') evts.push({ d: e.prevu, t: e.titre, quoi: `${SORTES[e.sorte] || 'sortie'} prévue`, o: 'going-out', lien: lienFiche(e) }); });
-  s.forEach((e) => e.date && evts.push({ d: e.date, t: e.titre, quoi: 'souvenir', o: 'souvenirs', lien: '#/passions/souvenirs' }));
-  b.forEach((e) => { if (e.fait) evts.push({ d: e.fait, t: e.titre, quoi: 'bucket list réalisée', o: 'bucket', lien: '#/passions/bucket' }); else if (e.date) evts.push({ d: e.date, t: e.titre, quoi: 'bucket list prévue', o: 'bucket', lien: '#/passions/bucket' }); });
+  // les mêmes événements que le calendrier commun (#/agenda) : une seule lecture, dans passions-donnees.js
+  const evts = (await agenda()).map((e) => ({ d: e.date, t: e.titre, quoi: e.quoi, o: e.salle, lien: e.lien }));
   const teinte = (o) => (ONGLETS.find((x) => x.id === o)?.teinte) || (o === 'souvenirs' ? '#b3261e' : '#5d4a3b');
   const dessiner = () => {
     const an = curseur.getFullYear(), m = curseur.getMonth(), prefixe = `${an}-${deux(m + 1)}`;
@@ -165,7 +162,7 @@ async function calendrier(zone) {
       <div class="ps-decor-salle" aria-hidden="true">${['horloge-romaine', 'montre-gousset', 'engrenages-horloge', 'roue-engrenage', 'engrenage-dore', 'engrenage-vert', 'sablier', 'pleine-lune', 'horloge-molle'].map((x, i) => `<img class="ps-d ps-d${i}" src="${IMG(x)}" alt="" loading="lazy">`).join('')}</div>
       <section class="ps-cal" aria-labelledby="ps-cal-t">
         <div class="ps-cal-tete"><button type="button" class="btn-sobre" data-mois="-1" aria-label="Mois précédent">‹</button><h2 id="ps-cal-t" class="ps-h">${esc(MOIS.format(curseur))}</h2><button type="button" class="btn-sobre" data-mois="1" aria-label="Mois suivant">›</button></div>
-        <p class="ps-cal-resume">${duMois.length ? Object.entries(parO).map(([k, n]) => `${n} ${esc(k)}`).join(', ') : 'Rien de noté ce mois-ci.'}</p>
+        <p class="ps-cal-resume"><a class="ps-lien-agenda" href="#/agenda/${prefixe}">Avec tout le reste, dans le calendrier</a><br>${duMois.length ? Object.entries(parO).map(([k, n]) => `${n} ${esc(k)}`).join(', ') : 'Rien de noté ce mois-ci.'}</p>
         <ol class="ps-cal-jours" aria-hidden="true">${JOURS.map((j) => `<li>${j}</li>`).join('')}</ol>
         <ol class="ps-cal-grille">${cases.join('')}</ol>
         <div class="ps-cal-legende">${ONGLETS.filter((o) => evts.some((e) => e.o === o.id)).map((o) => `<span><i style="--t:${o.teinte}"></i>${esc(o.nom)}</span>`).join('')}${evts.some((e) => e.o === 'souvenirs') ? '<span><i style="--t:#b3261e"></i>Souvenirs</span>' : ''}</div>

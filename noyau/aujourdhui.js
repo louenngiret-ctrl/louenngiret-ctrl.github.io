@@ -42,7 +42,7 @@ async function quotidien(date) {
     const k = hab.filter((h) => (h.faits || []).includes(date)).length;
     lignes.push({ quand: 'habitudes', texte: `${k} pointée${k > 1 ? 's' : ''} sur ${hab.length}`, lien: lienPage(IDS.habitudes) });
   }
-  return { lignes, vide: 'Rien de prévu, rien à cocher.', action: { texte: 'Ajouter un rendez-vous', lien: lienPage(IDS.rdv) || '#/' } };
+  return { lignes, vide: 'Rien de prévu, rien à cocher.', action: { texte: 'Ouvrir le calendrier', lien: '#/agenda' } };
 }
 
 /** Toutes les sources, dans l'ordre : le quotidien, puis les espaces du registre. */

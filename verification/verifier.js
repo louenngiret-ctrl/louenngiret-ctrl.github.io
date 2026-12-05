@@ -24,7 +24,7 @@ const ECRANS = [
   '#/n/personnel/loisirs', '#/n/personnel/vie-perso', '#/n/personnel/social',
   '#/n/apprentissage/formations', '#/n/apprentissage/ressources', '#/n/quotidien/routine', '#/n/quotidien/sante',
   '#/n/gestion/professionnel', '#/n/gestion/economie',
-  '#/journal', '#/journal/ecrits', '#/journal/calendrier', '#/cerveau',
+  '#/journal', '#/journal/ecrits', '#/journal/calendrier', '#/cerveau', '#/agenda', '#/agenda/?seul=economie',
   '#/passions', '#/passions/watching', '#/passions/reading', '#/passions/listening', '#/passions/gaming',
   '#/passions/going-out', '#/passions/discoveries', '#/passions/loisirs', '#/passions/bucket', '#/passions/wishlist',
   '#/passions/calendrier', '#/passions/souvenirs', '#/passions/mur',

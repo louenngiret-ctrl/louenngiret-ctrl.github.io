@@ -1,7 +1,19 @@
 {
-  "version": "1.15.0",
+  "version": "1.16.0",
   "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.16.0",
+      "date": "2026-12-05",
+      "titre": "Un seul calendrier",
+      "notes": [
+        "Nouveau : le Calendrier réunit tout ce qui a une date : rendez-vous, anniversaires, pages et humeurs du Journal, œuvres, sorties, souvenirs et bucket list de Passions, fixes, papiers et projets de l’Économie.",
+        "Chaque source a sa couleur et se cache d’un appui ; ton choix est gardé.",
+        "Touche un jour pour voir ce qu’il contient, noter un rendez-vous ou écrire dans le Journal. En dessous : les trente prochains jours.",
+        "L’argent n’y montre aucun montant, seulement le nombre de dépenses.",
+        "On y arrive depuis le calendrier du tableau de bord, la carte Aujourd’hui, Ctrl K, et les calendriers du Journal, de Passions et de l’Économie."
+      ]
+    },
     {
       "version": "1.15.0",
       "date": "2026-12-05",

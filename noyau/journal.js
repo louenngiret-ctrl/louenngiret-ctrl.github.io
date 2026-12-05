@@ -363,6 +363,7 @@ async function rendreCalendrier(vue, { pied }, moisISO) {
       <p class="jr-cal-bilan">${pluriel(joursEcrits, 'jour')} écrit${joursEcrits > 1 ? 's' : ''} ce mois-ci${serie > 1 ? ` · ${serie} jours d’affilée` : ''}</p>
       <div class="jr-cal-grille"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>${cases}</div>
       <p class="jr-cal-legende">Le fond du jour prend la couleur de ton humeur. Les petits traits sont les pages, à la couleur de leur catégorie.</p>
+      <p class="jr-cal-legende"><a href="#/agenda/${m}">Voir ce mois avec tout le reste dans le calendrier</a></p>
     </div>
     <div class="jr-cal-jour" data-cal-jour aria-live="polite"></div>
   </section>${pied}`;

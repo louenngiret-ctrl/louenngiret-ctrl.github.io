@@ -174,7 +174,7 @@ function fermer(rendreFocus = true) {
 }
 // Quel onglet s'allume pour quelle route : tout ce qui se range dans l'arbre allume Menu ; les réglages allument Réglages.
 const ROUTES_ONGLET = {
-  tableau: [''], accueil: ['accueil', 'n', 's', 'ressources', 'passions', 'economie', 'pc', 'cabinet', 'boite', 'malle'],
+  tableau: ['', 'agenda'], accueil: ['accueil', 'n', 's', 'ressources', 'passions', 'economie', 'pc', 'cabinet', 'boite', 'malle'],
   reglages: ['reglages', 'admin', 'deco', 'nouveautes'],
 };
 function majOnglets() {

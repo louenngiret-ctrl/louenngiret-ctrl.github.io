@@ -29,7 +29,7 @@ function actions(ctx) {
 // Les lieux : la barre et les grands espaces
 const LIEUX = [
   ['Tableau de bord', '#/', 'aujourdhui accueil'], ['Menu', '#/accueil', 'malles pages'], ['Journal', '#/journal', 'carnets'],
-  ['Mon cerveau', '#/cerveau', 'resume liens'], ['Économie', '#/economie', 'budget argent'], ['Passions et découvertes', '#/passions', 'loisirs films livres'],
+  ['Mon cerveau', '#/cerveau', 'resume liens'], ['Calendrier', '#/agenda', 'agenda mois dates rendez-vous'], ['Économie', '#/economie', 'budget argent'], ['Passions et découvertes', '#/passions', 'loisirs films livres'],
   ['Réglages', '#/reglages', 'parametres barre'],
 ];
 

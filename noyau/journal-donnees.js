@@ -222,3 +222,14 @@ export async function aChercher() {
   });
   return res;
 }
+
+/* ---------- Pour le calendrier commun (#/agenda, lot E de l'audit) ---------- */
+/** Les pages et les humeurs entre deux dates (AAAA-MM-JJ, bornes comprises). */
+export async function agenda(debut, fin) {
+  const [pages, hum] = await Promise.all([pagesEcrites(), store.parIndex('elements', 'malle', HUMEURS).catch(() => [])]);
+  const dans = (d) => d && d >= debut && d <= fin;
+  return [
+    ...pages.filter((p) => dans(p.date)).map((p) => ({ date: p.date, titre: p.titre || p.extrait || 'Une page décorée', quoi: 'page', lien: lienPage(p) })),
+    ...hum.filter((h) => h.genre === 'humeur' && dans(h.date)).map((h) => ({ date: h.date, titre: String(h.titre || '').replace(/^Humeur : /, '') || 'humeur', quoi: 'humeur', lien: `#/journal/calendrier/${h.date.slice(0, 7)}` })),
+  ];
+}

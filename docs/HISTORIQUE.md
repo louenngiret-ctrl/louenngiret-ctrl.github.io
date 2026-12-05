@@ -13,6 +13,7 @@
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |
 | 1.1.0 | 26/11/2026 | Dossiers épinglés (fichiers de l’appareil dans My memories), échange entre appareils par fusion d’archive, sans serveur. |
 | 1.0.0 | 26/11/2026 | Arborescence administrable, fichiers dans les pages, apps intégrables isolées, sauvegarde complète, points de restauration, corbeille, documentation d'architecture. |
+| 1.16.0 | 05/12/2026 | Lot E de l'audit, calendrier commun : `#/agenda` réunit rendez-vous, anniversaires, Journal, Passions et Économie (sans montant), un filtre par source, ajout d'un rendez-vous au jour choisi, les trente prochains jours ; les calendriers des espaces y renvoient. |
 | 1.15.0 | 05/12/2026 | Armoire, Achats et courses, Loge ouvertes dans l'appli (D26) : en-tête et intercalaires communs, navigation propre cachée, ambiance et Ctrl K de l'appli. |
 | 1.14.0 | 05/12/2026 | Lot D de l'audit, recherche : chaque espace donne lui-même ce qu'il a à chercher (Bucket List, Wishlist, souvenirs, disciplines et leçons, fixes et listes de l'Économie), lien direct vers la fiche ; palette Ctrl K sur PC (actions, lieux, résultats). |
 | 1.13.0 | 03/12/2026 | Lot C de l'audit, Aujourd'hui : carte en tête du tableau de bord (rendez-vous, emploi du temps, anniversaires, priorités, To do list, habitudes ; Journal, Économie et Passions par le registre des espaces), décor repliable au téléphone. |

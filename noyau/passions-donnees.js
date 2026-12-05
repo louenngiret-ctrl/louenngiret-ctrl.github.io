@@ -402,3 +402,24 @@ export async function aChercher() {
   });
   return res;
 }
+
+/* ---------- Pour les calendriers (le calendrier de Passions et #/agenda, lot E de l'audit) ---------- */
+/** Les œuvres finies, les sorties prévues, les souvenirs et la bucket list, entre deux dates (sans bornes : tout). */
+export async function agenda(debut = '0000', fin = '9999') {
+  const tout = (await tous()).filter((e) => e.type === 'donnee' && !e.jete);
+  const dans = (d) => d && d >= debut && d <= fin;
+  const fiche = (e) => `#/passions/${ongletDeSorte(e.sorte)}?fiche=${encodeURIComponent(e.id)}`;
+  const res = [];
+  tout.forEach((e) => {
+    if (e.genre === 'loisir') {
+      if (e.etat === 'fini' && dans(e.date)) res.push({ date: e.date, titre: e.titre, quoi: SORTES[e.sorte] || '', salle: ongletDeSorte(e.sorte), lien: fiche(e) });
+      if (e.etat !== 'fini' && dans(e.prevu)) res.push({ date: e.prevu, heure: e.heure || '', titre: e.titre, quoi: `${SORTES[e.sorte] || 'sortie'} prévue`, salle: 'going-out', lien: fiche(e) });
+    } else if (e.genre === 'souvenir' && dans(e.date)) res.push({ date: e.date, titre: e.titre, quoi: 'souvenir', salle: 'souvenirs', lien: `#/passions/souvenirs?voir=${encodeURIComponent(e.id)}` });
+    else if (e.genre === 'bucket') {
+      const lien = `#/passions/bucket?voir=${encodeURIComponent(e.id)}`;
+      if (dans(e.fait)) res.push({ date: e.fait, titre: e.titre, quoi: 'bucket list réalisée', salle: 'bucket', lien });
+      else if (!e.fait && dans(e.date)) res.push({ date: e.date, titre: e.titre, quoi: 'bucket list prévue', salle: 'bucket', lien });
+    }
+  });
+  return res;
+}

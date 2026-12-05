@@ -4,6 +4,14 @@ Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies 
 
 ## Marche aujourd'hui
 
+- **Calendrier commun** (1.16.0, lot E de l'audit ; `#/agenda[/AAAA-MM][?seul=<espace>]`, `noyau/agenda.js`,
+  `agenda.css` chargé à la première visite). Le quotidien (rendez-vous de la malle `agenda`, anniversaires de Social),
+  puis chaque espace du registre qui déclare `agenda(debut, fin)` : Journal (pages, humeurs), Passions (œuvres finies,
+  sorties prévues, souvenirs, bucket list ; le calendrier de Passions lit la même fonction), Économie (fixes à leur
+  jour, papiers à rendre, projets, trajets, nombre de dépenses, jamais de montant). Un filtre par source (localStorage
+  `grenier.agenda`), la page du jour avec ajout d'un rendez-vous, les trente prochains jours. Liens depuis la tuile
+  Calendrier, la carte Aujourd'hui, Ctrl K et les calendriers du Journal, de Passions et de l'Économie.
+
 - **Pièces en cadre** (1.15.0, D26 ; `noyau/cadres.js`, `cadres.css`, `malles/carnet/dans-mm.js`) : Armoire
   (`#/armoire/<partie>`), Achats et courses (`#/achats/<partie>`) et la Loge (`#/loge/<rayon>`) s'ouvrent dans l'appli,
   avec l'en-tête commun et des intercalaires ; Carnet et la Loge y cachent leur navigation, suivent l'ambiance de
