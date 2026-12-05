@@ -32,9 +32,11 @@ const ECRANS = [
   '#/economie/projets', '#/economie/papiers', '#/economie/outils', '#/economie/notes',
   '#/admin/arbre', '#/admin/apps', '#/admin/sauvegardes', '#/admin/corbeille',
   '#/pc', '#/deco', '#/cabinet', '#/reglages', '#/nouveautes', '#/boite', '#/ressources/principal',
+  '#/app/armoire', '#/app/achats', '#/app/loge', '#/armoire', '#/armoire/tenues', '#/achats', '#/achats/list/course', '#/achats/settings', '#/loge', '#/loge/soin',
 ];
 // Redirections attendues (le nœud de l'arborescence mène à son espace).
-const REDIRECTIONS = { '#/n/personnel/journal': '#/journal', '#/n/personnel/loisirs': '#/passions', '#/n/gestion/economie': '#/economie' };
+const REDIRECTIONS = { '#/n/personnel/journal': '#/journal', '#/n/personnel/loisirs': '#/passions', '#/n/gestion/economie': '#/economie',
+  '#/app/armoire': '#/armoire/armoire', '#/app/achats': '#/achats/home', '#/app/loge': '#/loge/coiffure' };
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gif': 'image/gif',

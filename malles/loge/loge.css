@@ -112,7 +112,7 @@
 /* ---------- Contenu d'un rayon ---------- */
 .rayon { max-width: 1000px; margin: 0 auto; padding: 8px max(4vw, 14px) 30px; }
 .rayon-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-.rayon-tete h2 { margin: 0; font: italic 400 clamp(28px, 6vw, 38px)/1.1 "Bodoni Moda", serif; }
+.rayon-tete h2 { margin: 0; font: 400 clamp(26px, 5.4vw, 36px)/1.1 "Permanent Marker", cursive; } /* les titres de toute l'appli (1.14.0) */
 .sous-titre { margin: 30px 0 12px; font: 400 22px "Permanent Marker", cursive; }
 .vide-loge { padding: 20px 22px; text-align: center; font: 20px/1.4 "Patrick Hand", cursive; color: var(--encre); background: rgba(251,245,230,.72); border: 1.5px dashed var(--encre-douce); border-radius: 8px; transform: rotate(-.4deg); }
 [data-amb="nuit"] .vide-loge { background: rgba(255,250,240,.06); }
@@ -147,8 +147,9 @@
 
 /* Routine */
 .routine { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
-.routine-col { padding: 16px; background: var(--papier); box-shadow: var(--ombre); border-radius: 4px; }
-.routine-col h3 { margin: 0 0 10px; font: italic 400 26px "Bodoni Moda", serif; }
+.routine-col { position: relative; padding: 18px 16px 16px; background: var(--papier); box-shadow: var(--ombre); border-radius: 2px; transform: rotate(-.5deg); }
+.routine-col + .routine-col { transform: rotate(.6deg); }
+.routine-col h3 { margin: 0 0 10px; font: 400 24px "Permanent Marker", cursive; }
 .routine-col ol { margin: 0; padding: 0; list-style: none; counter-reset: etape; }
 .routine-col li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--papier-ligne); counter-increment: etape; }
 .routine-col label { display: flex; align-items: center; gap: 10px; min-height: 44px; flex: 1; cursor: pointer; }
@@ -186,7 +187,7 @@
   background: linear-gradient(140deg, #e6ebe8, #b9c3c1); border: 5px solid var(--laiton); border-radius: 12px; box-shadow: 0 8px 18px -8px rgba(0,0,0,.6);
 }
 .carte-essai svg { flex: none; width: 54px; height: 54px; }
-.carte-essai b { display: block; font: italic 400 24px "Bodoni Moda", serif; }
+.carte-essai b { display: block; font: 400 22px "Permanent Marker", cursive; }
 .carte-essai small { display: block; font-size: 14px; }
 
 /* Piercings */
@@ -304,3 +305,7 @@
 .meches button[aria-checked="true"] { background: rgba(251,245,230,.75); box-shadow: inset 0 0 0 2px var(--accent); }
 .filtre-reglages { display: grid; gap: 4px; max-width: 520px; }
 .loge .barre { position: sticky; top: 0; z-index: 30; }
+
+/* ---------- Ouverte dans My memories (#/loge, D26) : l'appli montre l'en-tête et les rayons ---------- */
+.dans-mm .loge .barre, .dans-mm .onglets { display: none; }
+.dans-mm .loge .rayon { padding-top: 18px; }

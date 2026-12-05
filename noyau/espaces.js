@@ -49,7 +49,18 @@ export const ESPACES = [
     rendre: (m, vue, ctx) => m.rendreCerveau(vue, { toast: ctx.toast }),
     sansCapture: () => true, // la capture est dans ses Raccourcis
   },
+  // Les pièces en cadre (D26) : Carnet V2 et la Loge, ouverts dans l'appli avec l'en-tête et les intercalaires communs.
+  // Elles remplacent un nœud de type app (l'app livrée du même id), où qu'il soit rangé dans l'arborescence.
+  ...['armoire', 'achats', 'loge'].map((id) => ({
+    id, route: id, app: id, nom: { armoire: 'Armoire', achats: 'Achats et courses', loge: 'La Loge' }[id],
+    module: () => import('./cadres.js'),
+    rendre: (m, vue, ctx, chemin) => m.rendrePiece(id, vue, chemin),
+    quitter: (m) => m.quitterPiece(),
+    sansCapture: () => true, // le bouton + couvrirait la page encadrée
+  })),
 ];
 
 export const espaceDeRoute = (route) => ESPACES.find((e) => e.route === route) || null;
 export const espaceDuNoeud = (id) => ESPACES.find((e) => e.noeud && e.noeud === id) || null;
+/** L'espace qui remplace une app livrée (Armoire, Achats et courses, la Loge), ou null. */
+export const espaceDeApp = (app) => ESPACES.find((e) => e.app && e.app === app) || null;

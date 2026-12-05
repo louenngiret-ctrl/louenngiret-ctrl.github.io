@@ -1,16 +1,19 @@
-# État du projet (version 1.14.0, 5 décembre 2026)
+# État du projet (version 1.15.0, 5 décembre 2026)
 
 Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies dans [SUIVI.md](SUIVI.md).
 
 ## Marche aujourd'hui
 
+- **Pièces en cadre** (1.15.0, D26 ; `noyau/cadres.js`, `cadres.css`, `malles/carnet/dans-mm.js`) : Armoire
+  (`#/armoire/<partie>`), Achats et courses (`#/achats/<partie>`) et la Loge (`#/loge/<rayon>`) s'ouvrent dans l'appli,
+  avec l'en-tête commun et des intercalaires ; Carnet et la Loge y cachent leur navigation, suivent l'ambiance de
+  l'appli et renvoient Ctrl K à l'appli.
 - **Recherche et palette Ctrl K** (1.14.0, lot D de l'audit). Chercher (`navigation.js`, `chercherPartout`) lit l'arbre,
   les notes et outils des pages, Carnet, puis ce que chaque espace du registre donne par `chercher()` : le Journal (pages,
   carnets), l'Économie (tickets, fixes, lignes des listes) et Passions (œuvres avec `?fiche=`, défis, envies, souvenirs,
   disciplines et leçons avec `?voir=<id>`, qui fait défiler jusqu'à la carte et l'allume). Sur PC, Ctrl K (ou Cmd K)
   ouvre la palette (`noyau/palette.js`, `<dialog>`, styles dans `navigation.css`) : actions, lieux, puis résultats ;
   flèches, Entrée, Échap. Le panneau Chercher y renvoie sur grand écran (événement `mm:palette`).
-
 - **Carte Aujourd'hui** (1.13.0, lot C de l'audit ; `noyau/aujourdhui.js`, styles `.t-aujourdhui` dans `accueil.css`) : en
   tête du tableau de bord, sous la lucarne. Le quotidien (rendez-vous, créneaux de l'emploi du temps, anniversaires,
   priorités, To do list, habitudes) puis chaque espace du registre qui déclare `aujourdhui(date)` : Journal (page du

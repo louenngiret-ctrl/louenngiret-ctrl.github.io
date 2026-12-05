@@ -53,7 +53,7 @@ export function brancherMenu(racine, defaut) {
     if (mieux) { e.preventDefault(); mieux.focus(); mieux.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   });
 }
-const filAriane = (morceaux) => `<nav class="mm-fil" aria-label="Où tu es"><ol>${morceaux.map(([n, l], i) => `<li>${l && i < morceaux.length - 1 ? `<a href="${l}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>`;
+export const filAriane = (morceaux) => `<nav class="mm-fil" aria-label="Où tu es"><ol>${morceaux.map(([n, l], i) => `<li>${l && i < morceaux.length - 1 ? `<a href="${l}">${esc(n)}</a>` : `<span aria-current="page">${esc(n)}</span>`}</li>`).join('')}</ol></nav>`;
 
 /* ---------- L'accueil : le grand menu ---------- */
 const DISPOSITION = ['creation', 'organisation', 'personnel', 'apprentissage', 'quotidien', 'gestion'];

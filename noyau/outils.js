@@ -32,8 +32,21 @@ export function urlPhoto(blob) { const u = URL.createObjectURL(blob); urls.push(
 export function libererPhotos() { while (urls.length) URL.revokeObjectURL(urls.pop()); }
 
 // Ambiance et décor choisis dans le Grenier (même réglage partout : univers, attaches, stickers).
+/** Vrai quand la page est ouverte dans un cadre de My memories (pièces en cadre, noyau/cadres.js, D26). */
+export function dansMM() { try { return Boolean(window.frameElement?.hasAttribute('data-dans-mm')); } catch (e) { return false; } }
+
 export function appliquerAmbiance() {
   brancherDecor();
+  if (dansMM()) { // l'étiquette du solde pend déjà sur l'appli autour ; Ctrl K ouvre la recherche de l'appli
+    document.documentElement.classList.add('dans-mm');
+    window.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k') return;
+      const ev = new parent.KeyboardEvent('keydown', { key: 'k', code: 'KeyK', ctrlKey: e.ctrlKey, metaKey: e.metaKey, bubbles: true, cancelable: true });
+      parent.document.dispatchEvent(ev);
+      if (ev.defaultPrevented) { e.preventDefault(); parent.focus(); }
+    });
+    return;
+  }
   // l'étiquette « ma bourse » (solde) pend aussi sur les pages des malles
   import('./bourse.js').then((m) => m.installerBourse(toast)).catch(() => {});
 }
