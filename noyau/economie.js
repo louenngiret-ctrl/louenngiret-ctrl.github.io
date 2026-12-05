@@ -421,6 +421,8 @@ export async function rendreEconomie(vue, { pied, toast, onglet = 'mois' }) {
     const t = e.target.closest('button, a');
     if (!t) return;
     const ds = t.dataset;
+    // Les intercalaires remplacent l'étape courante : le retour du téléphone ne repasse pas par chaque onglet (lot G, P3.3)
+    if (t.classList.contains('eco-onglet') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); if (location.hash !== t.getAttribute('href')) location.replace(t.getAttribute('href')); return; }
     if ('noter' in ds) return ouvrirSaisie({ toast, fin: dessiner });
     if ('oeil' in ds) { b.ecrirePrefs({ masque: !b.prefs().masque }); return dessiner(); }
     if (ds.mois) { etat.mois = b.decalerMois(etat.mois, Number(ds.mois)); return dessiner(); }

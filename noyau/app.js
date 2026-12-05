@@ -208,18 +208,27 @@ async function chargerVersion() {
   } catch (e) { return null; }
 }
 
+// Quoi de neuf (lot G, P3.2) : les trois dernières versions dépliées, les autres repliées, une ligne chacune
+const quand = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 async function vueNouveautes() {
   const v = await chargerVersion();
   const hist = v ? v.historique : [];
   vue.innerHTML = `${barre('Quoi de neuf')}
   <section class="page">
-    ${hist.length ? hist.map((h) => `
+    ${hist.length ? `${hist.slice(0, 3).map((h) => `
       <article class="carton nouveaute" style="--etiq:#f2e6c4">
         <span class="scotch" aria-hidden="true"></span>
-        <p class="carton-tampon">version ${esc(h.version)} · ${esc(new Date(h.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</p>
+        <p class="carton-tampon">version ${esc(h.version)} · ${esc(quand(h.date))}</p>
         <h2>${esc(insecable(h.titre))}</h2>
         <ul>${h.notes.map((n) => `<li>${esc(insecable(n))}</li>`).join('')}</ul>
-      </article>`).join('') : '<p class="vide">Impossible de lire les nouveautés hors connexion.</p>'}
+      </article>`).join('')}
+      ${hist.length > 3 ? `<section class="carton nouveautes-avant" style="--etiq:#efe7d6" aria-labelledby="nv-avant">
+        <h2 id="nv-avant">Les versions d’avant</h2>
+        ${hist.slice(3).map((h) => `<details class="nv-version">
+          <summary><small>${esc(h.version)} · ${esc(quand(h.date))}</small><span>${esc(insecable(h.titre))}</span></summary>
+          <ul>${h.notes.map((n) => `<li>${esc(insecable(n))}</li>`).join('')}</ul>
+        </details>`).join('')}
+      </section>` : ''}` : '<p class="vide">Impossible de lire les nouveautés hors connexion.</p>'}
   </section>${pied()}`;
 }
 
@@ -438,7 +447,55 @@ vue.addEventListener('click', async (e) => {
 /* ---------- Navigation ---------- */
 let espaceOuvert = null; // l'espace du registre affiché (voir espaces.js)
 function go(h) { if (location.hash !== h) location.hash = h; else route(); }
+
+/* Fluidité (lot G de l'audit, P3.1) : chaque étape de l'historique reçoit un numéro (history.state.mm) et sa position
+   est notée quand on la quitte. En revenant en arrière (ou en avant), on retrouve sa place ; une nouvelle page s'ouvre
+   en haut. Les positions vivent le temps de l'onglet (sessionStorage). */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+const POSITIONS = 'mm.positions';
+let positions = {};
+try { positions = JSON.parse(sessionStorage.getItem(POSITIONS) || '{}'); } catch (e) { /* onglet privé : en mémoire seulement */ }
+let etapeCourante = history.state?.mm || null;
+const noterPosition = () => {
+  if (!etapeCourante) return;
+  positions[etapeCourante] = Math.round(window.scrollY);
+  try { sessionStorage.setItem(POSITIONS, JSON.stringify(positions)); } catch (e) { /* rien */ }
+};
+addEventListener('pagehide', noterPosition);
+function etapeArrivee() {
+  const deja = history.state?.mm;
+  if (deja) { etapeCourante = deja; return positions[deja] ?? 0; }
+  etapeCourante = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  try { history.replaceState({ ...(history.state || {}), mm: etapeCourante }, ''); } catch (e) { /* rien */ }
+  return 0;
+}
+function placer(y) {
+  window.scrollTo(0, y);
+  if (!y) return;
+  // Une partie de l'écran peut arriver un peu après (carte Aujourd'hui, images) : on réessaie tant que la page est trop courte
+  const debut = performance.now(), etape = etapeCourante;
+  let bouge = false;
+  const stop = () => { bouge = true; };
+  addEventListener('wheel', stop, { once: true, passive: true });
+  addEventListener('touchstart', stop, { once: true, passive: true });
+  const essai = () => {
+    if (bouge || etape !== etapeCourante || Math.abs(window.scrollY - y) < 2) return;
+    window.scrollTo(0, y);
+    if (performance.now() - debut < 1200) requestAnimationFrame(essai);
+  };
+  requestAnimationFrame(essai);
+}
+// Un fondu bref à chaque changement d'écran, coupé si l'appareil demande moins d'animations (voir .vue-entre)
+function entrer() {
+  vue.classList.remove('vue-entre');
+  void vue.offsetWidth; // relance l'animation
+  vue.classList.add('vue-entre');
+}
+vue.addEventListener('animationend', (e) => { if (e.target === vue) vue.classList.remove('vue-entre'); });
+
 async function route() {
+  noterPosition();
+  const y = etapeArrivee();
   const h = location.hash.replace(/^#\/?/, '');
   const [a, b] = h.split('/');
   fermerCapture();
@@ -462,7 +519,8 @@ async function route() {
   else if (espace) { espaceOuvert = espace; await espace.rendre(await espace.module(), vue, { pied: pied(), toast }, chemin); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();
-  window.scrollTo(0, 0);
+  entrer();
+  placer(y);
 }
 window.addEventListener('hashchange', route);
 
