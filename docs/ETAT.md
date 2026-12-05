@@ -14,7 +14,7 @@ Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies 
 
 - **Pièces en cadre** (1.15.0, D26 ; `noyau/cadres.js`, `cadres.css`, `malles/carnet/dans-mm.js`) : Armoire
   (`#/armoire/<partie>`), Achats et courses (`#/achats/<partie>`) et la Loge (`#/loge/<rayon>`) s'ouvrent dans l'appli,
-  avec l'en-tête commun et des intercalaires ; Carnet et la Loge y cachent leur navigation, suivent l'ambiance de
+  avec leur propre menu à étiquettes (1.16.1) à côté de la barre de l'appli ; Carnet y perd tout ce qui le nommait, suit l'ambiance de
   l'appli et renvoient Ctrl K à l'appli.
 - **Recherche et palette Ctrl K** (1.14.0, lot D de l'audit). Chercher (`navigation.js`, `chercherPartout`) lit l'arbre,
   les notes et outils des pages, Carnet, puis ce que chaque espace du registre donne par `chercher()` : le Journal (pages,

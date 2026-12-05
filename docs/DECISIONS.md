@@ -155,6 +155,10 @@ ajoutées). Le cadre porte `data-dans-mm` : la page cache alors sa propre naviga
 d'`outils.js`) et renvoie Ctrl K à l'appli. Le hash de l'appli suit la partie ouverte (`#/armoire/tenues`) ; un
 intercalaire change la page sans nouveau pas d'historique. Les nœuds de type app `armoire`, `achats`, `loge` mènent à
 ces espaces (`espaceDeApp`), où qu'ils soient rangés. Ouvertes seules, les pages restent comme avant.
+Révisé en 1.16.1 à la demande de Louenn : plus d'en-tête ni d'intercalaires ajoutés ; la page garde son menu à étiquettes
+(menu latéral et barre du bas de Carnet, rayons et barre de la Loge), à côté de la barre de l'appli. Seul ce qui la
+reliait à Carnet disparaît (logo remplacé par le nom de la pièce, onglets des trois logiciels, bureau, bouton de
+retour, bienvenue, alerte de sauvegarde, bouton d'ambiance). Un lien de la page vers l'appli s'ouvre dans l'appli.
 
 **D27. Une seule vue du temps, fournie par les espaces (lot E de l'audit, 1.16.0).** `#/agenda` est un espace du
 registre comme les autres. Chaque fiche peut déclarer `agenda(debut, fin)`, qui renvoie `[{ date, heure, titre, quoi,

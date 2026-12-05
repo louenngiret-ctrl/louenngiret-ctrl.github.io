@@ -1,7 +1,18 @@
 {
-  "version": "1.16.0",
+  "version": "1.16.1",
   "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.16.1",
+      "date": "2026-12-05",
+      "titre": "Armoire, Achats et Loge comme avant",
+      "notes": [
+        "L’Armoire, Achats et courses et la Loge retrouvent leur allure d’avant : le menu à étiquettes sur le côté (et en bas au téléphone), les rayons de la Loge.",
+        "Elles restent dans My memories, à côté de ta barre : plus d’intercalaires ni de bandeau ajoutés par-dessus.",
+        "Plus rien ne les relie à Carnet : ni logo, ni bureau, ni onglets Carnet, Achats et Garde-robe, ni bouton de retour, ni fenêtre de bienvenue.",
+        "Le retour « Vie quotidienne » de la Loge reste dans l’appli."
+      ]
+    },
     {
       "version": "1.16.0",
       "date": "2026-12-05",

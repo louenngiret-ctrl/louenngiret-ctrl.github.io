@@ -1,14 +1,13 @@
 // Les pièces « en cadre » : Armoire, Achats et courses, la Loge (D26, voir docs/DECISIONS.md).
 // Ces trois pièces sont des pages à part (Carnet V2 pour l'armoire et les achats, malles/loge pour la Loge). Avant la
 // 1.14.0, les ouvrir faisait quitter My memories : autre en-tête, autre barre, autre recherche. Désormais elles
-// s'ouvrent DANS l'appli : l'en-tête commun (fil d'Ariane, titre), une rangée d'intercalaires pour leurs parties, et
-// la page posée dans un cadre (iframe de même origine, sans bac à sable : ce sont des pages livrées avec l'appli).
-// La page sait qu'elle est encadrée (attribut data-dans-mm du cadre) : elle cache alors sa propre navigation.
+// s'ouvrent DANS l'appli, à côté de sa barre : la page est posée dans un cadre (iframe de même origine, sans bac à
+// sable : ce sont des pages livrées avec l'appli) et garde son allure et son menu à étiquettes (choix de Louenn, 1.16.1).
+// La page sait qu'elle est encadrée (attribut data-dans-mm du cadre) : elle retire alors ce qui la liait à Carnet
+// (logo, bureau, onglets Carnet / Achats / Garde-robe, bouton de retour, bienvenue) et la seconde étiquette du solde.
 // Routes : #/armoire[/<partie>], #/achats[/<partie>], #/loge[/<rayon>]. Registre : noyau/espaces.js.
 import * as arbre from './arbre.js';
 import { esc, $ } from './commun.js';
-import { filAriane } from './menus.js';
-import { visuel } from './plan.js';
 
 const CARNET = 'malles/carnet/index.html';
 /* Chaque pièce : sa page, ses intercalaires [partie, nom, hash intérieur], sa partie par défaut. */
@@ -62,14 +61,8 @@ export async function rendrePiece(id, vue, chemin) {
   if (ouvert?.id === id && ouvert.cadre.isConnected) { allerA(partie); return; }
   quitterPiece();
   const { couleur, encre } = n ? arbre.couleurs(n.id) : { couleur: '#5d4a3b', encre: '#fff3dc' };
-  const fil = [['Menu', '#/accueil'], ...(n ? arbre.chemin(n.id).slice(0, -1).map((x) => [x.nom, arbre.lienDe(x)]) : []), [n?.nom || p.nom]];
   vue.innerHTML = `<section class="cadre-page cadre-${id}" style="--c:${couleur};--e:${encre}" aria-labelledby="mm-titre">
-    <header class="mm-bandeau petit-bandeau cadre-tete">
-      ${filAriane(fil)}
-      <h1 id="mm-titre">${esc(n?.nom || p.nom)}</h1>
-      ${n ? `<img class="mm-bandeau-img" src="${visuel(n)}" alt="" aria-hidden="true">` : ''}
-    </header>
-    <nav class="cadre-onglets" aria-label="Parties de ${esc(n?.nom || p.nom)}">${p.parties.map(([x, nom]) => `<a href="#/${id}/${x}" data-partie="${x}">${esc(nom)}</a>`).join('')}</nav>
+    <h1 id="mm-titre" class="sr">${esc(n?.nom || p.nom)}</h1>
     <div class="cadre-fond"><iframe class="cadre-piece" data-dans-mm title="${esc(n?.nom || p.nom)}" src="${p.page}${versInterieur(id, partie)}"></iframe></div>
   </section>`;
   const cadre = $('.cadre-piece', vue);

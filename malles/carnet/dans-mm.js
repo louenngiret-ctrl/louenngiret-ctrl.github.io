@@ -1,9 +1,9 @@
 /* My memories : Carnet V2 ouvert DANS l'appli (pièces Armoire et Achats et courses, noyau/cadres.js, D26).
    Chargé après le script de Carnet (script classique : il voit S, UI, VIEWS et les fonctions de Carnet).
    Hors du cadre (page ouverte seule), il ne fait rien : Carnet reste tel quel.
-   Dans le cadre : la navigation de Carnet (menu latéral, barre du bas, bureau, bouton de retour) se cache, puisque
-   My memories montre l'en-tête et les intercalaires ; l'ambiance suit celle de My memories ; Ctrl K ouvre la
-   recherche de My memories quand elle existe. */
+   Dans le cadre, la page garde son allure et son menu à étiquettes (1.16.1, choix de Louenn) mais plus rien ne la
+   relie à « Carnet » : ni logo, ni bureau, ni onglets Carnet / Achats / Garde-robe, ni bouton de retour, ni fenêtre de
+   bienvenue, ni sauvegarde à part ; l'ambiance suit celle de My memories ; Ctrl K ouvre la recherche de l'appli. */
 (function () {
   'use strict';
   var cadre = null;
@@ -13,17 +13,13 @@
   doc.classList.add('dans-mm');
   var style = document.createElement('style');
   style.textContent = [
-    // la navigation de Carnet : My memories la remplace (en-tête, intercalaires, barre)
-    '.dans-mm #rail,.dans-mm #tabbar,.dans-mm #vers-grenier,.dans-mm .apptabs{display:none!important}',
-    '.dans-mm .app{display:block;grid-template-columns:none;padding:0;min-height:100vh}',
-    '.dans-mm #main{padding:18px clamp(10px,2.4vw,30px) 60px}',
-    '.dans-mm body.has-dock #main{padding-bottom:170px}',
-    // l'étiquette « Garde-robe », « Outil » au-dessus des titres : le nom de la pièce est déjà dans l\'en-tête
-    '.dans-mm .phead .eyebrow{display:none}',
-    '@media (max-width:760px){.dans-mm #main{padding:12px 8px 40px}.dans-mm #bk{bottom:12px}.dans-mm body.has-dock #main{padding-bottom:150px}}',
-    // le choix d'une catégorie ou d'un rayon (le menu latéral est caché)
-    '.mm-cats{display:inline-flex;align-items:center;gap:10px;margin:2px 0 14px;padding:4px 6px 4px 12px;background:var(--paper,#f4ead4);color:var(--ink,#2a1c12);box-shadow:0 2px 5px rgba(0,0,0,.2);transform:rotate(-.4deg);font:15px "Special Elite",monospace}',
-    '.mm-cats select{min-height:40px;max-width:60vw;font:16px "Patrick Hand",cursive;color:inherit;background:transparent;border:0;border-bottom:1.5px dashed currentColor}',
+    // ce qui liait la page à Carnet : le bouton de retour, les onglets des trois logiciels, la recherche de Carnet,
+    // l'alerte de sauvegarde à part et le bouton d'ambiance
+    '.dans-mm #vers-grenier,.dans-mm .apptabs,.dans-mm #rail .find,.dans-mm #rail .bk,.dans-mm #rail [data-act="theme"]{display:none!important}',
+    // le nom de la pièce à la place du logo « Carnet »
+    '.dans-mm #rail .brand .wm{pointer-events:none}',
+    // au téléphone : la barre d\'étiquettes de la page reste en bas, posée sur la barre de l\'appli
+    '@media (max-width:860px){.dans-mm #tabbar{bottom:0;left:0;right:0;padding-bottom:6px}.dans-mm #main{padding-bottom:110px}.dans-mm body.has-dock #main{padding-bottom:170px}}',
   ].join('\n');
   document.head.appendChild(style);
 
@@ -46,29 +42,33 @@
   VIEWS.home = function (r) { return _home(r).replace('Un carnet tout neuf', 'Ta liste est vide'); };
   var _settings = VIEWS.settings;
   VIEWS.settings = function (r) {
-    return _settings(r)
+    return _settings(r).replace('Carnet · version', 'Version')
       .replace(/<section class="sblock"><h2>Ambiance<\/h2>[\s\S]*?<\/section>/, '<section class="sblock"><h2>Ambiance</h2><p class="note">L’ambiance suit celle de My memories : change-la dans ses Réglages.</p></section>')
-      .replace('<section class="sblock"><h2>Sauvegarde et échanges</h2>', '<section class="sblock"><h2>Sauvegarde et échanges</h2><p class="note">Les sauvegardes de My memories (Réglages, Sauvegardes) emportent déjà ta liste, ton armoire et leurs photos. Les boutons ci-dessous font une copie de cette partie seule.</p>');
+      .replace('<section class="sblock"><h2>Sauvegarde et échanges</h2>', '<section class="sblock"><h2>Sauvegarde et échanges</h2><p class="note">Les sauvegardes de My memories (Réglages, Sauvegardes) emportent déjà ta liste, ton armoire et leurs photos. Les boutons ci-dessous font une copie de cette partie seule, ou l’importent depuis un tableur.</p>');
   };
 
-  /* ---------- la liste : les catégories et les rayons, puisque le menu latéral est caché ---------- */
-  var _list = VIEWS.list;
-  VIEWS.list = function (r) {
-    var html = _list(r), k = r.scope === 'cat' ? routeKind() : r.scope;
-    var kinds = k === 'all' ? ['achat', 'course'] : [k];
-    var puces = kinds.map(function (kind) { return catsOfKind(kind); }).reduce(function (a, b) { return a.concat(b); }, []);
-    if (!puces.length) return html.replace(scopeTabsHTML(r), '');
-    // un menu déroulant discret : les rubans sous la saisie rapide servent déjà à ranger en écrivant
-    var nom = k === 'course' ? 'Rayon' : k === 'achat' ? 'Catégorie' : 'Catégorie ou rayon';
-    var ligne = '<label class="mm-cats"><span>' + nom + '</span><select onchange="location.hash=this.value">' +
-      '<option value="#/list/' + (k === 'cat' ? routeKind() : k) + '">' + (k === 'course' ? 'Tous les rayons' : 'Toutes') + '</option>' +
-      puces.map(function (c) { return '<option value="#/cat/' + c.id + '"' + (r.scope === 'cat' && r.cat === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') +
-      '</select></label>';
-    // à la place des onglets Tout, Achats, Courses : ceux-là sont déjà dans les intercalaires de My memories
-    // les catégories se posent sous le titre de la liste
-    html = html.replace(scopeTabsHTML(r), '');
-    var i = html.indexOf('</header>');
-    return i >= 0 ? html.slice(0, i + 9) + ligne + html.slice(i + 9) : html;
+  /* ---------- le menu à étiquettes : le nom de la pièce à la place de « Carnet » ---------- */
+  var nom = cadre.getAttribute('title') || '';
+  var _rail = renderRail;
+  renderRail = function () {
+    _rail();
+    var br = document.querySelector('#rail .brand');
+    if (!br) return;
+    var t = br.querySelector('.wm-t'), sous = br.querySelector('small');
+    if (t) t.textContent = nom;
+    if (sous) sous.textContent = appOf() === 'wr' ? 'vêtements et tenues' : 'listes et panier';
+    var wm = br.querySelector('.wm'); if (wm) { wm.removeAttribute('href'); wm.setAttribute('aria-label', nom); }
+  };
+  /* le ticket de caisse portait « CARNET » en tête */
+  var _ticket = ticketHTML;
+  ticketHTML = function (a, b, c) { return _ticket(a, b, c).replace('<b>CARNET</b>', '<b>MY MEMORIES</b>'); };
+  /* le menu « Plus » du téléphone : sans le bureau ni le passage vers l'autre logiciel */
+  var _more = openMore;
+  openMore = function () {
+    _more();
+    var l = document.querySelector('.more-list'); if (!l) return;
+    l.querySelectorAll('.more-h').forEach(function (h) { if (/carnet/i.test(h.textContent)) h.remove(); });
+    l.querySelectorAll('a[href="#/"], a[href="#/home"], a[href="#/armoire"]').forEach(function (a) { if (/bureau|autre logiciel/i.test(a.textContent)) a.remove(); });
   };
 
   /* ---------- Ctrl K : la recherche de My memories si elle répond, sinon celle de Carnet ---------- */
