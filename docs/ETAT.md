@@ -4,6 +4,12 @@ Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies 
 
 ## Marche aujourd'hui
 
+- **Composants communs** (1.19.0, D29 ; `noyau/composants.css` chargé partout, `noyau/composants.js`). Boutons
+  (`.btn`, `.btn-sobre`, `.btn-lien`, `.btn-petit`, `.btn-danger`), intercalaires (`.intercalaires`), puces (`.puces`),
+  champs (`.mm-champ`), chacun réglé par des jetons `--btn-*`, `--inter-*`, `--puce-*`, `--champ-*`. Les intercalaires
+  de l'Économie, du Journal et de l'Administration, les puces de Passions, des listes, de Ressources, de l'Économie et
+  du Calendrier, les champs de l'Administration et les petits boutons de l'Économie et des pages outils
+  (`pm-petit-btn` devenu `btn-lien`) les utilisent. Catalogue vivant : `#/admin/composants`. Guide : `docs/COMPOSANTS.md`.
 - **Cohérence visuelle** (1.18.0, lot F de l'audit). Jetons communs en tête de `noyau/style.css` : les trois écritures
   (`--f-titre`, `--f-etiquette`, `--f-main`, utilisées par toutes les feuilles du noyau), `--texte-min` (13 px, aussi pour
   tout `<small>`), `--cible` (44 px), `--rayon`. `journal.css`, `economie.css`, `passions.css`, `cerveau.css` et

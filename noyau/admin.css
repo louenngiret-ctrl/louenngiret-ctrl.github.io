@@ -5,18 +5,17 @@
   et les étiquettes de travers.
 */
 .registre { --prune: #3b2238; --prune-clair: #6b4a7a; --feuille: #fbf5e6; --trait: #d9cdb2; max-width: 1180px; margin: 0 auto; padding: 14px max(3vw, 12px) 24px; }
-.registre-onglets { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 4px 0; }
+/* Intercalaires : composant commun (composants.css), réglé par jetons */
+.registre-onglets { --inter-1: #e8dcc0; --inter-actif: var(--feuille); --inter-encre: var(--prune); --inter-taille: 16px; --inter-decal: 4px; --inter-marge: 0 16px;
+  --inter-ombre-actif: 0 -2px 0 var(--prune) inset, 0 -3px 8px -4px rgba(40,20,30,.3); flex-wrap: wrap; overflow: visible; padding: 8px 4px 0; }
 @media (max-width: 899px) { .reg-arbre:has(.reg-fiche) .reg-inspecteur { order: -1; } }
-@media (max-width: 520px) { .registre-page { background-image: none; } .registre-onglets a { flex: 1 1 40%; justify-content: center; padding: 0 8px; font-size: 15px; } }
-.registre-onglets a { flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 10px 10px 0 0;
-  background: #e8dcc0; color: var(--prune); text-decoration: none; font: 16px var(--f-etiquette); box-shadow: inset 0 -6px 8px -6px rgba(40,20,30,.35); transform: translateY(4px); }
-.registre-onglets a[aria-current="page"] { background: var(--feuille); transform: none; box-shadow: 0 -2px 0 var(--prune) inset, 0 -3px 8px -4px rgba(40,20,30,.3); font-weight: bold; }
+@media (max-width: 520px) { .registre-page { background-image: none; } .registre-onglets { --inter-marge: 0 8px; --inter-taille: 15px; } .registre-onglets > a { flex: 1 1 40%; justify-content: center; } }
 .registre-page { position: relative; padding: 18px clamp(12px, 3vw, 28px) 24px; background: var(--feuille); color: #231a1f; border-radius: 0 6px 6px 6px; box-shadow: var(--ombre);
   background-image: linear-gradient(90deg, transparent 0 34px, rgba(179,38,30,.28) 34px 35px, transparent 35px); }
 .registre-page .bloc { background: #fffaf0; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 18px -10px rgba(40,20,30,.4); }
 .registre .petit { color: #4d3a44; line-height: 1.45; }
-.registre :is(.btn, .btn-sobre) { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
-.registre .btn-sobre { color: #231a1f; border-color: #6d5562; }
+.registre { --btn-sobre-encre: #231a1f; --btn-sobre-bord: #6d5562; } /* boutons : composants.css */
+.registre .btn-danger { --btn-sobre-encre: #a3271c; --btn-sobre-bord: #a3271c; }
 .registre .btn-sobre.sur, .registre .btn-sobre[aria-pressed="true"] { border-style: solid; border-color: var(--prune); background: rgba(107,74,122,.12); }
 .registre .btn-sobre.sur { border-color: #a3271c; color: #a3271c; }
 .reg-choix { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -48,11 +47,10 @@
   background: radial-gradient(circle, rgba(20,10,15,.25) 28%, transparent 31%) 0 0 / 8px 8px, var(--c); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
 .reg-image img { width: 88px; height: 70px; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(15,8,12,.4)); }
 .reg-image span { font-size: 13px; color: #fff; background: rgba(20,10,15,.7); padding: 1px 6px; }
-.reg-champ { display: grid; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
-.reg-champ > span, .reg-champ > legend, .reg-place label > span { font: 14px var(--f-etiquette); color: #4d3a44; padding: 0; }
-.reg-champ input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), .reg-champ textarea, .reg-champ select, .reg-place select {
-  width: 100%; min-height: 46px; padding: 8px 12px; border: 2px solid #231a1f; border-radius: 6px; background: #fff; color: #231a1f; font: 16px/1.35 system-ui, sans-serif; }
-.reg-champ textarea { resize: vertical; }
+/* Champs : composant commun .mm-champ (composants.css), réglé par jetons */
+.registre { --champ-etiquette: #4d3a44; --champ-bord: #231a1f; --champ-encre: #231a1f; }
+.reg-place label > span { font: 14px var(--f-etiquette); color: #4d3a44; padding: 0; }
+.reg-place select { width: 100%; min-height: var(--cible); padding: 8px 12px; border: 2px solid #231a1f; border-radius: 6px; background: #fff; color: #231a1f; font: 16px/1.35 system-ui, sans-serif; }
 .reg-place { gap: 10px; } .reg-place label { display: grid; gap: 6px; }
 .reg-coche { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .reg-coche input { width: 22px; height: 22px; accent-color: var(--prune); flex: none; }
@@ -193,3 +191,12 @@
 .pc-acces { display: grid; gap: 10px; justify-items: start; padding: 16px; background: var(--papier, #fbf5e6); color: var(--encre); border-radius: 6px; box-shadow: var(--ombre); }
 .pc-note { margin-top: 14px; }
 .mm-fiche-corps h2 { margin: 0; font: 400 22px/1.15 var(--f-titre); overflow-wrap: anywhere; }
+
+/* Catalogue des composants (Administration > Composants, noyau/composants.js) */
+.cmp { display: grid; gap: 18px; }
+.cmp-bloc { display: grid; gap: 10px; padding: 14px; border: 1px dashed var(--trait); border-radius: 6px; }
+.cmp-bloc h3 { margin: 0; font: 400 20px var(--f-titre); color: var(--prune); }
+.cmp-rendu { min-width: 0; }
+.cmp-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cmp-champs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cmp-code { margin: 0; padding: 10px 12px; overflow-x: auto; border-radius: 4px; background: #2a1d24; color: #f3e6d8; font: 13px/1.5 ui-monospace, monospace; white-space: pre; }

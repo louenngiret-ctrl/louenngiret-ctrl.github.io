@@ -19,11 +19,6 @@
   border: 2px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: var(--f-etiquette); font-size: 13px;
   background: rgba(255,250,240,.35); white-space: nowrap;
 }
-.pm-petit-btn {
-  min-height: 44px; min-width: 44px; padding: 0 6px; border: 0; background: none; cursor: pointer;
-  font: 13px var(--f-etiquette); color: var(--encre-douce); text-decoration: underline; text-underline-offset: 3px;
-}
-.pm-petit-btn.sur { color: var(--accent); text-decoration: none; font-weight: 700; }
 
 /* champs : 16 px pour qu'Android ne zoome pas */
 .pm-objet input:not([type="checkbox"]), .pm-objet select, .pm-fiche input:not([type="checkbox"]) {
@@ -90,7 +85,7 @@
 .pm-hab-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
 .pm-hab-nom b { font: 19px/1.15 var(--f-main); font-weight: 400; overflow-wrap: anywhere; }
 .pm-hab-nom small { font-size: 13px; }
-.pm-hab-nom .pm-petit-btn { min-height: 32px; padding: 0; margin-right: 4px; }
+.pm-hab-nom .btn-lien { min-height: 32px; padding: 0; margin-right: 4px; }
 .pm-hab span[role="cell"] { display: grid; place-items: center; }
 .pm-trou {
   position: relative; width: 44px; height: 44px; padding: 0; color: inherit; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
@@ -146,7 +141,7 @@
   .pm-col .pm-heure { display: flex; gap: 4px; align-items: baseline; }
   .pm-col .pm-heure small::before { content: "à "; }
   .pm-col .pm-quoi b { font-size: 17px; }
-  .pm-col .pm-petit-btn { justify-self: start; min-height: 32px; padding: 0; }
+  .pm-col .btn-lien { justify-self: start; min-height: 32px; padding: 0; }
   .pm-planning .pm-form { grid-template-columns: 2fr 1fr 1fr 1fr 2fr auto; }
   .pm-planning .pm-form .pm-large, .pm-planning .pm-form .btn { grid-column: auto; }
 }
@@ -168,7 +163,7 @@
 .pm-etapes { list-style: none; margin: 0; padding: 0; }
 .pm-etapes label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px var(--f-main); cursor: pointer; }
 .pm-etapes input:checked + span { text-decoration: line-through; color: #6d5a44; }
-.pm-fiche .pm-petit-btn { color: #5a4630; }
+.pm-fiche .btn-lien { color: #5a4630; }
 .pm-fiche.fini { opacity: .9; }
 .pm-fiche input:not([type="checkbox"]) { color: #2a1a0c; border-bottom-color: #8c775c; }
 .pm-fiche .btn-sobre { color: #2a1a0c; border-color: #8c775c; }
@@ -185,7 +180,7 @@
 /* ---------- Piste d'humeurs : le nuancier du mois ---------- */
 .pm-mois-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 6px; }
 .pm-mois-nav b { font: 17px var(--f-etiquette); font-weight: 400; text-transform: capitalize; }
-.pm-mois-nav .pm-petit-btn:disabled { opacity: .35; cursor: default; }
+.pm-mois-nav .btn-lien:disabled { opacity: .35; cursor: default; }
 .pm-mois { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .pm-jsem { text-align: center; font: 13px var(--f-etiquette); color: var(--encre-douce); }
 .pm-pastille {
@@ -227,7 +222,7 @@
 .pm-pris { grid-column: 1; grid-row: 2; margin: -6px 0 6px 32px; font: 13px var(--f-etiquette); color: #4f7a3c; }
 [data-amb="nuit"] .pm-pris { color: #9fca86; }
 .pm-pris:empty { display: none; }
-.pm-traitement .pm-petit-btn { grid-column: 2; grid-row: 1; }
+.pm-traitement .btn-lien { grid-column: 2; grid-row: 1; }
 .pm-notes-sante li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px dashed var(--papier-ligne); padding: 4px 0; }
 .pm-quoi .pm-ligne-sorte { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-bottom: 2px; }
 .pm-sorte { display: inline-block; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 3px; font: 13px var(--f-etiquette); transform: rotate(-2deg); color: #6f8f8a; }
@@ -244,8 +239,8 @@
 .pm-soir { background: #2f3447; color: #f1ead8; color-scheme: dark; }
 .pm-soir .pm-tampon { color: #f2a59e; border-color: #f2a59e; background: transparent; }
 .pm-soir .btn-sobre { color: #f1ead8; border-color: rgba(241,234,216,.6); }
-.pm-soir .pm-petit-btn, .pm-soir .pm-vide { color: #cfc7b4; }
-.pm-matin .pm-petit-btn, .pm-matin .pm-vide { color: #5a4630; }
+.pm-soir .btn-lien, .pm-soir .pm-vide { color: #cfc7b4; }
+.pm-matin .btn-lien, .pm-matin .pm-vide { color: #5a4630; }
 .pm-matin .btn-sobre { color: #2a1a0c; border-color: #8c775c; }
 .pm-routine .pm-etapes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .pm-routine .pm-etapes input:checked + span { text-decoration: line-through; opacity: .7; }
@@ -257,15 +252,7 @@
 @media (min-width: 700px) { .pm-routine { grid-template-columns: 1fr 1fr; align-items: start; } }
 
 /* ---------- Listes à états (noyau/listes.js) : un classeur à fiches, des billets pour les loisirs ---------- */
-.pm-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-.pm-filtres button {
-  min-height: 40px; padding: 4px 12px; border: 1.5px solid var(--encre-douce); border-radius: 999px; background: transparent;
-  color: var(--encre); font: 14px var(--f-etiquette); cursor: pointer;
-}
-.pm-filtres button small { font-size: 13px; color: var(--encre-douce); }
-.pm-filtres button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); }
-.pm-filtres button[aria-pressed="true"] small { color: inherit; opacity: .8; }
-@media (pointer: coarse) { .pm-filtres button { min-height: 44px; } }
+.pm-filtres { margin: 0 0 12px; } /* puces : composants.css */
 .pm-cartes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .pm-carte {
   position: relative; padding: 12px 12px 6px; border-radius: 3px; background: color-mix(in srgb, var(--papier) 70%, #fff);
@@ -279,7 +266,7 @@
 .pm-carte .pm-meta a { color: inherit; }
 .pm-carte-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-top: 1px dashed var(--papier-ligne); margin-top: 6px; padding-top: 4px; }
 .pm-carte-pied select { width: auto !important; min-height: 44px; padding: 4px 8px !important; font-size: 16px; }
-.pm-carte-pied .pm-petit-btn { margin-left: auto; }
+.pm-carte-pied .btn-lien { margin-left: auto; }
 .pm-carte .pm-etapes label { font-size: 17px; }
 .pm-carte .pm-ajout-etape { margin-top: 2px; }
 .pm-carte .pm-jauge { margin: 4px 0; }
@@ -306,7 +293,7 @@
 .pm-idee p { margin: 0 0 6px; font: 19px/1.25 var(--f-main); white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
 .pm-idee small { font-size: 13px; color: #5a4630; }
 .pm-idee-pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; }
-.pm-idee-pied .pm-petit-btn, .pm-idee-pied a { color: #4a3826; padding: 0; font: 13px var(--f-etiquette); display: inline-flex; align-items: center; min-height: 44px; }
+.pm-idee-pied .btn-lien, .pm-idee-pied a { color: #4a3826; padding: 0; font: 13px var(--f-etiquette); display: inline-flex; align-items: center; min-height: 44px; }
 .pm-vide-mur { color: var(--encre); margin-left: 4px; }
 @media (max-width: 420px) { .pm-postits { grid-template-columns: 1fr 1fr; } .pm-idee { min-height: 130px; } }
 
@@ -340,7 +327,7 @@
 .pm-images li > .scotch { top: -10px; left: 50%; }
 .pm-images img { display: block; width: 100%; height: auto; }
 .pm-legende { width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: none; color: #2a1a0c; font: 17px var(--f-main); text-align: center; }
-.pm-images .pm-petit-btn { display: block; margin: 0 auto; color: #5a4630; }
+.pm-images .btn-lien { display: block; margin: 0 auto; color: #5a4630; }
 @media (min-width: 900px) { .pm-images { columns: 3 200px; } }
 
 /* ---------- Social : le répertoire ---------- */

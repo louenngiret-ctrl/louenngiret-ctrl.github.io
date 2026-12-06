@@ -1,0 +1,91 @@
+/*
+  Composants communs de My memories (après le lot F de l'audit, décision D29).
+  Quatre familles, les mêmes sur tous les écrans : boutons, intercalaires (onglets), puces (filtres), champs.
+  Chaque espace garde son allure en changeant des jetons sur son conteneur, jamais en réécrivant le composant :
+    .eco-page { --inter-1: …; --btn-rayon: 4px; }
+  Le catalogue vivant est dans Administration > Composants (#/admin/composants), le guide dans docs/COMPOSANTS.md,
+  les gabarits HTML dans noyau/composants.js.
+*/
+
+/* ---------- Boutons : .btn (plein), .btn-sobre (pointillé), .btn-lien (texte), + .btn-petit, .btn-danger ---------- */
+.btn, .btn-sobre {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--btn-hauteur, 46px); padding: var(--btn-marge, 10px 18px); border-radius: var(--btn-rayon, 10px); cursor: pointer;
+  font-family: var(--btn-police, var(--f-etiquette)); font-size: var(--btn-taille, 16px); line-height: 1.15; text-decoration: none;
+  transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .15s ease-out;
+}
+.btn { background: var(--btn-fond, var(--encre)); color: var(--btn-encre, var(--papier)); border: 0; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+@media (hover: hover) { .btn:hover { box-shadow: 0 4px 0 rgba(0,0,0,.25), 0 8px 14px -8px rgba(0,0,0,.5); } }
+.btn-sobre {
+  background: transparent; color: var(--btn-sobre-encre, var(--encre));
+  border: 1.5px var(--btn-sobre-trait, dashed) var(--btn-sobre-bord, var(--encre-douce));
+}
+.btn-sobre:active { transform: translateY(1px) scale(.98); }
+.btn-sobre:hover { background: rgba(255,250,240,.25); }
+[data-amb="nuit"] .btn-sobre:hover { background: rgba(255,250,240,.06); }
+.btn-petit { --btn-marge: 6px 12px; --btn-taille: 15px; --btn-hauteur: var(--cible); }
+.btn-danger { --btn-fond: var(--accent); --btn-sobre-encre: var(--accent); --btn-sobre-bord: var(--accent); --btn-lien-encre: var(--accent); }
+.btn-lien {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--cible); min-width: var(--cible); padding: 0 6px; border: 0; background: none; cursor: pointer;
+  font: var(--btn-lien-taille, var(--texte-min)) var(--f-etiquette); color: var(--btn-lien-encre, var(--encre-douce));
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.btn-lien.sur { color: var(--accent); text-decoration: none; font-weight: 700; }
+.btn:disabled, .btn-sobre:disabled, .btn-lien:disabled { opacity: .45; cursor: default; transform: none; }
+
+/* ---------- Intercalaires : des onglets en papier qui dépassent du classeur ----------
+   <nav class="intercalaires"><a href aria-current="page">…</a>…</nav> ; aussi des <button aria-selected> ou .actif.
+   Jetons : --inter-1, --inter-2, --inter-3 (couleurs en alternance), --inter-actif, --inter-encre, --inter-grain,
+   --inter-taille, --inter-police, --inter-rayon, --inter-decal (combien les onglets fermés descendent). */
+.intercalaires { display: flex; gap: var(--inter-ecart, 6px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.intercalaires::-webkit-scrollbar { display: none; }
+.intercalaires > :is(a, button) {
+  --inter-c: var(--inter-1, color-mix(in srgb, var(--papier) 70%, var(--fond)));
+  flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: var(--cible); padding: var(--inter-marge, 8px 16px 6px);
+  border: 0; border-radius: var(--inter-rayon, 10px 10px 0 0); background: var(--inter-grain, none), var(--inter-c);
+  color: var(--inter-encre, var(--encre)); font-size: var(--inter-taille, 15px); font-family: var(--inter-police, var(--f-etiquette));
+  text-decoration: none; cursor: pointer; scroll-snap-align: start;
+  transform: translateY(var(--inter-decal, 5px)); box-shadow: inset 0 -6px 8px -6px rgba(0,0,0,.25); transition: transform .18s ease-out;
+}
+.intercalaires > :is(a, button):nth-child(3n+2) { --inter-c: var(--inter-2, var(--inter-1, color-mix(in srgb, var(--papier) 70%, var(--fond)))); }
+.intercalaires > :is(a, button):nth-child(3n) { --inter-c: var(--inter-3, var(--inter-1, color-mix(in srgb, var(--papier) 70%, var(--fond)))); }
+.intercalaires > :is([aria-current="page"], [aria-selected="true"], .actif) {
+  --inter-c: var(--inter-actif, var(--papier)); transform: none; font-weight: 700;
+  box-shadow: var(--inter-ombre-actif, 0 -2px 4px rgba(0,0,0,.12));
+}
+@media (hover: hover) { .intercalaires > :is(a, button):not([aria-current="page"], [aria-selected="true"], .actif):hover { transform: translateY(2px); } }
+
+/* ---------- Puces : des filtres qu'on allume et éteint ----------
+   <div class="puces" role="group"><button aria-pressed="true">Tout <small>12</small></button>…</div>
+   Jetons : --puce-bord, --puce-fond, --puce-encre, --puce-actif, --puce-actif-encre, --puce-actif-bord, --puce-rayon, --puce-taille ;
+   une puce peut porter sa couleur : style="--puce-actif:#2f5a44". */
+.puces { display: flex; flex-wrap: wrap; gap: var(--puce-ecart, 6px); }
+.puces > :is(button, a), .puce {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--cible); padding: 4px 14px;
+  border: 1.5px solid var(--puce-bord, var(--encre-douce)); border-radius: var(--puce-rayon, 999px);
+  background: var(--puce-fond, transparent); color: var(--puce-encre, var(--encre));
+  font: var(--puce-taille, 14px) var(--f-etiquette); text-decoration: none; cursor: pointer;
+}
+.puces > :is(button, a) small, .puce small { font-size: var(--texte-min); opacity: .75; }
+.puces > :is([aria-pressed="true"], [aria-current="page"], .actif), .puce:is([aria-pressed="true"], .actif) {
+  background: var(--puce-actif, var(--encre)); border-color: var(--puce-actif-bord, var(--puce-actif, var(--encre))); color: var(--puce-actif-encre, var(--papier));
+}
+.puces-defile { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.puces-defile::-webkit-scrollbar { display: none; }
+.puces-defile > * { flex: none; }
+
+/* ---------- Champs : une étiquette au-dessus d'une saisie ----------
+   <label class="mm-champ"><span>Titre</span><input name="titre"></label> ; aussi <fieldset class="mm-champ"><legend>.
+   Jetons : --champ-etiquette, --champ-bord, --champ-fond, --champ-encre, --champ-rayon, --champ-police. */
+.mm-champ { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.mm-champ > :is(span, legend) { padding: 0; font: 14px var(--f-etiquette); color: var(--champ-etiquette, var(--encre-douce)); }
+.mm-champ > :is(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), select, textarea), .mm-saisie {
+  width: 100%; min-height: var(--cible); padding: 8px 12px; border: var(--champ-trait, 2px) solid var(--champ-bord, var(--encre));
+  border-radius: var(--champ-rayon, 6px); background: var(--champ-fond, #fff); color: var(--champ-encre, var(--encre));
+  font: 16px/1.35 var(--champ-police, system-ui, sans-serif);
+}
+.mm-champ > textarea, textarea.mm-saisie { resize: vertical; }
+.mm-champ > :is(input, select, textarea):focus-visible, .mm-saisie:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+.mm-champ > small { font-size: var(--texte-min); color: var(--encre-douce); }

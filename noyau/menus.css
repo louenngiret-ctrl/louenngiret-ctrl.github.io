@@ -151,9 +151,8 @@
 .res-categories img { position: absolute; top: 8px; right: 14px; height: 70px; max-width: 45%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
 .res-categories b { position: relative; font: 400 21px/1.1 var(--f-titre); }
 .res-categories small { position: relative; font-size: 13px; }
-.res-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-.res-filtres button { min-height: 44px; padding: 0 14px; border: 2px solid var(--encre); border-radius: 999px; background: transparent; color: var(--encre); cursor: pointer; }
-.res-filtres button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+.res-filtres { --puce-ecart: 8px; --puce-bord: var(--encre); --puce-taille: 16px; margin: 0 0 14px; } /* puces : composants.css */
+.res-filtres > button { border-width: 2px; }
 @media (min-width: 760px) {
   .res-mur { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .res-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }

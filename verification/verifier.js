@@ -30,7 +30,7 @@ const ECRANS = [
   '#/passions/calendrier', '#/passions/souvenirs', '#/passions/mur',
   '#/economie/mois', '#/economie/journal', '#/economie/fixes', '#/economie/postes', '#/economie/tirelire',
   '#/economie/projets', '#/economie/papiers', '#/economie/outils', '#/economie/notes',
-  '#/admin/arbre', '#/admin/apps', '#/admin/sauvegardes', '#/admin/corbeille',
+  '#/admin/arbre', '#/admin/apps', '#/admin/sauvegardes', '#/admin/corbeille', '#/admin/composants',
   '#/pc', '#/deco', '#/cabinet', '#/reglages', '#/nouveautes', '#/boite', '#/ressources/principal',
   '#/app/armoire', '#/app/achats', '#/app/loge', '#/armoire', '#/armoire/tenues', '#/achats', '#/achats/list/course', '#/achats/settings', '#/loge', '#/loge/soin',
 ];

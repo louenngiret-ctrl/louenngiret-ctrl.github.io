@@ -15,7 +15,7 @@ const DATEH = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short',
 const pl = (n, un, plusieurs = `${un}s`) => `${n} ${n > 1 ? plusieurs : un}`;
 const quand = (t) => (t ? DATEH.format(new Date(t)) : 'jamais');
 const TYPES = { dossier: 'Dossier', page: 'Page', lien: 'Lien', app: 'App' };
-const ONGLETS = [['arbre', 'Pages et dossiers'], ['apps', 'Applications'], ['sauvegardes', 'Sauvegardes'], ['corbeille', 'Corbeille']];
+const ONGLETS = [['arbre', 'Pages et dossiers'], ['apps', 'Applications'], ['sauvegardes', 'Sauvegardes'], ['corbeille', 'Corbeille'], ['composants', 'Composants']];
 const NB_ICONES = 179;
 const ICONES = Array.from({ length: NB_ICONES }, (_, i) => `i${String(i).padStart(3, '0')}`).filter((x) => x !== 'i161');
 
@@ -37,7 +37,7 @@ export async function rendreAdmin(vue, onglet = 'arbre', sous, c) {
   vue.innerHTML = `${c.barre('Administration', '#/accueil')}
   <section class="registre" aria-labelledby="registre-titre">
     <h1 id="registre-titre" class="sr">Administration</h1>
-    <nav class="registre-onglets" aria-label="Parties de l’administration">
+    <nav class="intercalaires registre-onglets" aria-label="Parties de l’administration">
       ${ONGLETS.map(([id, nom]) => `<a href="#/admin/${id}" ${id === onglet ? 'aria-current="page"' : ''}>${nom}</a>`).join('')}
     </nav>
     <div class="registre-page" data-registre></div>
@@ -47,6 +47,7 @@ export async function rendreAdmin(vue, onglet = 'arbre', sous, c) {
   if (onglet === 'arbre') await ongletArbre(zone, sous ? decodeURIComponent(sous) : null);
   else if (onglet === 'apps') await ongletApps(zone);
   else if (onglet === 'sauvegardes') await ongletSauvegardes(zone);
+  else if (onglet === 'composants') { const m = await import('./composants.js'); zone.innerHTML = m.catalogue(); m.animerCatalogue(zone); }
   else await ongletCorbeille(zone);
 }
 
@@ -100,29 +101,29 @@ async function inspecteur(n, listeApps) {
       <div><p class="reg-type">${TYPES[n.type]}${haut ? ' du grand menu' : ''}</p><h2>${esc(n.nom)}</h2>
       <p class="reg-voir"><a href="${esc(arbre.lienDe(n))}">Ouvrir</a></p></div>
     </div>
-    <label class="reg-champ"><span>Nom</span><input name="nom" value="${esc(n.nom)}" maxlength="60" required></label>
-    <label class="reg-champ"><span>Description</span><textarea name="desc" rows="2" maxlength="240">${esc(n.desc || '')}</textarea></label>
-    ${n.type === 'lien' ? `<label class="reg-champ"><span>Adresse</span><input name="lien" value="${esc(n.lien || '')}" placeholder="#/boite ou https://…" required></label>` : ''}
-    ${n.type === 'app' ? `<label class="reg-champ"><span>Application</span><select name="app">${listeApps.map((a) => `<option value="${esc(a.id)}" ${a.id === n.app ? 'selected' : ''}>${esc(a.manifeste.nom)}${a.integree ? ' (livrée)' : ''}</option>`).join('')}</select></label>` : ''}
-    <fieldset class="reg-champ reg-couleur"><legend>Couleur</legend>
+    <label class="mm-champ reg-champ"><span>Nom</span><input name="nom" value="${esc(n.nom)}" maxlength="60" required></label>
+    <label class="mm-champ reg-champ"><span>Description</span><textarea name="desc" rows="2" maxlength="240">${esc(n.desc || '')}</textarea></label>
+    ${n.type === 'lien' ? `<label class="mm-champ reg-champ"><span>Adresse</span><input name="lien" value="${esc(n.lien || '')}" placeholder="#/boite ou https://…" required></label>` : ''}
+    ${n.type === 'app' ? `<label class="mm-champ reg-champ"><span>Application</span><select name="app">${listeApps.map((a) => `<option value="${esc(a.id)}" ${a.id === n.app ? 'selected' : ''}>${esc(a.manifeste.nom)}${a.integree ? ' (livrée)' : ''}</option>`).join('')}</select></label>` : ''}
+    <fieldset class="mm-champ reg-champ reg-couleur"><legend>Couleur</legend>
       ${haut ? '' : `<label class="reg-coche"><input type="checkbox" name="herite" ${herite ? 'checked' : ''}><span>Comme son dossier</span></label>`}
       <label class="reg-pipette"><input type="color" name="couleur" value="${esc(n.couleur || c.couleur)}" ${!haut && herite ? 'disabled' : ''}><span>Choisir</span></label>
     </fieldset>
-    ${haut ? `<fieldset class="reg-champ"><legend>Taille de la tuile</legend><div class="reg-choix">${[['m', 'Normale'], ['xl', 'Grande'], ['xxl', 'Très grande']].map(([v, l]) => `<label><input type="radio" name="taille" value="${v}" ${(n.taille || 'm') === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>` : ''}
+    ${haut ? `<fieldset class="mm-champ reg-champ"><legend>Taille de la tuile</legend><div class="reg-choix">${[['m', 'Normale'], ['xl', 'Grande'], ['xxl', 'Très grande']].map(([v, l]) => `<label><input type="radio" name="taille" value="${v}" ${(n.taille || 'm') === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>` : ''}
     <label class="reg-coche reg-epingle"><input type="checkbox" name="epingle" ${n.epingle ? 'checked' : ''}><span>Épinglé : en haut de l’Explorer, avec l’épingle sur sa tuile</span></label>
     <div class="reg-actions"><button type="submit" class="btn">Enregistrer</button></div>
 
-    <fieldset class="reg-champ reg-place"><legend>Place</legend>
+    <fieldset class="mm-champ reg-champ reg-place"><legend>Place</legend>
       <label><span>Ranger dans</span><select name="parent" data-parent>${dossiers(n.id).map(([id, nom]) => `<option value="${esc(id)}" ${id === n.parent ? 'selected' : ''}>${esc(nom)}</option>`).join('')}</select></label>
       <div class="reg-choix"><button type="button" class="btn-sobre" data-decaler="-1">Monter</button><button type="button" class="btn-sobre" data-decaler="1">Descendre</button></div>
     </fieldset>
-    ${n.type === 'dossier' ? `<fieldset class="reg-champ"><legend>Ajouter dans « ${esc(n.nom)} »</legend><div class="reg-choix">
+    ${n.type === 'dossier' ? `<fieldset class="mm-champ reg-champ"><legend>Ajouter dans « ${esc(n.nom)} »</legend><div class="reg-choix">
       <button type="button" class="btn-sobre" data-creer="page" data-dans="${esc(n.id)}">Une page</button>
       <button type="button" class="btn-sobre" data-creer="dossier" data-dans="${esc(n.id)}">Un dossier</button>
       <button type="button" class="btn-sobre" data-creer="lien" data-dans="${esc(n.id)}">Un lien</button>
       <button type="button" class="btn-sobre" data-creer="app" data-dans="${esc(n.id)}">Une app</button></div></fieldset>` : ''}
     ${n.type === 'page' ? `<p class="petit">Une page garde des notes et des fichiers. ${n.id.includes('/') ? 'Ses notes restent attachées à son identifiant, même si tu la renommes ou la déplaces.' : ''}</p>` : ''}
-    ${vs.length ? `<details class="reg-champ"><summary>Anciennes versions (${vs.length})</summary><ul class="reg-versions">${vs.slice(0, 25).map((v) => `<li><span>${quand(v.date)}, ${esc(v.raison)} : « ${esc(v.donnees.nom)} »</span><button type="button" class="btn-sobre" data-revenir="${v.id}">Revenir à celle-ci</button></li>`).join('')}</ul></details>` : ''}
+    ${vs.length ? `<details class="mm-champ reg-champ"><summary>Anciennes versions (${vs.length})</summary><ul class="reg-versions">${vs.slice(0, 25).map((v) => `<li><span>${quand(v.date)}, ${esc(v.raison)} : « ${esc(v.donnees.nom)} »</span><button type="button" class="btn-sobre" data-revenir="${v.id}">Revenir à celle-ci</button></li>`).join('')}</ul></details>` : ''}
     ${n.systeme ? '' : `<div class="reg-danger"><button type="button" class="btn-sobre" data-corbeille>Mettre à la corbeille</button>
       <p class="petit">${n.type === 'dossier' && arbre.enfants(n.id).length ? 'Ses sous-pages partent avec lui. ' : ''}Tout se récupère depuis la corbeille.</p></div>`}
   </form>`;
@@ -309,7 +310,7 @@ async function revue(zone, p) {
     <ul class="reg-permissions">${m.permissions.length ? m.permissions.map((x) => `<li>${esc(apps.PERMISSIONS[x])}</li>`).join('') : '<li>Rien : elle garde seulement ses propres données.</li>'}
       ${m.materiel.map((x) => `<li>${esc(apps.MATERIEL[x])} (le navigateur te le redemandera)</li>`).join('')}</ul>
     ${p.avertissements.length ? `<ul class="petit">${p.avertissements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${deja ? '' : `<label class="reg-champ"><span>La ranger dans</span><select data-ranger>${dossiers().map(([id, nom]) => `<option value="${esc(id)}" ${id === defaut ? 'selected' : ''}>${esc(nom)}</option>`).join('')}</select></label>`}
+    ${deja ? '' : `<label class="mm-champ reg-champ"><span>La ranger dans</span><select data-ranger>${dossiers().map(([id, nom]) => `<option value="${esc(id)}" ${id === defaut ? 'selected' : ''}>${esc(nom)}</option>`).join('')}</select></label>`}
     <div class="reg-choix"><button type="button" class="btn" data-installer>${deja ? 'Mettre à jour' : 'Installer'}</button><button type="button" class="btn-sobre" data-annuler-revue>Annuler</button></div>
   </div>`;
   z.scrollIntoView({ block: 'nearest' });

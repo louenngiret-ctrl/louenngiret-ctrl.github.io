@@ -80,10 +80,10 @@ export async function rendreSalle(zone, o, { toast }) {
           <button class="btn">Ajouter</button>
         </form>
         <div class="ps-filtres">
-          <div role="group" aria-label="Montrer">${[['tout', 'Tout', tout.length], ...o.etats.map(([id, n]) => [id, n, tout.filter((e) => e.etat === id).length])].filter((x, i) => i === 0 || x[2])
+          <div class="puces" role="group" aria-label="Montrer">${[['tout', 'Tout', tout.length], ...o.etats.map(([id, n]) => [id, n, tout.filter((e) => e.etat === id).length])].filter((x, i) => i === 0 || x[2])
             .map(([id, n, k]) => `<button type="button" data-f-etat="${id}" aria-pressed="${v.etat === id}">${esc(n)} <small>${k}</small></button>`).join('')}</div>
-          ${o.sortes.length > 1 ? `<div role="group" aria-label="Sorte">${['tout', ...o.sortes.filter((s) => tout.some((e) => e.sorte === s))].map((s) => `<button type="button" data-f-sorte="${s}" aria-pressed="${v.sorte === s}">${s === 'tout' ? 'toutes' : esc(SORTES[s])}</button>`).join('')}</div>` : ''}
-          ${listes.length ? `<div role="group" aria-label="Mes listes">${listes.map((x) => `<button type="button" data-f-liste="${esc(x)}" aria-pressed="${v.liste === x}" class="ps-puce-liste">${esc(x)}</button>`).join('')}</div>` : ''}
+          ${o.sortes.length > 1 ? `<div class="puces" role="group" aria-label="Sorte">${['tout', ...o.sortes.filter((s) => tout.some((e) => e.sorte === s))].map((s) => `<button type="button" data-f-sorte="${s}" aria-pressed="${v.sorte === s}">${s === 'tout' ? 'toutes' : esc(SORTES[s])}</button>`).join('')}</div>` : ''}
+          ${listes.length ? `<div class="puces" role="group" aria-label="Mes listes">${listes.map((x) => `<button type="button" data-f-liste="${esc(x)}" aria-pressed="${v.liste === x}" class="ps-puce-liste">${esc(x)}</button>`).join('')}</div>` : ''}
           <div class="ps-filtres-bas"><label><span class="sr">Chercher</span><input type="search" data-q value="${esc(v.q)}" placeholder="Chercher un titre, un genre…"></label>
             <label><span class="sr">Trier</span><select data-tri>${[['recent', 'récents'], ['note', 'mieux notés'], ['date', 'par date'], ['titre', 'de A à Z']].map(([id, n]) => `<option value="${id}"${v.tri === id ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
         </div>
@@ -182,7 +182,7 @@ export async function rendreSalle(zone, o, { toast }) {
         ${ch('lien', 'Lien', x.lien, 'url', ' maxlength="400"')}
         <label class="ps-large"><span>${o.id === 'discoveries' ? 'Pourquoi ça m’a plu' : 'Ma critique, mon avis'}</span><textarea name="critique" rows="5" maxlength="8000">${esc(x.critique || '')}</textarea></label>
       </div>
-      ${o.id === 'reading' ? `<section class="ps-citations"><h3>Citations</h3>${(x.citations || []).length ? `<ul>${x.citations.map((c, i) => `<li><q>${esc(c.texte)}</q>${c.page ? `<small>p. ${esc(c.page)}</small>` : ''}<button type="button" class="pm-petit-btn" data-sans-citation="${esc(x.id)}" data-i="${i}">Effacer</button></li>`).join('')}</ul>` : '<p class="ps-vide">Aucune citation gardée.</p>'}</section>` : ''}
+      ${o.id === 'reading' ? `<section class="ps-citations"><h3>Citations</h3>${(x.citations || []).length ? `<ul>${x.citations.map((c, i) => `<li><q>${esc(c.texte)}</q>${c.page ? `<small>p. ${esc(c.page)}</small>` : ''}<button type="button" class="btn-lien" data-sans-citation="${esc(x.id)}" data-i="${i}">Effacer</button></li>`).join('')}</ul>` : '<p class="ps-vide">Aucune citation gardée.</p>'}</section>` : ''}
       <div class="ps-fiche-actions">
         <button class="btn" type="submit">Enregistrer</button>
         ${lien ? `<a class="btn-sobre" href="${sur(x.lien) || LIENS[lien](x.titre)}" target="_blank" rel="noopener">${sur(x.lien) ? 'Ouvrir le lien' : `Chercher sur ${{ letterboxd: 'Letterboxd', babelio: 'Babelio', spotify: 'Spotify', steam: 'Steam' }[lien]}`}</a>` : sur(x.lien) ? `<a class="btn-sobre" href="${sur(x.lien)}" target="_blank" rel="noopener">Ouvrir le lien</a>` : ''}
@@ -257,7 +257,7 @@ async function outilSalle(o, tout, enCours) {
   let liste = enCours;
   if (o.id === 'going-out') liste = tout.filter((e) => e.prevu && e.prevu >= jour() && e.etat !== 'fini').sort((a, b) => a.prevu.localeCompare(b.prevu));
   return `<section class="ps-outil ps-outil-${o.id}" aria-labelledby="ps-outil-t"><h2 id="ps-outil-t" class="ps-h">${titre}</h2>${stats}
-    ${liste.length ? `<ul class="ps-affiche-courante">${liste.slice(0, 8).map((e) => `<li><button type="button" class="ps-lien" data-fiche="${esc(e.id)}">${esc(e.titre)}</button>${sousCarte(o, e)}${o.id === 'going-out' && !e.rdv ? `<button type="button" class="pm-petit-btn" data-agenda="${esc(e.id)}">au calendrier</button>` : ''}</li>`).join('')}</ul>`
+    ${liste.length ? `<ul class="ps-affiche-courante">${liste.slice(0, 8).map((e) => `<li><button type="button" class="ps-lien" data-fiche="${esc(e.id)}">${esc(e.titre)}</button>${sousCarte(o, e)}${o.id === 'going-out' && !e.rdv ? `<button type="button" class="btn-lien" data-agenda="${esc(e.id)}">au calendrier</button>` : ''}</li>`).join('')}</ul>`
       : `<p class="ps-vide">${o.id === 'going-out' ? 'Aucune sortie datée. Donne un jour à une envie pour la voir ici et l’ajouter au calendrier.' : 'Rien en cours. Passe une fiche « en cours » pour la retrouver ici.'}</p>`}</section>`;
 }
 function blocImport(service) {

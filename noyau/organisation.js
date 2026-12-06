@@ -88,7 +88,7 @@ export async function rdv(zone, page, { toast }) {
     const ligne = (e) => `<li class="pm-rdv">
       <span class="pm-heure">${e.heure ? esc(e.heure) : '·'}</span>
       <span class="pm-quoi"><b>${esc(e.titre || 'Rendez-vous')}</b>${e.lieu ? `<small>${esc(e.lieu)}</small>` : ''}</span>
-      <button type="button" class="pm-petit-btn" data-jeter="${esc(e.id)}" aria-label="Effacer « ${esc(e.titre)} »">Effacer</button></li>`;
+      <button type="button" class="btn-lien" data-jeter="${esc(e.id)}" aria-label="Effacer « ${esc(e.titre)} »">Effacer</button></li>`;
     const parJour = (liste) => { const g = new Map(); liste.forEach((e) => { if (!g.has(e.date)) g.set(e.date, []); g.get(e.date).push(e); }); return [...g.entries()]; };
     zone.innerHTML = `<section class="pm-objet pm-cahier" aria-labelledby="pm-t-rdv">
       <h2 id="pm-t-rdv">À venir</h2>
@@ -135,7 +135,7 @@ export async function habitudes(zone, page, { toast }) {
         <div class="pm-hab-tete" role="row"><span role="columnheader" class="sr">Habitude</span>${jours.map((d) => `<span role="columnheader" class="${d === a ? 'pm-auj' : ''}" title="${esc(LONG.format(dateDe(d)))}">${JOURS[jourSemaine(dateDe(d)) - 1].slice(0, 1).toUpperCase()}<small>${dateDe(d).getDate()}</small></span>`).join('')}</div>
         ${l.map((h) => { const s = new Set(h.faits || []), n = serie(h.faits, a); return `<div class="pm-hab" role="row">
           <span class="pm-hab-nom" role="rowheader"><b>${esc(h.titre)}</b><small>${n > 1 ? `${n} jours d’affilée` : n === 1 ? '1 jour' : 'à reprendre'}</small>
-            <button type="button" class="pm-petit-btn" data-jeter="${esc(h.id)}">Retirer</button></span>
+            <button type="button" class="btn-lien" data-jeter="${esc(h.id)}">Retirer</button></span>
           ${jours.map((d) => `<span role="cell"><button type="button" class="pm-trou${s.has(d) ? ' fait' : ''}${d === a ? ' pm-auj' : ''}" data-pointer="${esc(h.id)}" data-jour="${d}" aria-pressed="${s.has(d)}" aria-label="${esc(h.titre)}, ${esc(quand(d))}"></button></span>`).join('')}
         </div>`; }).join('')}
       </div>` : '<p class="pm-vide">Aucune habitude pour l’instant. Ajoute la première : boire de l’eau, marcher, lire dix pages…</p>'}
@@ -182,7 +182,7 @@ export async function emploiDuTemps(zone, page, { toast }) {
         ${cs.length ? `<ul>${cs.map((c) => `<li class="pm-creneau${auj === i + 1 && c.debut <= maintenant && (c.fin || '24:00') > maintenant ? ' pm-maintenant' : ''}">
           <span class="pm-heure">${esc(c.debut)}${c.fin ? `<small>${esc(c.fin)}</small>` : ''}</span>
           <span class="pm-quoi"><b>${esc(c.titre)}</b>${c.lieu ? `<small>${esc(c.lieu)}</small>` : ''}</span>
-          <button type="button" class="pm-petit-btn" data-jeter="${esc(c.id)}" aria-label="Retirer « ${esc(c.titre)} », ${j}">Retirer</button></li>`).join('')}</ul>` : '<p class="pm-vide">Libre</p>'}
+          <button type="button" class="btn-lien" data-jeter="${esc(c.id)}" aria-label="Retirer « ${esc(c.titre)} », ${j}">Retirer</button></li>`).join('')}</ul>` : '<p class="pm-vide">Libre</p>'}
       </section>`; }).join('')}</div>
       <form class="pm-form" data-ajout>
         <label class="pm-large"><span>Quoi</span><input name="titre" required maxlength="100" autocomplete="off" placeholder="Cours, travail, sport…"></label>
@@ -234,7 +234,7 @@ export async function objectifs(zone, page, { toast }) {
         <ul class="pm-etapes">${et.map((x) => `<li><label><input type="checkbox" data-etape="${esc(o.id)}" value="${esc(x.id)}"${x.fait ? ' checked' : ''}><span>${esc(x.texte)}</span></label></li>`).join('')}</ul>
         <form class="pm-ajout pm-ajout-etape" data-etape-ajout="${esc(o.id)}"><label class="sr" for="pm-et-${esc(o.id)}">Nouvelle étape pour « ${esc(o.titre)} »</label>
           <input id="pm-et-${esc(o.id)}" name="t" placeholder="Une étape" autocomplete="off" maxlength="160" required><button class="btn-sobre">Ajouter</button></form>
-        <button type="button" class="pm-petit-btn" data-jeter="${esc(o.id)}">Retirer l’objectif</button>
+        <button type="button" class="btn-lien" data-jeter="${esc(o.id)}">Retirer l’objectif</button>
       </article>`; }).join('')}</div>
       <form class="pm-form pm-objet" data-ajout>
         <label class="pm-large"><span>Nouvel objectif</span><input name="titre" required maxlength="120" autocomplete="off" placeholder="Finir mon court-métrage…"></label>

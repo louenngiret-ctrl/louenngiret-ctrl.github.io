@@ -39,7 +39,7 @@ function tete(onglet, { fil = [], titre = 'Journal', sous = 'Ce que tu as vécu,
     <nav class="jr-fil" aria-label="Fil d’Ariane"><a href="#/accueil">Menu</a> › <a href="#/n/personnel">Personnel</a> › ${fil.length ? `<a href="#/journal">Journal</a>${fil.map(([n, l]) => ` › ${l ? `<a href="${esc(l)}">${esc(n)}</a>` : `<span>${esc(n)}</span>`}`).join('')}` : '<span>Journal</span>'}</nav>
     <h1 id="mm-titre">${esc(titre)}</h1>
     ${sous ? `<p class="jr-sous">${esc(sous)}</p>` : ''}
-    <nav class="jr-intercalaires" aria-label="Le Journal">${ONGLETS.map(([id, n, l]) => `<a href="${l}"${id === onglet ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}<a href="#/n/personnel/humeurs" class="jr-inter-hum">Humeurs</a></nav>
+    <nav class="intercalaires jr-intercalaires" aria-label="Le Journal">${ONGLETS.map(([id, n, l]) => `<a href="${l}"${id === onglet ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}<a href="#/n/personnel/humeurs" class="jr-inter-hum">Humeurs</a></nav>
   </header>`;
 }
 

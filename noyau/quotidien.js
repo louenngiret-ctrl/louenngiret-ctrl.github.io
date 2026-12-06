@@ -51,9 +51,9 @@ export async function humeurs(zone, page, { toast }) {
     const suivant = (() => { const d = new Date(a, m, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; })();
     zone.innerHTML = `<section class="pm-objet pm-nuancier" aria-labelledby="pm-t-hum">
       <h2 id="pm-t-hum">Mon mois en couleurs</h2>
-      <div class="pm-mois-nav"><button type="button" class="pm-petit-btn" data-mois="-1" aria-label="Mois d’avant">‹ avant</button>
+      <div class="pm-mois-nav"><button type="button" class="btn-lien" data-mois="-1" aria-label="Mois d’avant">‹ avant</button>
         <b>${esc(MOIS.format(premier))}</b>
-        <button type="button" class="pm-petit-btn" data-mois="1" aria-label="Mois d’après"${suivant > auj.slice(0, 7) ? ' disabled' : ''}>après ›</button></div>
+        <button type="button" class="btn-lien" data-mois="1" aria-label="Mois d’après"${suivant > auj.slice(0, 7) ? ' disabled' : ''}>après ›</button></div>
       <div class="pm-mois" role="group" aria-label="Les jours de ${esc(MOIS.format(premier))}">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((x) => `<span class="pm-jsem" aria-hidden="true">${x}</span>`).join('')}${cases.join('')}</div>
       ${compte.length ? `<p class="pm-bilan">${compte.map(([nom, c, k]) => `<span><i style="--c:${c}"></i>${esc(nom)} ${k}</span>`).join('')}</p>` : '<p class="pm-vide">Aucune couleur ce mois-ci pour l’instant.</p>'}
       <form class="pm-choix-humeur" data-humeur>
@@ -61,7 +61,7 @@ export async function humeurs(zone, page, { toast }) {
           <div class="pm-encres">${HUMEURS_LISTE.map(([id, nom, c]) => `<label style="--c:${c}"><input type="radio" name="humeur" value="${id}"${choisi?.humeur === id ? ' checked' : ''}><span>${esc(nom)}</span></label>`).join('')}</div>
         </fieldset>
         <label class="pm-mot"><span>Un mot (si tu veux)</span><input name="mot" maxlength="80" autocomplete="off" value="${esc(choisi?.texte || '')}"></label>
-        <div class="pm-actions"><button class="btn">${choisi ? 'Changer la couleur' : 'Garder cette couleur'}</button>${choisi ? `<button type="button" class="pm-petit-btn" data-effacer="${esc(choisi.id)}">Effacer ce jour</button>` : ''}</div>
+        <div class="pm-actions"><button class="btn">${choisi ? 'Changer la couleur' : 'Garder cette couleur'}</button>${choisi ? `<button type="button" class="btn-lien" data-effacer="${esc(choisi.id)}">Effacer ce jour</button>` : ''}</div>
       </form>
       <p class="pm-note">Touche un jour pour le colorier après coup. L’humeur d’aujourd’hui est la même que dans Mon cerveau.</p>
     </section>`;
@@ -102,7 +102,7 @@ export async function sante(zone, page, { toast }) {
       ${tr.length ? `<ul class="pm-liste">${tr.map((t) => { const pris = (t.faits || []).includes(auj); return `<li class="pm-traitement">
         <label><input type="checkbox" data-pris="${esc(t.id)}"${pris ? ' checked' : ''}><span><b>${esc(t.titre)}</b>${t.detail ? `<small>${esc(t.detail)}</small>` : ''}</span></label>
         <span class="pm-pris">${pris ? 'pris aujourd’hui' : ''}</span>
-        <button type="button" class="pm-petit-btn" data-jeter="${esc(t.id)}">Arrêter</button></li>`; }).join('')}</ul>` : '<p class="pm-vide">Aucun traitement noté.</p>'}
+        <button type="button" class="btn-lien" data-jeter="${esc(t.id)}">Arrêter</button></li>`; }).join('')}</ul>` : '<p class="pm-vide">Aucun traitement noté.</p>'}
       <form class="pm-form" data-traitement>
         <label><span>Traitement</span><input name="titre" required maxlength="80" autocomplete="off"></label>
         <label><span>Dose</span><input name="detail" maxlength="80" autocomplete="off" placeholder="1 le matin"></label>
@@ -117,7 +117,7 @@ export async function sante(zone, page, { toast }) {
       </form>
       ${notes.length ? `<ul class="pm-liste pm-notes-sante">${notes.slice(0, 60).map((n) => `<li>
         <span class="pm-quoi"><small class="pm-ligne-sorte"><span class="pm-sorte pm-sorte-${esc(n.sorte)}">${esc(nomSorte(n.sorte))}</span>${esc(quand(n.date))}</small><b>${esc(n.texte)}</b></span>
-        <button type="button" class="pm-petit-btn" data-jeter="${esc(n.id)}">Effacer</button></li>`).join('')}</ul>` : '<p class="pm-vide">Rien de noté pour l’instant.</p>'}
+        <button type="button" class="btn-lien" data-jeter="${esc(n.id)}">Effacer</button></li>`).join('')}</ul>` : '<p class="pm-vide">Rien de noté pour l’instant.</p>'}
       <p class="pm-note"><a href="${esc(lienOutil('organisation/rendez-vous'))}">Noter un rendez-vous médical</a> dans ton carnet de rendez-vous.</p>
     </section>`;
   };
@@ -149,7 +149,7 @@ export async function routine(zone, page, { toast }) {
     zone.innerHTML = `<div class="pm-routine">${MOMENTS.map(([m, nom], i) => { const et = l.filter((x) => x.moment === m), f = et.filter((x) => (x.faits || []).includes(auj)).length; return `<section class="pm-objet pm-etiquette-routine pm-${m}" aria-labelledby="pm-t-${m}" style="--r:${i ? 0.7 : -0.6}deg">
       <h2 id="pm-t-${m}">${nom}</h2>
       ${et.length ? `<p class="pm-tampon">${f === et.length ? 'fait' : `${f} sur ${et.length}`}</p>
-      <ul class="pm-etapes">${et.map((x) => `<li><label><input type="checkbox" data-faire="${esc(x.id)}"${(x.faits || []).includes(auj) ? ' checked' : ''}><span>${esc(x.titre)}</span></label><button type="button" class="pm-petit-btn" data-jeter="${esc(x.id)}" aria-label="Retirer « ${esc(x.titre)} »">Retirer</button></li>`).join('')}</ul>` : `<p class="pm-vide">${m === 'matin' ? 'Un verre d’eau, ouvrir la fenêtre…' : 'Préparer ses affaires, lire un peu…'}</p>`}
+      <ul class="pm-etapes">${et.map((x) => `<li><label><input type="checkbox" data-faire="${esc(x.id)}"${(x.faits || []).includes(auj) ? ' checked' : ''}><span>${esc(x.titre)}</span></label><button type="button" class="btn-lien" data-jeter="${esc(x.id)}" aria-label="Retirer « ${esc(x.titre)} »">Retirer</button></li>`).join('')}</ul>` : `<p class="pm-vide">${m === 'matin' ? 'Un verre d’eau, ouvrir la fenêtre…' : 'Préparer ses affaires, lire un peu…'}</p>`}
       <form class="pm-ajout" data-ajout="${m}"><label class="sr" for="pm-r-${m}">Nouvelle étape, ${nom.toLowerCase()}</label>
         <input id="pm-r-${m}" name="t" placeholder="Une étape" autocomplete="off" maxlength="80" required><button class="btn-sobre">Ajouter</button></form>
     </section>`; }).join('')}</div>

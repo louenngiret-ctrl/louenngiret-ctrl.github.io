@@ -65,7 +65,7 @@ export async function rendreFoyer(zone, { toast }) {
       <img src="${IMG('time')}" alt="" aria-hidden="true">
       <h3 id="ps-defi-mini-t" class="ps-carton">Défi de la semaine</h3>
       <p>${esc(defi.texte)}</p>
-      <a class="pm-petit-btn" href="#/passions/bucket">Le relever</a>
+      <a class="btn-lien" href="#/passions/bucket">Le relever</a>
     </article>
     <article class="ps-soiree" aria-labelledby="ps-soiree-t">
       <span class="ps-soiree-ticket" aria-hidden="true"><img src="${IMG('movie-night')}" alt=""></span>
@@ -93,7 +93,7 @@ export async function rendreFoyer(zone, { toast }) {
       const ecran = $('[data-ecran]', zone), tele = $('.ps-tele', zone);
       tele.classList.remove('ps-allume'); void tele.offsetWidth; tele.classList.add('ps-allume');
       ecran.textContent = p.quoi;
-      $('[data-tele-res]', zone).innerHTML = `<p class="ps-vhs"><small>${esc(p.quoi)}</small><b>${esc(p.titre)}</b></p>${p.lien ? `<a class="pm-petit-btn" href="${p.lien}">Ouvrir</a>` : ''}${pioche.length ? '' : '<p class="ps-petit">Tes listes sont encore vides : voilà une idée de la maison.</p>'}`;
+      $('[data-tele-res]', zone).innerHTML = `<p class="ps-vhs"><small>${esc(p.quoi)}</small><b>${esc(p.titre)}</b></p>${p.lien ? `<a class="btn-lien" href="${p.lien}">Ouvrir</a>` : ''}${pioche.length ? '' : '<p class="ps-petit">Tes listes sont encore vides : voilà une idée de la maison.</p>'}`;
       return;
     }
     if (t.closest('[data-tourner]')) {
@@ -201,14 +201,14 @@ async function souvenirs(zone, { toast }) {
           <label class="btn-sobre ps-import-btn"><input type="file" accept="image/*" name="image" hidden><span>Photo du ticket (si tu veux)</span></label>
           <button class="btn">Ranger dans la boîte</button>
         </form>
-        ${l.length ? `<div class="ps-filtres"><div role="group" aria-label="Montrer"><button type="button" data-filtre="tout" aria-pressed="${filtre === 'tout'}">tout</button>${SORTES_SOUVENIR.filter(([i]) => l.some((x) => x.sorte === i)).map(([i, n]) => `<button type="button" data-filtre="${i}" aria-pressed="${filtre === i}">${esc(n)}</button>`).join('')}</div></div>` : ''}
+        ${l.length ? `<div class="ps-filtres"><div class="puces" role="group" aria-label="Montrer"><button type="button" data-filtre="tout" aria-pressed="${filtre === 'tout'}">tout</button>${SORTES_SOUVENIR.filter(([i]) => l.some((x) => x.sorte === i)).map(([i, n]) => `<button type="button" data-filtre="${i}" aria-pressed="${filtre === i}">${esc(n)}</button>`).join('')}</div></div>` : ''}
         ${vus.length ? `<ul class="ps-tickets">${vus.map((x, i) => { let u = ''; if (x.image instanceof Blob) { u = URL.createObjectURL(x.image); urls.push(u); } return `<li class="ps-ticket ps-t-${esc(x.sorte)}" style="--r:${[-2, 1.4, -0.8, 1.8, -1.2, 0.6][i % 6]}deg">
           ${u ? `<img src="${u}" alt="Photo : ${esc(x.titre)}">` : ''}
           <div class="ps-ticket-texte"><small>${esc((SORTES_SOUVENIR.find((s) => s[0] === x.sorte) || SORTES_SOUVENIR[5])[1])}</small><b>${esc(x.titre)}</b>
             <span>${[x.date ? COURT.format(dateDe(x.date)) : '', x.lieu, x.avec ? `avec ${x.avec}` : ''].filter(Boolean).map(esc).join(' · ')}</span>
             ${x.note ? `<p>${esc(x.note)}</p>` : ''}</div>
           <span class="ps-talon" aria-hidden="true">N° ${String(1000 + (i * 37) % 9000).padStart(4, '0')}</span>
-          <button type="button" class="pm-petit-btn ps-ticket-jeter" data-jeter="${esc(x.id)}">Retirer</button></li>`; }).join('')}</ul>`
+          <button type="button" class="btn-lien ps-ticket-jeter" data-jeter="${esc(x.id)}">Retirer</button></li>`; }).join('')}</ul>`
           : '<p class="ps-vide">La boîte est vide. Garde ici tes tickets de cinéma, billets de spectacle et entrées de musée.</p>'}
       </section>
     </div>`;
@@ -238,14 +238,14 @@ async function mur(zone, { toast }) {
       return `<li class="ps-cadre ps-cadre-${i % 4}" style="--h:${h};--r:${[-1.5, 1, -0.6, 1.6, -1, 0.4][i % 6]}deg">
         <a href="${lienFiche(e)}">${u ? `<img src="${u}" alt="">` : `<span class="ps-couv-titre">${esc(e.titre)}</span>`}</a>
         <span class="ps-cartel"><b>${esc(e.titre)}</b><small>${[SORTES[e.sorte], e.auteur, e.annee].filter(Boolean).map(esc).join(' · ')}</small></span>
-        <button type="button" class="pm-petit-btn" data-decrocher="${esc(e.id)}">Décrocher</button></li>`; };
+        <button type="button" class="btn-lien" data-decrocher="${esc(e.id)}">Décrocher</button></li>`; };
     zone.innerHTML = `<div class="ps-salle ps-mur">
       <div class="ps-decor-salle" aria-hidden="true">${['etoile-hollywood', 'affiche-festival', 'affiche-cinema-rouge', 'affiche-retro', 'spirale-pellicule', 'mur-dvd', 'billet-ponyo', 'billet-chihiro', 'billet-hurlant'].map((x, i) => `<img class="ps-d ps-d${i}" src="${IMG(x)}" alt="" loading="lazy">`).join('')}</div>
       <section class="ps-galerie" aria-labelledby="ps-mur-t">
         <h2 id="ps-mur-t" class="ps-h">Mes œuvres préférées <small>${pluriel(favs.length, 'cadre')}</small></h2>
         ${favs.length ? `<ul class="ps-cadres">${favs.map(cadre).join('')}</ul>` : '<p class="ps-vide">Le mur attend ses cadres. Dans une fiche, coche « Sur mon mur des préférés », ou accroche une de tes œuvres les mieux notées juste en dessous.</p>'}
       </section>
-      ${idees.length ? `<section class="ps-a-accrocher" aria-labelledby="ps-acc-t"><h2 id="ps-acc-t" class="ps-h">À accrocher ?</h2><ul>${idees.map((e) => `<li><span><b>${esc(e.titre)}</b> <small>${esc(SORTES[e.sorte] || '')}, ${String(e.note).replace('.', ',')} sur 5</small></span><button type="button" class="pm-petit-btn" data-accrocher="${esc(e.id)}">Accrocher</button></li>`).join('')}</ul></section>` : ''}
+      ${idees.length ? `<section class="ps-a-accrocher" aria-labelledby="ps-acc-t"><h2 id="ps-acc-t" class="ps-h">À accrocher ?</h2><ul>${idees.map((e) => `<li><span><b>${esc(e.titre)}</b> <small>${esc(SORTES[e.sorte] || '')}, ${String(e.note).replace('.', ',')} sur 5</small></span><button type="button" class="btn-lien" data-accrocher="${esc(e.id)}">Accrocher</button></li>`).join('')}</ul></section>` : ''}
     </div>`;
   };
   zone.addEventListener('click', async (e) => {
