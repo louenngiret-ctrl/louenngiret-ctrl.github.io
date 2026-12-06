@@ -84,7 +84,7 @@ export async function rendreAgenda(vue, { pied, toast }, chemin = '') {
       .sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || ''))).slice(0, 8);
     const ligne = (e, avecDate) => `<li style="--t:${TEINTES[e.src] || '#5d4a3b'}"><a href="${esc(e.lien || '#/agenda')}"><small>${avecDate ? `${esc(COURT.format(dateDe(e.date)))}${e.heure ? `, ${esc(e.heure)}` : ''} · ` : e.heure ? `${esc(e.heure)} · ` : ''}${esc(e.quoi)}</small><span>${esc(coupe(e.titre))}</span></a></li>`;
     $('[data-ag-corps]', vue).innerHTML = `
-      <div class="ag-filtres" role="group" aria-label="Ce que montre le calendrier">${srcs.map((s) => `<button type="button" class="ag-filtre" data-filtre="${esc(s.id)}" aria-pressed="${allume(s.id)}" style="--t:${TEINTES[s.id] || '#5d4a3b'}"><i aria-hidden="true"></i>${esc(s.nom)}<small>${s.evts.length}</small></button>`).join('')}</div>
+      <div class="puces ag-filtres" role="group" aria-label="Ce que montre le calendrier">${srcs.map((s) => `<button type="button" class="ag-filtre" data-filtre="${esc(s.id)}" aria-pressed="${allume(s.id)}" style="--t:${TEINTES[s.id] || '#5d4a3b'}"><i aria-hidden="true"></i>${esc(s.nom)}<small>${s.evts.length}</small></button>`).join('')}</div>
       ${seul ? `<p class="ag-seul">Seulement ${esc(srcs.find((s) => s.id === seul)?.nom || seul)}. <a href="#/agenda/${mois}">Tout montrer</a></p>` : ''}
       <div class="ag-feuille">
         <header class="ag-tete">

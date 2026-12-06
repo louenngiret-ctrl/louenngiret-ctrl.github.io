@@ -5,12 +5,11 @@
             la page du jour à côté sur grand écran, dessous au téléphone.
 */
 .ag { box-sizing: border-box; width: calc(100% - 2 * max(3vw, 12px)); max-width: 980px; margin: 0 auto; display: grid; gap: 14px; padding-bottom: 24px; }
-.ag-filtres { display: flex; flex-wrap: wrap; gap: 8px; }
-.ag-filtre { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--t); border-radius: 999px; background: var(--papier); color: var(--encre); font: 15px var(--f-etiquette); cursor: pointer; }
+.ag-filtres { --puce-ecart: 8px; --puce-taille: 15px; --puce-fond: var(--papier); --puce-actif: var(--papier); --puce-actif-encre: var(--encre); } /* puces : composants.css */
+.ag-filtre { --puce-bord: var(--t); --puce-actif-bord: var(--t); gap: 8px; }
 .ag-filtre i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--t); }
 .ag-filtre[aria-pressed="true"] i { background: var(--t); }
 .ag-filtre[aria-pressed="false"] { opacity: .62; border-style: dashed; }
-.ag-filtre small { font-size: 13px; opacity: .7; }
 .ag-seul { margin: -4px 0 0; font-size: 14px; }
 .ag-feuille, .ag-jour, .ag-bientot { color-scheme: light; background: #fbf7ee; color: #2a1d12; border-radius: 3px; box-shadow: 0 2px 0 rgba(0,0,0,.1), 0 16px 26px -14px rgba(40,20,5,.55); }
 .ag-feuille { padding: 12px 12px 14px; background-image: linear-gradient(90deg, transparent 6px, rgba(163,39,28,.35) 6px 7.5px, transparent 7.5px); }
@@ -48,4 +47,4 @@
   .ag-feuille { grid-row: span 2; padding: 16px 18px 18px; }
   .ag-c { min-height: 70px; font-size: 18px; }
 }
-[data-amb="nuit"] .ag-filtre { background: #2c2420; color: #f3e9d6; }
+[data-amb="nuit"] .ag-filtres { --puce-fond: #2c2420; --puce-actif: #2c2420; --puce-encre: #f3e9d6; --puce-actif-encre: #f3e9d6; }

@@ -1,7 +1,18 @@
 {
-  "version": "1.18.0",
-  "date": "2026-12-05",
+  "version": "1.19.0",
+  "date": "2026-12-06",
   "historique": [
+    {
+      "version": "1.19.0",
+      "date": "2026-12-06",
+      "titre": "Les mêmes boutons partout",
+      "notes": [
+        "Boutons, onglets en papier, filtres et champs sont maintenant les mêmes dans toute l’appli : chaque espace garde ses couleurs, mais ils se comportent pareil.",
+        "Dans l’Administration, un nouvel intercalaire Composants montre chacun d’eux, pour que les prochaines pages les reprennent telles quelles.",
+        "Les filtres de Passions, des listes et de l’Économie passent à 44 px de haut : plus faciles à toucher au téléphone.",
+        "Les petits boutons pour jeter (Économie, Administration) s’écrivent en rouge, comme ailleurs."
+      ]
+    },
     {
       "version": "1.18.0",
       "date": "2026-12-06",

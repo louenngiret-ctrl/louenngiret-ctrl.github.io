@@ -1,6 +1,6 @@
 // Service worker du Grenier : hors connexion + mises à jour.
 // À CHAQUE NOUVELLE VERSION : changer VERSION ici ET dans version.json.
-const VERSION = '1.18.0';
+const VERSION = '1.19.0';
 const CACHE = `grenier-${VERSION}`;
 // Gros fichiers (Carnet, Suite BTS, moteur et modèles d'essayage) : dans un cache à part,
 // gardé d'une version à l'autre. Changer LOURDS seulement quand Carnet ou la Suite changent.
@@ -710,6 +710,8 @@ const COQUILLE = [
   './index.html',
   './manifest.webmanifest',
   './noyau/style.css',
+  './noyau/composants.css',
+  './noyau/composants.js',
   './noyau/app.js',
   './noyau/store.js',
   './noyau/malles.js',

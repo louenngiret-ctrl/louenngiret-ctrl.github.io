@@ -72,8 +72,8 @@ async function salon(zone, { toast }) {
           </form>
           ${(p.seances || []).length ? `<details class="ps-seances"><summary>${pluriel(p.seances.length, 'séance')}</summary><ul>${p.seances.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 20).map((s) => `<li><b>${esc(COURT.format(dateDe(s.date)))}</b> ${esc(s.minutes)} min${s.quoi ? `, ${esc(s.quoi)}` : ''}</li>`).join('')}</ul></details>` : ''}
           <footer class="ps-table-pied">
-            ${form ? `<a class="pm-petit-btn" href="${lienOutil('apprentissage/formations', '#/accueil')}">Dans Formations : ${esc({ 'a-suivre': 'à suivre', 'en-cours': 'en cours', finie: 'finie' }[form.etat] || form.etat)}</a>` : `<button type="button" class="pm-petit-btn" data-formation="${esc(p.id)}">Suivre dans Apprentissage</button>`}
-            <button type="button" class="pm-petit-btn" data-jeter-p="${esc(p.id)}">Retirer la discipline</button>
+            ${form ? `<a class="btn-lien" href="${lienOutil('apprentissage/formations', '#/accueil')}">Dans Formations : ${esc({ 'a-suivre': 'à suivre', 'en-cours': 'en cours', finie: 'finie' }[form.etat] || form.etat)}</a>` : `<button type="button" class="btn-lien" data-formation="${esc(p.id)}">Suivre dans Apprentissage</button>`}
+            <button type="button" class="btn-lien" data-jeter-p="${esc(p.id)}">Retirer la discipline</button>
           </footer>
         </article>`; }).join('')}
         <article class="ps-table ps-table-nouvelle">
@@ -83,7 +83,7 @@ async function salon(zone, { toast }) {
           <span class="ps-feuilles-table" aria-hidden="true">${FEUILLAGE}</span>
         </article>
       </div>
-      ${formations.length ? `<section class="ps-formations" aria-labelledby="ps-form-t"><h2 id="ps-form-t" class="ps-h">Depuis Apprentissage</h2><ul>${formations.map((f) => `<li><b>${esc(f.titre)}</b><small>${esc(f.organisme || '')}${f.organisme ? ', ' : ''}${esc({ 'a-suivre': 'à suivre', 'en-cours': 'en cours', finie: 'finie' }[f.etat] || f.etat)}</small></li>`).join('')}</ul><a class="pm-petit-btn" href="${lienOutil('apprentissage/formations', '#/accueil')}">Ouvrir Formations</a></section>` : ''}
+      ${formations.length ? `<section class="ps-formations" aria-labelledby="ps-form-t"><h2 id="ps-form-t" class="ps-h">Depuis Apprentissage</h2><ul>${formations.map((f) => `<li><b>${esc(f.titre)}</b><small>${esc(f.organisme || '')}${f.organisme ? ', ' : ''}${esc({ 'a-suivre': 'à suivre', 'en-cours': 'en cours', finie: 'finie' }[f.etat] || f.etat)}</small></li>`).join('')}</ul><a class="btn-lien" href="${lienOutil('apprentissage/formations', '#/accueil')}">Ouvrir Formations</a></section>` : ''}
     </div>`;
   };
   const maj = async (pid, fn) => { const p = await lireUn(pid); if (!p) return null; const m = structuredClone(p.modules || []); const r = fn(m, p); await modifier(pid, { modules: m, ...(r || {}) }); return p; };
@@ -143,7 +143,7 @@ async function bucket(zone, { toast }) {
           <label><span class="sr">Durée</span><select name="duree">${DUREES.map(([i, n]) => `<option value="${i}">${esc(n)}</option>`).join('')}</select></label>
           <button class="btn">Ajouter</button>
         </form>
-        <div class="ps-filtres"><div role="group" aria-label="Montrer">${[['tout', 'Tout', l.length], ...ETATS_BUCKET.map(([i, n]) => [i, n, l.filter((b) => b.etat === i).length])].filter((x, i) => !i || x[2]).map(([i, n, k]) => `<button type="button" data-filtre="${i}" aria-pressed="${filtre === i}">${esc(n)} <small>${k}</small></button>`).join('')}</div></div>
+        <div class="ps-filtres"><div class="puces" role="group" aria-label="Montrer">${[['tout', 'Tout', l.length], ...ETATS_BUCKET.map(([i, n]) => [i, n, l.filter((b) => b.etat === i).length])].filter((x, i) => !i || x[2]).map(([i, n, k]) => `<button type="button" data-filtre="${i}" aria-pressed="${filtre === i}">${esc(n)} <small>${k}</small></button>`).join('')}</div></div>
         ${vus.length ? `<ul class="ps-polaroids">${vus.map((b, i) => {
           const p = progres(b), t = etats.get(b.id), toutCoche = t.total && t.faites === t.total && (b.etapes || []).every((x) => x.fait) && b.etat !== 'fait';
           let u = ''; if (b.image instanceof Blob) { u = URL.createObjectURL(b.image); urls.push(u); }
@@ -153,15 +153,15 @@ async function bucket(zone, { toast }) {
             <h3>${esc(b.titre)}</h3>
             <p class="ps-meta">${esc((DIFFICULTES.find((x) => x[0] === b.difficulte) || DIFFICULTES[0])[1])} · ${esc((DUREES.find((x) => x[0] === b.duree) || DUREES[0])[1])}${b.date ? ` · prévu le ${esc(COURT.format(dateDe(b.date)))}` : ''}${b.fait ? ` · réalisé le ${esc(COURT.format(dateDe(b.fait)))}` : ''}</p>
             ${p.tot ? `<span class="ps-jauge" role="progressbar" aria-valuemin="0" aria-valuemax="${p.tot}" aria-valuenow="${p.ok}" aria-label="Avancement"><span style="width:${p.pc}%"></span></span><small class="ps-petit">${p.ok} sur ${p.tot} (étapes et tâches)${t.absentes ? `, ${pluriel(t.absentes, 'tâche effacée', 'tâches effacées')} de la To do list` : ''}</small>` : ''}
-            ${(b.etapes || []).length ? `<ul class="ps-etapes">${b.etapes.map((x) => `<li><label><input type="checkbox" data-etape="${esc(b.id)}|${esc(x.id)}"${x.fait ? ' checked' : ''}><span>${esc(x.texte)}</span></label>${x.tache ? '<small>dans la To do list</small>' : `<button type="button" class="pm-petit-btn" data-etape-todo="${esc(b.id)}|${esc(x.id)}">en tâche</button>`}</li>`).join('')}</ul>` : ''}
+            ${(b.etapes || []).length ? `<ul class="ps-etapes">${b.etapes.map((x) => `<li><label><input type="checkbox" data-etape="${esc(b.id)}|${esc(x.id)}"${x.fait ? ' checked' : ''}><span>${esc(x.texte)}</span></label>${x.tache ? '<small>dans la To do list</small>' : `<button type="button" class="btn-lien" data-etape-todo="${esc(b.id)}|${esc(x.id)}">en tâche</button>`}</li>`).join('')}</ul>` : ''}
             <form class="ps-mini" data-ajout-etape="${esc(b.id)}"><label class="sr" for="e-${esc(b.id)}">Une étape</label><input id="e-${esc(b.id)}" name="t" maxlength="160" placeholder="Une étape" required><button class="btn-sobre">Ajouter</button></form>
             ${toutCoche ? `<p class="ps-bravo">Tout est coché dans ta To do list. <button type="button" class="btn" data-fait="${esc(b.id)}">C’est réalisé !</button></p>` : ''}
             <div class="ps-actions">
               <label><span class="sr">État</span><select data-etat="${esc(b.id)}">${ETATS_BUCKET.map(([i, n]) => `<option value="${i}"${b.etat === i ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
-              <button type="button" class="pm-petit-btn" data-todo="${esc(b.id)}">${(b.taches || []).length ? 'Encore une tâche' : 'En faire une tâche'}</button>
+              <button type="button" class="btn-lien" data-todo="${esc(b.id)}">${(b.taches || []).length ? 'Encore une tâche' : 'En faire une tâche'}</button>
               <label class="ps-planning"><span>Au planning</span><input type="date" data-planning="${esc(b.id)}" value="${esc(b.date || '')}"></label>
-              ${b.etat === 'fait' ? `<label class="pm-petit-btn ps-photo-btn"><input type="file" accept="image/*" data-photo="${esc(b.id)}" hidden><span>${u ? 'Changer la photo' : 'Une photo du résultat'}</span></label>` : `<button type="button" class="pm-petit-btn" data-fait="${esc(b.id)}">Réalisé</button>`}
-              <button type="button" class="pm-petit-btn" data-jeter="${esc(b.id)}">Retirer</button>
+              ${b.etat === 'fait' ? `<label class="btn-lien ps-photo-btn"><input type="file" accept="image/*" data-photo="${esc(b.id)}" hidden><span>${u ? 'Changer la photo' : 'Une photo du résultat'}</span></label>` : `<button type="button" class="btn-lien" data-fait="${esc(b.id)}">Réalisé</button>`}
+              <button type="button" class="btn-lien" data-jeter="${esc(b.id)}">Retirer</button>
             </div>
           </li>`; }).join('')}</ul>` : `<p class="ps-vide">${l.length ? 'Rien dans cet état.' : 'Ta bucket list est vide. Une première envie folle ?'}</p>`}
       </section>
@@ -221,19 +221,19 @@ async function wishlist(zone, { toast }) {
           <label class="ps-large"><span class="sr">Lien</span><input name="lien" type="url" maxlength="400" placeholder="Lien (si tu veux)"></label>
           <button class="btn">Ajouter</button>
         </form>
-        <div class="ps-filtres"><div role="group" aria-label="Mes listes"><button type="button" data-liste="" aria-pressed="${!liste}">toutes</button>${listes.map((x) => `<button type="button" data-liste="${esc(x)}" aria-pressed="${liste === x}">${esc(x)} <small>${tout.filter((e) => e.liste === x && !e.obtenu).length}</small></button>`).join('')}</div>
-          <div role="group" aria-label="Montrer"><button type="button" data-obtenus="0" aria-pressed="${!voirObtenus}">à avoir</button><button type="button" data-obtenus="1" aria-pressed="${voirObtenus}">déjà à moi <small>${tout.filter((e) => e.obtenu).length}</small></button></div></div>
+        <div class="ps-filtres"><div class="puces" role="group" aria-label="Mes listes"><button type="button" data-liste="" aria-pressed="${!liste}">toutes</button>${listes.map((x) => `<button type="button" data-liste="${esc(x)}" aria-pressed="${liste === x}">${esc(x)} <small>${tout.filter((e) => e.liste === x && !e.obtenu).length}</small></button>`).join('')}</div>
+          <div class="puces" role="group" aria-label="Montrer"><button type="button" data-obtenus="0" aria-pressed="${!voirObtenus}">à avoir</button><button type="button" data-obtenus="1" aria-pressed="${voirObtenus}">déjà à moi <small>${tout.filter((e) => e.obtenu).length}</small></button></div></div>
         ${vus.length ? `<ul class="ps-etiquettes">${vus.map((e, i) => `<li class="ps-etiquette ps-p-${esc(e.priorite)}" style="--r:${[-1.5, 1, -0.5, 1.3, -1, 0.6][i % 6]}deg">
           <span class="ps-oeillet" aria-hidden="true"></span>
           <h3>${esc(e.titre)}</h3>
           <p class="ps-meta">${esc((CATEGORIES_ENVIE.find((x) => x[0] === e.categorie) || CATEGORIES_ENVIE[0])[1])}${e.liste ? ` · ${esc(e.liste)}` : ''}${e.prix ? ` · <b>${esc(e.prix)} €</b>` : ''}</p>
           <span class="ps-tampon">${esc((PRIORITES.find((x) => x[0] === e.priorite) || PRIORITES[1])[1])}</span>
-          ${sur(e.lien) ? `<a class="pm-petit-btn" href="${esc(sur(e.lien))}" target="_blank" rel="noopener">voir</a>` : ''}
+          ${sur(e.lien) ? `<a class="btn-lien" href="${esc(sur(e.lien))}" target="_blank" rel="noopener">voir</a>` : ''}
           <div class="ps-actions">
-            <button type="button" class="pm-petit-btn" data-obtenu="${esc(e.id)}">${e.obtenu ? 'Remettre en envie' : 'Je l’ai !'}</button>
-            ${e.tache ? '<small class="ps-petit">dans la To do list</small>' : `<button type="button" class="pm-petit-btn" data-todo="${esc(e.id)}">To do list</button>`}
-            ${e.carnet ? `<small class="ps-petit">dans ${esc(e.carnet)}</small>` : (achats.length || courses.length) ? `<label class="ps-vers-carnet"><span class="sr">Envoyer vers Achats et courses</span><select data-carnet="${esc(e.id)}"><option value="">vers Achats et courses…</option>${achats.length ? `<optgroup label="Achats">${achats.map((c) => `<option value="achat|${esc(c.id)}|${esc(c.nom)}">${esc(c.nom)}</option>`).join('')}</optgroup>` : ''}${courses.length ? `<optgroup label="Liste de courses">${courses.map((c) => `<option value="course|${esc(c.id)}|${esc(c.nom)}">${esc(c.nom)}</option>`).join('')}</optgroup>` : ''}</select></label>` : '<a class="pm-petit-btn" href="malles/carnet/index.html#/home" title="Ouvre Achats et courses une fois pour pouvoir y envoyer tes envies">Achats et courses</a>'}
-            <button type="button" class="pm-petit-btn" data-jeter="${esc(e.id)}">Retirer</button>
+            <button type="button" class="btn-lien" data-obtenu="${esc(e.id)}">${e.obtenu ? 'Remettre en envie' : 'Je l’ai !'}</button>
+            ${e.tache ? '<small class="ps-petit">dans la To do list</small>' : `<button type="button" class="btn-lien" data-todo="${esc(e.id)}">To do list</button>`}
+            ${e.carnet ? `<small class="ps-petit">dans ${esc(e.carnet)}</small>` : (achats.length || courses.length) ? `<label class="ps-vers-carnet"><span class="sr">Envoyer vers Achats et courses</span><select data-carnet="${esc(e.id)}"><option value="">vers Achats et courses…</option>${achats.length ? `<optgroup label="Achats">${achats.map((c) => `<option value="achat|${esc(c.id)}|${esc(c.nom)}">${esc(c.nom)}</option>`).join('')}</optgroup>` : ''}${courses.length ? `<optgroup label="Liste de courses">${courses.map((c) => `<option value="course|${esc(c.id)}|${esc(c.nom)}">${esc(c.nom)}</option>`).join('')}</optgroup>` : ''}</select></label>` : '<a class="btn-lien" href="malles/carnet/index.html#/home" title="Ouvre Achats et courses une fois pour pouvoir y envoyer tes envies">Achats et courses</a>'}
+            <button type="button" class="btn-lien" data-jeter="${esc(e.id)}">Retirer</button>
           </div></li>`).join('')}</ul>` : `<p class="ps-vide">${tout.length ? 'Rien ici.' : 'Ta vitrine est vide. Une envie à garder ?'}</p>`}
       </section>
     </div>`;

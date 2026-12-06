@@ -99,19 +99,7 @@ body:has(.capture-btn:not([hidden])) main { padding-bottom: calc(96px + env(safe
 .petit { font-size: 14px; color: var(--encre-douce); }
 main { outline: none; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 
-/* ---------- Boutons ---------- */
-.btn, .btn-sobre {
-  min-height: 46px; padding: 10px 18px; border-radius: 10px; cursor: pointer;
-  font-family: var(--f-etiquette); font-size: 16px;
-}
-.btn { background: var(--encre); color: var(--papier); border: 0; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
-.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
-.btn, .btn-sobre { transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .15s ease-out; }
-.btn-sobre:active { transform: translateY(1px) scale(.98); }
-@media (hover: hover) { .btn:hover { box-shadow: 0 4px 0 rgba(0,0,0,.25), 0 8px 14px -8px rgba(0,0,0,.5); } }
-.btn-sobre { background: transparent; color: var(--encre); border: 1.5px dashed var(--encre-douce); }
-.btn-sobre:hover { background: rgba(255,250,240,.25); }
-[data-amb="nuit"] .btn-sobre:hover { background: rgba(255,250,240,.06); }
+/* ---------- Boutons, intercalaires, puces, champs : noyau/composants.css ---------- */
 
 /* ---------- Accueil : la scène ---------- */
 .haut { position: relative; height: clamp(260px, 44vw, 400px); overflow: hidden; background: var(--fond-scene); }

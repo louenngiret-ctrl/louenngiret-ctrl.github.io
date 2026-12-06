@@ -13,6 +13,7 @@
 | 1.2.0 | 26/11/2026 | Pages en blocs : texte, titres, listes, cases à cocher, citations, images, séparateurs, liens vers une page ; les notes deviennent des blocs. |
 | 1.1.0 | 26/11/2026 | Dossiers épinglés (fichiers de l’appareil dans My memories), échange entre appareils par fusion d’archive, sans serveur. |
 | 1.0.0 | 26/11/2026 | Arborescence administrable, fichiers dans les pages, apps intégrables isolées, sauvegarde complète, points de restauration, corbeille, documentation d'architecture. |
+| 1.19.0 | 06/12/2026 | Composants communs (D29) : `noyau/composants.css` (boutons, intercalaires, puces, champs, réglés par jetons) et `noyau/composants.js` (gabarits) ; Économie, Journal, Administration, Ressources, listes, Passions et Calendrier passés dessus ; catalogue vivant `#/admin/composants` ; guide `docs/COMPOSANTS.md`. |
 | 1.18.0 | 06/12/2026 | Lot F de l'audit, cohérence visuelle : textes à 13 px minimum, jetons communs (`--f-titre`, `--f-etiquette`, `--f-main`, `--texte-min`, `--cible`, `--rayon`), styles des grands espaces chargés en entrant (`styles` du registre, `feuille()` de commun.js). |
 | 1.17.0 | 05/12/2026 | Lot G de l'audit, fluidité : retour à la bonne position (numéro d'étape dans `history.state`, positions en `sessionStorage`), fondu bref entre les écrans, Quoi de neuf replié après trois versions, onglets de l'Économie sans étape d'historique. |
 | 1.16.1 | 05/12/2026 | Armoire, Achats et courses, Loge : retour à leur allure d'avant (menus à étiquettes), sans rien de Carnet, dans l'appli. |

@@ -31,14 +31,10 @@
 @media (min-width: 760px) { .eco-billet { padding: 22px 170px 24px 64px; } .eco-pilastre.g { display: block; } .eco-pilastre.d { right: 140px; display: none; } .eco-medaillon { width: 130px; height: 130px; margin-top: -65px; right: 30px; } .eco-numero { display: block; left: 64px; } }
 
 /* ---------- Les intercalaires ---------- */
-.eco-onglets { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 14px -14px 0; padding: 8px 14px 0; scroll-snap-type: x proximity; }
-.eco-onglets::-webkit-scrollbar { display: none; }
-.eco-onglet { flex: 0 0 auto; display: flex; align-items: center; min-height: 44px; padding: 6px 14px 10px; border-radius: 8px 8px 0 0; text-decoration: none; font-size: 15px; scroll-snap-align: start;
-  background: color-mix(in srgb, var(--papier) 70%, var(--fond)); color: var(--encre); box-shadow: inset 0 -6px 6px -6px rgba(0, 0, 0, .25); transform: translateY(4px); }
-.eco-onglet:nth-child(3n+1) { background: color-mix(in srgb, #8a9a72 45%, var(--papier)); }
-.eco-onglet:nth-child(3n+2) { background: color-mix(in srgb, #d8b2a6 45%, var(--papier)); }
-.eco-onglet:nth-child(3n) { background: color-mix(in srgb, #c9ab62 45%, var(--papier)); }
-.eco-onglet.actif { background: var(--papier); transform: none; box-shadow: 0 -2px 4px rgba(0, 0, 0, .12); font-weight: 700; }
+/* Intercalaires : composant commun (composants.css), réglé par jetons */
+.eco-onglets { --inter-ecart: 4px; --inter-marge: 6px 14px 10px; --inter-rayon: 8px 8px 0 0; --inter-decal: 4px; --inter-police: inherit;
+  --inter-1: color-mix(in srgb, #8a9a72 45%, var(--papier)); --inter-2: color-mix(in srgb, #d8b2a6 45%, var(--papier)); --inter-3: color-mix(in srgb, #c9ab62 45%, var(--papier));
+  margin: 14px -14px 0; padding: 8px 14px 0; }
 .eco-feuille { position: relative; padding: 16px 14px 22px; background: var(--papier); color: var(--encre); border-radius: 0 0 6px 6px; box-shadow: var(--ombre);
   background-image: repeating-linear-gradient(transparent 0 31px, var(--papier-ligne) 31px 32px); }
 .eco-feuille h2, .eco-feuille h3 { font: 400 22px/1.15 var(--f-titre); margin: 0 0 10px; }
@@ -54,12 +50,14 @@
 .eco-deux { display: grid; gap: 0 16px; }
 @media (min-width: 760px) { .eco-deux { grid-template-columns: 1fr 1fr; } }
 .eco-washi { display: inline-block; flex: 0 0 auto; width: 18px; height: 9px; background: var(--c); opacity: .85; transform: rotate(-8deg); margin-right: 8px; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
-.eco-petit-btn, .eco-gros-btn, .eco-noter, .eco-mini, .eco-fleche, .eco-puce { font: 15px/1.1 var(--f-etiquette); color: inherit; cursor: pointer; text-decoration: none; }
-.eco-petit-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border: 1.5px solid currentColor; border-radius: 4px; background: transparent; }
+.eco-gros-btn, .eco-noter, .eco-mini, .eco-fleche { font: 15px/1.1 var(--f-etiquette); color: inherit; cursor: pointer; text-decoration: none; }
+/* Petits boutons : .btn-sobre.btn-petit (composants.css), en trait plein et coins droits dans l'Économie */
+.eco-page .btn-sobre.btn-petit { --btn-rayon: 4px; --btn-sobre-trait: solid; --btn-sobre-bord: currentColor; --btn-sobre-encre: currentColor; }
+.eco-page .btn-sobre.btn-petit.btn-danger { --btn-sobre-encre: var(--accent); }
 .eco-gros-btn { min-height: 52px; padding: 8px 22px; border: 0; border-radius: 4px; background: var(--encre); color: var(--papier); font-size: 18px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
 .eco-gros-btn:active, .eco-noter:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
 .eco-mini { min-height: 44px; min-width: 44px; padding: 4px 8px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
-.eco-mini.jeter, .eco-petit-btn.jeter { color: var(--accent); }
+.eco-mini.jeter { color: var(--accent); }
 .eco-noter { display: block; width: 100%; max-width: 420px; margin: 14px auto 0; min-height: 52px; border: 0; border-radius: 4px; background: var(--accent); color: #fff6ea; font-size: 18px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
 .eco-champ { width: 100%; min-height: 40px; padding: 4px 6px; border: 0; border-bottom: 1.5px dotted color-mix(in srgb, var(--encre) 55%, transparent); background: transparent; font: 16px var(--f-etiquette); color: inherit; border-radius: 0; }
 .eco-champ:focus { outline: none; border-bottom: 2px solid var(--accent); background: color-mix(in srgb, var(--postit) 25%, transparent); }
@@ -133,9 +131,8 @@
 /* ---------- Journal ---------- */
 .eco-filtres { display: grid; gap: 8px; margin-bottom: 12px; }
 .eco-cherche { width: 100%; min-height: 44px; padding: 6px 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px var(--f-etiquette); color: inherit; }
-.eco-puces { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-.eco-puce { flex: 0 0 auto; min-height: 40px; padding: 4px 12px; border: 1.5px solid color-mix(in srgb, var(--c, var(--encre)) 70%, var(--encre)); border-radius: 3px; background: none; }
-.eco-puce.actif { background: var(--c, var(--encre)); color: #fff8ea; }
+.eco-puces { --puce-rayon: 3px; --puce-taille: 15px; --puce-actif-encre: #fff8ea; } /* puces : composants.css */
+.eco-puce { --puce-bord: color-mix(in srgb, var(--c, var(--encre)) 70%, var(--encre)); --puce-actif: var(--c, var(--encre)); }
 .eco-jour h3 { display: flex; justify-content: space-between; gap: 8px; font: 700 15px var(--f-etiquette); text-transform: capitalize; margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1.5px solid var(--encre); }
 .eco-jour ul { list-style: none; margin: 0; padding: 0; }
 .eco-ticket-l { display: flex; width: 100%; align-items: center; gap: 4px; min-height: 52px; padding: 6px 0; border: 0; border-bottom: 1px dashed color-mix(in srgb, var(--encre) 25%, transparent); background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
@@ -158,8 +155,8 @@
 @media (min-width: 760px) { .eco-fixes li { grid-template-columns: auto 1fr 110px 130px 50px auto; grid-template-areas: "w nom jour cts actif btns"; } }
 .eco-ajout { display: grid; grid-template-columns: 1fr 96px; gap: 8px; margin-top: 10px; }
 .eco-ajout input, .eco-ajout select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px var(--f-etiquette); color: inherit; }
-.eco-ajout .eco-petit-btn { grid-column: 1 / -1; }
-@media (min-width: 760px) { .eco-ajout { grid-template-columns: 1fr 100px 100px 170px auto; } .eco-ajout .eco-petit-btn { grid-column: auto; } }
+.eco-ajout .btn-petit { grid-column: 1 / -1; }
+@media (min-width: 760px) { .eco-ajout { grid-template-columns: 1fr 100px 100px 170px auto; } .eco-ajout .btn-petit { grid-column: auto; } }
 
 /* ---------- Postes et projets (des pochettes qui s'ouvrent) ---------- */
 .eco-poste { margin: 0 0 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 30%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 88%, #fff); }

@@ -279,7 +279,7 @@ export async function rendreRessources(vue, onglet = 'principal', { pied }) {
       return `<li><a href="${arbre.lienDe(sec)}" style="--c:${c.couleur};--e:${c.encre}"><img src="${visuel(sec)}" alt="" aria-hidden="true"><b>${esc(sec.nom)}</b><small>${n} rangé${n > 1 ? 's' : ''}, ${pluriel(arbre.enfants(sec.id).length, 'page')}</small></a></li>`;
     }).join('')}</ul>`;
   } else {
-    corps = `<div class="res-filtres" role="group" aria-label="Filtrer">
+    corps = `<div class="puces res-filtres" role="group" aria-label="Filtrer">
       ${[['tout', 'Tout'], ['note', 'Notes'], ['lien', 'Liens'], ['photo', 'Photos']].map(([id, n], i) => `<button type="button" data-filtre="${id}" aria-pressed="${i === 0}">${n}</button>`).join('')}
       </div>
       ${tous.length ? `<ul class="res-liste" data-liste>${tous.map((o) => carte(o).replace('<li class="res-carte', `<li data-genre="${genre(o)}" class="res-carte`)).join('')}</ul>` : '<p class="mm-chantier">Rien de rangé pour l’instant.</p>'}`;

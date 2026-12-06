@@ -60,7 +60,7 @@ function billet(d) {
   </header>`;
 }
 function intercalaires(o) {
-  return `<nav class="eco-onglets" aria-label="Parties du budget">${ONGLETS.map(([id, nom]) => `<a href="#/economie/${id}" class="eco-onglet${id === o ? ' actif' : ''}"${id === o ? ' aria-current="page"' : ''}>${nom}</a>`).join('')}</nav>`;
+  return `<nav class="intercalaires eco-onglets" aria-label="Parties du budget">${ONGLETS.map(([id, nom]) => `<a href="#/economie/${id}" class="eco-onglet${id === o ? ' actif' : ''}"${id === o ? ' aria-current="page"' : ''}>${nom}</a>`).join('')}</nav>`;
 }
 const frise = (n, cls = '') => `<img class="eco-frise ${cls}" src="${IMG(n)}" alt="" aria-hidden="true" loading="lazy">`;
 const marque = (c) => `<i class="eco-washi" style="--c:${b.cat(c).coul}" aria-hidden="true"></i>`;
@@ -135,7 +135,7 @@ function vueMois(d) {
     <p class="petit"><a href="#/economie/outils">Changer mon solde de départ</a></p>
   </details>` : ''}
   ${fx.length ? `<section class="eco-carte eco-apasser"><h3>À passer ce mois</h3><ul>${fx.map((x) => `<li>${marque(x.categorie)}<span>${esc(x.titre)} <small>le ${x.jour}</small></span><b>${x.sens === 'entree' ? '+' : '−'}${E(x.cts)}</b>
-    <button type="button" class="eco-petit-btn" data-passer="${x.id}">C’est passé</button></li>`).join('')}</ul></section>` : ''}
+    <button type="button" class="btn-sobre btn-petit" data-passer="${x.id}">C’est passé</button></li>`).join('')}</ul></section>` : ''}
   <section class="eco-carte eco-budgets"><h3>Budget par catégorie</h3>
     ${lignes.length ? `<ul class="eco-jauges">${lignes.map((c) => {
       const r = st.parCat[c.id] || 0, cible = bud[c.id] || 0, s = b.statut(r, cible);
@@ -163,13 +163,13 @@ function vueJournal(d) {
   return `${selecteurMois()}
   <div class="eco-filtres">
     <input class="eco-cherche" type="search" data-cherche value="${esc(etat.cherche)}" placeholder="Chercher un ticket" aria-label="Chercher un ticket">
-    ${cats.length > 1 ? `<div class="eco-puces"><button type="button" class="eco-puce${!etat.filtre ? ' actif' : ''}" data-filtre="">Tout</button>${cats.map((c) => `<button type="button" class="eco-puce${etat.filtre === c ? ' actif' : ''}" data-filtre="${c}" style="--c:${b.cat(c).coul}">${esc(b.cat(c).nom)}</button>`).join('')}</div>` : ''}
+    ${cats.length > 1 ? `<div class="puces puces-defile eco-puces" role="group" aria-label="Catégories"><button type="button" class="eco-puce${!etat.filtre ? ' actif' : ''}" data-filtre="">Tout</button>${cats.map((c) => `<button type="button" class="eco-puce${etat.filtre === c ? ' actif' : ''}" data-filtre="${c}" style="--c:${b.cat(c).coul}">${esc(b.cat(c).nom)}</button>`).join('')}</div>` : ''}
   </div>
   ${l.length ? `<div class="eco-journal">${[...parJour].map(([j, ms]) => `<section class="eco-jour"><h3>${esc(jourLong(j))}<span>${E(ms.reduce((a, m) => a + (m.sens === 'entree' ? m.cts : -m.cts), 0))}</span></h3>
     <ul>${ms.map((m) => `<li><button type="button" class="eco-ticket-l" data-ouvrir="${m.id}">${marque(m.categorie)}<span><b>${esc(m.titre)}</b><small>${esc([b.cat(m.categorie).nom, m.sous, m.enseigne, m.nb > 1 ? `${m.nb} repas` : '', m.source?.startsWith('carnet:') ? 'du Carnet' : '', m.rembourse && !m.rembourseRecu ? 'remboursement attendu' : ''].filter(Boolean).join(' · '))}</small></span>
       <b class="eco-montant ${m.sens}">${m.sens === 'entree' ? '+' : '−'}${E(m.cts)}</b></button></li>`).join('')}</ul></section>`).join('')}</div>`
     : `<div class="eco-vide"><img src="${IMG('lapin')}" alt="" aria-hidden="true"><p>${d.mouvements.length ? 'Aucun ticket ici.' : 'Le journal est vide. Note ta première dépense ou ta première rentrée.'}</p></div>`}
-  <div class="eco-actions-bas"><button type="button" class="eco-noter" data-noter>Noter</button><button type="button" class="eco-petit-btn" data-csv>Exporter en CSV</button></div>`;
+  <div class="eco-actions-bas"><button type="button" class="eco-noter" data-noter>Noter</button><button type="button" class="btn-sobre btn-petit" data-csv>Exporter en CSV</button></div>`;
 }
 
 /* ---------- Fixes ---------- */
@@ -189,7 +189,7 @@ function vueFixes(d) {
       <input name="cts" inputmode="decimal" placeholder="0" aria-label="Montant" class="eco-cts">
       <select name="sens" aria-label="Sens"><option value="depense">part</option><option value="entree">rentre</option></select>
       <select name="categorie" aria-label="Catégorie">${[...b.CATS, ...b.ENTREES].map((c) => `<option value="${c.id}"${c.id === 'abonnements' ? ' selected' : ''}>${esc(c.nom)}</option>`).join('')}</select>
-      <button class="eco-petit-btn">Ajouter</button></form>
+      <button class="btn-sobre btn-petit">Ajouter</button></form>
   </section>
   <section class="eco-recu court"><dl>
     <div><dt>Rentre chaque mois</dt><dd>${E(p.entrees)}</dd></div><div><dt>Part chaque mois</dt><dd>${E(p.fixes)}</dd></div>
@@ -217,8 +217,8 @@ function vuePostes(d) {
   <details class="eco-poste" open><summary><img src="${IMG('baies')}" alt="" aria-hidden="true"><span>Courses</span><b>${E(somme((m) => m.categorie === 'courses' && m.sens === 'depense'))}</b></summary>
     <table class="eco-table"><thead><tr><th>Rayon</th><th>Prévu</th><th>Ce mois</th></tr></thead><tbody>${b.SOUS.courses.map((s) => `<tr><td>${esc(s)}</td><td>${reg(`sousCourses.${s}`, r.sousCourses?.[s], 'cts', `aria-label="Budget ${esc(s)}"`)}</td><td>${E(somme((m) => m.categorie === 'courses' && m.sous === s))}</td></tr>`).join('')}</tbody></table>
     <div class="eco-carnet">${cn ? `<p><b>Dans le Carnet</b> : ${pluriel(cn.courses, 'article')} sur la liste${cn.coursesCts ? `, environ ${E(cn.coursesCts)}` : ''}.</p>
-      ${aImporter.length ? `<button type="button" class="eco-petit-btn" data-importer>Ajouter ${pluriel(aImporter.length, 'achat')} du Carnet au journal</button>` : '<p class="petit">Tous les achats notés dans le Carnet sont déjà dans le journal.</p>'}` : '<p class="petit">Le Carnet n’a encore rien noté sur cet appareil.</p>'}
-      <a class="eco-petit-btn" href="#/achats/list/course">Ouvrir la liste de courses</a></div>
+      ${aImporter.length ? `<button type="button" class="btn-sobre btn-petit" data-importer>Ajouter ${pluriel(aImporter.length, 'achat')} du Carnet au journal</button>` : '<p class="petit">Tous les achats notés dans le Carnet sont déjà dans le journal.</p>'}` : '<p class="petit">Le Carnet n’a encore rien noté sur cet appareil.</p>'}
+      <a class="btn-sobre btn-petit" href="#/achats/list/course">Ouvrir la liste de courses</a></div>
     <h4>Comparateur de prix</h4>
     <div class="eco-defile"><table class="eco-table compare"><thead><tr><th>Article</th>${COLS.map(([, n]) => `<th>${n}</th>`).join('')}<th></th></tr></thead><tbody>${comp.map((c) => {
       const px = COLS.map(([k]) => c.prix?.[k] || 0); const min = Math.min(...px.filter(Boolean));
@@ -245,7 +245,7 @@ function vuePostes(d) {
     <p>Sur un an : ${E(lav * 12)}. Ce mois : ${E(somme((m) => m.categorie === 'laverie'))}.</p>
   </details>
   <details class="eco-poste"><summary><span class="eco-poste-ico">+</span><span>Santé</span><b>${attendus.length ? pluriel(attendus.length, 'remboursement') : E(somme((m) => m.categorie === 'sante'))}</b></summary>
-    ${attendus.length ? `<ul class="eco-liste">${attendus.map((m) => `<li><span>${esc(m.titre)} <small>${esc(m.date)}</small></span><b>${E(m.cts)}</b><button type="button" class="eco-petit-btn" data-recu="${m.id}">Remboursé</button></li>`).join('')}</ul>` : '<p class="petit">Aucun remboursement attendu. Coche « J’attends un remboursement » sur un ticket Santé.</p>'}
+    ${attendus.length ? `<ul class="eco-liste">${attendus.map((m) => `<li><span>${esc(m.titre)} <small>${esc(m.date)}</small></span><b>${E(m.cts)}</b><button type="button" class="btn-sobre btn-petit" data-recu="${m.id}">Remboursé</button></li>`).join('')}</ul>` : '<p class="petit">Aucun remboursement attendu. Coche « J’attends un remboursement » sur un ticket Santé.</p>'}
     <p><a href="#/n/quotidien/sante">Mes notes de santé</a></p>
   </details>
   <details class="eco-poste"><summary><span class="eco-poste-ico">⌂</span><span>Logement</span><b>${E(loge - apl)} <small>à ta charge</small></b></summary>
@@ -279,8 +279,8 @@ function vueTirelire(d) {
     <p class="eco-tl-total">${E(tl)}</p>
     <p class="eco-tl-nom">${champ(t.id, 'titre', t.titre, 'txt', 'aria-label="Nom de la tirelire" maxlength="40"')}</p>
     <form class="eco-glisser" data-glisser><label><span class="sr">Montant</span><input name="cts" inputmode="decimal" placeholder="5" class="eco-cts" required></label>
-      <button class="eco-gros-btn" name="sens" value="depense">Glisser une pièce</button><button class="eco-petit-btn" name="sens" value="entree">Reprendre</button></form>
-    <p class="eco-tl-btns"><button type="button" class="eco-petit-btn" data-secouer>Secouer</button><button type="button" class="eco-petit-btn jeter" data-casser>Casser la tirelire</button></p>
+      <button class="eco-gros-btn" name="sens" value="depense">Glisser une pièce</button><button class="btn-sobre btn-petit" name="sens" value="entree">Reprendre</button></form>
+    <p class="eco-tl-btns"><button type="button" class="btn-sobre btn-petit" data-secouer>Secouer</button><button type="button" class="btn-sobre btn-petit btn-danger" data-casser>Casser la tirelire</button></p>
   </section>
   <section class="eco-carte"><h3>Mon objectif</h3>
     <div class="eco-grille2"><label>Pour quoi ${champ(t.id, 'pour', t.pour, 'txt', 'placeholder="un objectif, un voyage…" maxlength="60"')}</label><label>Combien ${champ(t.id, 'cible', t.cible, 'cts')} €</label></div>
@@ -325,7 +325,7 @@ function vueProjets(d) {
     <button type="button" class="eco-mini" data-ligne="projets">+ un projet</button></details>
   <details class="eco-poste"><summary><img src="${IMG('baies')}" alt="" aria-hidden="true"><span>Envies du Carnet</span><b>${cn ? cn.envies.length : 0}</b></summary>
     ${cn?.envies.length ? `<ul class="eco-liste">${cn.envies.slice(0, 30).map((e) => `<li><span>${esc(e.nom)}</span><b>${e.cts ? E(e.cts) : ''}</b></li>`).join('')}</ul><p>Total : ${E(cn.envies.reduce((a, e) => a + e.cts, 0))}</p>` : '<p class="petit">Aucune envie dans le Carnet.</p>'}
-    <a class="eco-petit-btn" href="#/achats">Ouvrir Achats et courses</a></details>`;
+    <a class="btn-sobre btn-petit" href="#/achats">Ouvrir Achats et courses</a></details>`;
 }
 
 /* ---------- Papiers ---------- */
@@ -380,7 +380,7 @@ function vueOutils(d) {
   <section class="eco-carte"><h3>Cet appareil</h3>
     <label class="eco-ligne-coche"><input type="checkbox" data-pref="masque"${b.prefs().masque ? ' checked' : ''}> <span>Flouter les montants (en public)</span></label>
     <label class="eco-ligne-coche"><input type="checkbox" data-pref="affiche"${b.prefs().cache ? '' : ' checked'}> <span>Afficher l’étiquette « ma bourse » sur les autres pages</span></label>
-    <p><button type="button" class="eco-petit-btn" data-csv>Exporter le journal en CSV</button></p></section>`;
+    <p><button type="button" class="btn-sobre btn-petit" data-csv>Exporter le journal en CSV</button></p></section>`;
 }
 
 /* ---------- Notes (la feuille de blocs de la page, comme avant) ---------- */

@@ -36,7 +36,7 @@ function listeAEtats(cfg) {
       const nomEtat = (id) => (cfg.etats.find((x) => x[0] === id) || cfg.etats[0])[1];
       zone.innerHTML = `<section class="pm-objet pm-etats ${cfg.objet}" aria-labelledby="pm-t-${cfg.genre}">
         <h2 id="pm-t-${cfg.genre}">${esc(cfg.titre)}</h2>
-        ${l.length ? `<div class="pm-filtres" role="group" aria-label="Montrer">${[['tout', 'Tout', l.length], ...cfg.etats.map(([id, nom]) => [id, nom, l.filter((e) => e.etat === id).length])].filter((x, i) => i === 0 || x[2])
+        ${l.length ? `<div class="puces pm-filtres" role="group" aria-label="Montrer">${[['tout', 'Tout', l.length], ...cfg.etats.map(([id, nom]) => [id, nom, l.filter((e) => e.etat === id).length])].filter((x, i) => i === 0 || x[2])
           .map(([id, nom, n]) => `<button type="button" data-filtre="${id}" aria-pressed="${f === id}">${esc(nom)} <small>${n}</small></button>`).join('')}</div>` : ''}
         ${vus.length ? `<ul class="pm-cartes">${vus.map((e) => { const al = cfg.alerte?.(e) || ''; const et = e.etapes || [], fa = et.filter((x) => x.fait).length; return `<li class="pm-carte pm-etat-${esc(e.etat)}">
           <div class="pm-carte-tete"><b>${esc(e.titre)}</b>${al ? `<span class="pm-alerte">${esc(al)}</span>` : ''}</div>
@@ -46,7 +46,7 @@ function listeAEtats(cfg) {
             <form class="pm-ajout pm-ajout-etape" data-etape-ajout="${esc(e.id)}"><label class="sr" for="pm-et-${esc(e.id)}">Nouvelle étape pour « ${esc(e.titre)} »</label><input id="pm-et-${esc(e.id)}" name="t" placeholder="Une étape" autocomplete="off" maxlength="160" required><button class="btn-sobre">Ajouter</button></form>` : ''}
           <div class="pm-carte-pied"><label><span class="sr">État de « ${esc(e.titre)} »</span><select data-etat="${esc(e.id)}">${cfg.etats.map(([id, nom]) => `<option value="${id}"${e.etat === id ? ' selected' : ''}>${esc(nom)}</option>`).join('')}</select></label>
             ${cfg.actions ? cfg.actions(e) : ''}
-            <button type="button" class="pm-petit-btn" data-jeter="${esc(e.id)}">Retirer</button></div>
+            <button type="button" class="btn-lien" data-jeter="${esc(e.id)}">Retirer</button></div>
         </li>`; }).join('')}</ul>` : `<p class="pm-vide">${l.length ? `Rien dans « ${esc(nomEtat(f))} ».` : esc(cfg.vide)}</p>`}
         <h3 class="pm-sous">${esc(cfg.ajout)}</h3>
         <form class="pm-form" data-ajout>${cfg.champs.map((c) => `<label${c.large ? ' class="pm-large"' : ''}><span>${esc(c.label)}</span>${c.type === 'select'
@@ -147,8 +147,8 @@ export async function idees(zone, page, { toast }) {
       ${l.length ? `<ul class="pm-postits">${l.map((x, i) => `<li class="pm-idee" style="--fond-idee:${TEINTES[(x.teinte ?? i) % TEINTES.length]};--r:${[-2, 1.5, -1, 2.2, -0.6][i % 5]}deg">
         <p>${esc(x.texte)}</p>
         <small>${esc(COURT.format(new Date(x.cree || Date.now())))}${x.projet ? ' · devenue un projet' : ''}</small>
-        <div class="pm-idee-pied">${x.projet ? `<a href="${esc(lienOutil(IDS.projets))}">Voir le projet</a>` : `<button type="button" class="pm-petit-btn" data-projet="${esc(x.id)}">En faire un projet</button>`}
-          <button type="button" class="pm-petit-btn" data-jeter="${esc(x.id)}">Décrocher</button></div></li>`).join('')}</ul>`
+        <div class="pm-idee-pied">${x.projet ? `<a href="${esc(lienOutil(IDS.projets))}">Voir le projet</a>` : `<button type="button" class="btn-lien" data-projet="${esc(x.id)}">En faire un projet</button>`}
+          <button type="button" class="btn-lien" data-jeter="${esc(x.id)}">Décrocher</button></div></li>`).join('')}</ul>`
         : '<p class="pm-vide pm-vide-mur">Le mur est vide. Punaise ta première idée.</p>'}
     </section>`;
   };

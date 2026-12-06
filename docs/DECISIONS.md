@@ -176,3 +176,11 @@ espace (préfixe `jr-`, `ps-`, `eco-`, `cv-`, `ag-`) : ce qui sert ailleurs va d
 s'écrivent `var(--f-titre)`, `var(--f-etiquette)`, `var(--f-main)`, et aucun texte lisible ne descend sous
 `--texte-min` (13 px). Pourquoi : 318 Ko de styles étaient lus à chaque ouverture, et chaque espace réécrivait ses
 polices et ses tailles à sa façon.
+
+**D29. Des composants communs, réglés par jetons (1.19.0).** Boutons, intercalaires, puces et champs sont définis une
+seule fois (`noyau/composants.css`, gabarits dans `noyau/composants.js`). Un espace ne réécrit pas un composant : il
+change ses jetons (`--inter-1`, `--puce-actif`, `--btn-rayon`…) sur son conteneur. Il manque un réglage : on ajoute un
+jeton au composant. Une nouvelle page assemble les gabarits (`docs/COMPOSANTS.md`). Le catalogue `#/admin/composants`
+les montre dans l'ambiance du moment. Pourquoi : chaque espace avait ses propres onglets, filtres et petits boutons
+(sept façons de faire des onglets), avec des tailles et des comportements qui dérivaient ; Louenn veut que l'appli
+puisse grandir (nouvelles pages, nouvelles fonctions) sans recopier ni dériver.

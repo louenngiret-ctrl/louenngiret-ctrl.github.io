@@ -38,12 +38,12 @@ export async function reflexions(zone, page, { toast }) {
         <label class="sr" for="pm-pens">Ta pensée</label>
         <textarea id="pm-pens" name="t" rows="4" maxlength="4000" placeholder="Pose-la ici, sans te relire" required>${esc(brouillon)}</textarea>
         <div class="pm-actions"><button class="btn">Plier et garder</button>
-          <button type="button" class="pm-petit-btn" data-question>${q ? 'Une autre question' : 'Une question pour démarrer ?'}</button>
-          ${q ? '<button type="button" class="pm-petit-btn" data-sans>Sans question</button>' : ''}</div>
+          <button type="button" class="btn-lien" data-question>${q ? 'Une autre question' : 'Une question pour démarrer ?'}</button>
+          ${q ? '<button type="button" class="btn-lien" data-sans>Sans question</button>' : ''}</div>
       </form>
       ${l.length ? `<ul class="pm-billets-plies">${l.slice(0, 50).map((x, i) => `<li style="--r:${[-1.2, 0.8, -0.4, 1.4][i % 4]}deg">
         ${x.question ? `<p class="pm-question">${esc(x.question)}</p>` : ''}<p class="pm-pensee">${esc(x.texte)}</p>
-        <div class="pm-pensee-pied"><small>${esc(LONG.format(new Date(x.cree || Date.now())))}</small><button type="button" class="pm-petit-btn" data-jeter="${esc(x.id)}">Déchirer</button></div></li>`).join('')}</ul>`
+        <div class="pm-pensee-pied"><small>${esc(LONG.format(new Date(x.cree || Date.now())))}</small><button type="button" class="btn-lien" data-jeter="${esc(x.id)}">Déchirer</button></div></li>`).join('')}</ul>`
         : '<p class="pm-vide">Aucun billet pour l’instant.</p>'}
     </section>`;
   };
@@ -86,7 +86,7 @@ export async function moodboard(zone, page, { toast }) {
       ${l.length ? `<ul class="pm-images">${l.map((x, i) => { const u = URL.createObjectURL(x.fichier); urls.push(u); return `<li style="--r:${[-2, 1.5, -0.8, 2.4, -1.6][i % 5]}deg">
         <span class="scotch" aria-hidden="true"></span><img src="${u}" alt="${esc(x.legende || 'Image du moodboard')}" loading="lazy">
         <input class="pm-legende" data-legende="${esc(x.id)}" value="${esc(x.legende || '')}" maxlength="80" placeholder="un mot ?" aria-label="Légende">
-        <button type="button" class="pm-petit-btn" data-jeter="${esc(x.id)}">Décrocher</button></li>`; }).join('')}</ul>`
+        <button type="button" class="btn-lien" data-jeter="${esc(x.id)}">Décrocher</button></li>`; }).join('')}</ul>`
         : '<p class="pm-vide pm-vide-mur">La planche est vide. Épingle des images, des couleurs, des envies : elles restent sur ton appareil.</p>'}
     </section>`;
   };
@@ -129,7 +129,7 @@ export async function social(zone, page, { toast }) {
         <p class="pm-meta">${[p.relation ? esc(p.relation) : '', p.anniversaire ? `anniversaire le ${esc(JM.format(dateDe(prochainAnniv(p.anniversaire).date)))}` : '', esc(nouvelles(p))].filter(Boolean).join(' · ')}</p>
         ${p.note ? `<p class="pm-note-perso">${esc(p.note)}</p>` : ''}
         <div class="pm-carte-pied"><button type="button" class="btn-sobre" data-parle="${esc(p.id)}"${p.contact === auj ? ' disabled' : ''}>On s’est parlé</button>
-          <button type="button" class="pm-petit-btn" data-jeter="${esc(p.id)}">Retirer</button></div></li>`; }).join('')}</ul>`
+          <button type="button" class="btn-lien" data-jeter="${esc(p.id)}">Retirer</button></div></li>`; }).join('')}</ul>`
         : '<p class="pm-vide">Personne pour l’instant. Ajoute les gens à qui tu tiens, et leurs anniversaires.</p>'}
       <h3 class="pm-sous">Ajouter quelqu’un</h3>
       <form class="pm-form" data-ajout>
