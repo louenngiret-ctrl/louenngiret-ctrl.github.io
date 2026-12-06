@@ -26,14 +26,14 @@
 .cv-tete { position: absolute; left: 16px; top: 14px; z-index: 2; max-width: min(420px, calc(100% - 32px)); pointer-events: none; }
 .cv-tete h1 {
   position: relative; display: inline-block; margin: 0; padding: 8px 18px 6px; transform: rotate(-2deg);
-  font: 400 clamp(26px, 4vw, 38px)/1 "Permanent Marker", cursive; color: var(--cv-encre); background: var(--cv-papier);
+  font: 400 clamp(26px, 4vw, 38px)/1 var(--f-titre); color: var(--cv-encre); background: var(--cv-papier);
   clip-path: polygon(0 6%, 4% 0, 30% 5%, 58% 0, 86% 4%, 100% 0, 98% 52%, 100% 100%, 70% 95%, 42% 100%, 12% 96%, 0 100%, 2% 50%);
   box-shadow: 0 6px 14px rgba(0,0,0,.35);
 }
 .cv-tete h1 .scotch { position: absolute; left: 50%; top: -9px; width: 64px; height: 20px; margin-left: -32px; transform: rotate(3deg); }
 .cv-aide {
   margin: 10px 0 0 6px; padding: 4px 10px; display: inline-block; transform: rotate(1deg);
-  font: 14px/1.3 "Special Elite", monospace; color: #f8eedb; background: rgba(15,8,20,.55); border-radius: 3px;
+  font: 14px/1.3 var(--f-etiquette); color: #f8eedb; background: rgba(15,8,20,.55); border-radius: 3px;
 }
 
 /* les six étiquettes : des étiquettes de malle en kraft */
@@ -47,8 +47,8 @@
   clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
   transition: transform .2s cubic-bezier(.2,.8,.3,1.4), background-color .2s;
 }
-.cv-etiq b { font: 400 16px/1.15 "Permanent Marker", cursive; }
-.cv-etiq small { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-etiq b { font: 400 16px/1.15 var(--f-titre); }
+.cv-etiq small { font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 .cv-etiq:hover, .cv-etiq.survol { transform: rotate(0deg) scale(1.05); }
 .cv-etiq[aria-pressed="true"] { background: radial-gradient(circle at 10px 50%, #07040c 0 4px, transparent 5px), linear-gradient(#fff6df, var(--cv-papier)); }
 .cv-etiq[aria-pressed="true"] b { color: var(--cv-rouge); }
@@ -82,7 +82,7 @@
 
 .cv-chargement {
   position: absolute; left: 50%; top: 50%; z-index: 1; max-width: 280px; margin: 0; padding: 8px 14px; transform: translate(-50%, -50%) rotate(-1deg);
-  font: 15px/1.35 "Special Elite", monospace; text-align: center; color: var(--cv-encre); background: var(--cv-papier); box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  font: 15px/1.35 var(--f-etiquette); text-align: center; color: var(--cv-encre); background: var(--cv-papier); box-shadow: 0 6px 14px rgba(0,0,0,.35);
 }
 
 /* la fiche : une feuille de carnet scotchée */
@@ -99,21 +99,21 @@
 [data-appareil="pc"].avec-fiche .cv-scene { right: min(440px, calc(100% - 32px)); }
 [data-appareil="tel"] .cv-fiche { left: 6px; right: 6px; bottom: 0; max-height: 66%; border-radius: 4px 4px 0 0; --de: translateY(40px); --fr: 0deg; padding: 6px 14px 22px 48px; }
 .cv-fiche-tete { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-top: 14px; }
-.cv-region { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-rouge); }
-.cv-fiche h2 { margin: 2px 0 0; font: 400 26px/1.1 "Permanent Marker", cursive; }
+.cv-region { font: 13px/1.2 var(--f-etiquette); color: var(--cv-rouge); }
+.cv-fiche h2 { margin: 2px 0 0; font: 400 26px/1.1 var(--f-titre); }
 .cv-fermer { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .cv-fermer svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .cv-fermer:hover { background: rgba(90,60,30,.1); }
-.cv-role { margin: 4px 0 12px; font: 17px/1.3 "Patrick Hand", cursive; color: var(--cv-encre-douce); }
-.cv-fiche h3 { margin: 0 0 4px; font: 400 18px/1.2 "Permanent Marker", cursive; }
+.cv-role { margin: 4px 0 12px; font: 17px/1.3 var(--f-main); color: var(--cv-encre-douce); }
+.cv-fiche h3 { margin: 0 0 4px; font: 400 18px/1.2 var(--f-titre); }
 .cv-fiche a { color: inherit; }
-.cv-petit { margin: 4px 0; font: 14px/1.35 "Special Elite", monospace; color: var(--cv-encre-douce); }
-.cv-vide { margin: 4px 0; font: 17px/1.35 "Patrick Hand", cursive; color: var(--cv-encre-douce); }
-.cv-gros { margin: 2px 0; font: 19px/1.3 "Patrick Hand", cursive; }
-.cv-lien { display: inline-flex; align-items: center; min-height: 44px; font: 14px/1.2 "Special Elite", monospace; color: var(--cv-rouge) !important; }
+.cv-petit { margin: 4px 0; font: 14px/1.35 var(--f-etiquette); color: var(--cv-encre-douce); }
+.cv-vide { margin: 4px 0; font: 17px/1.35 var(--f-main); color: var(--cv-encre-douce); }
+.cv-gros { margin: 2px 0; font: 19px/1.3 var(--f-main); }
+.cv-lien { display: inline-flex; align-items: center; min-height: 44px; font: 14px/1.2 var(--f-etiquette); color: var(--cv-rouge) !important; }
 .cv-bouton {
   min-height: 44px; margin-top: 10px; padding: 8px 16px; border: 0; cursor: pointer; transform: rotate(-1deg);
-  font: 15px/1.2 "Special Elite", monospace; color: #fff6e6; background: var(--cv-rouge); box-shadow: 0 3px 0 #6d140f;
+  font: 15px/1.2 var(--f-etiquette); color: #fff6e6; background: var(--cv-rouge); box-shadow: 0 3px 0 #6d140f;
 }
 .cv-bouton:active { transform: rotate(-1deg) translateY(2px); box-shadow: 0 1px 0 #6d140f; }
 
@@ -123,10 +123,10 @@
 .cv-carte:nth-child(even) { transform: rotate(.5deg); background: #f7e27c; }
 .cv-carte-eco { background: #e7efd9 !important; }
 .cv-entrees { list-style: none; margin: 0; padding: 0; }
-.cv-entrees li { display: grid; gap: 1px; padding: 6px 0; border-bottom: 1px dashed rgba(90,60,30,.25); font: 16px/1.3 "Patrick Hand", cursive; }
+.cv-entrees li { display: grid; gap: 1px; padding: 6px 0; border-bottom: 1px dashed rgba(90,60,30,.25); font: 16px/1.3 var(--f-main); }
 .cv-entrees li:last-child { border-bottom: 0; }
 .cv-entree { color: inherit; text-decoration: none; } .cv-entree:hover, .cv-entree:focus-visible { text-decoration: underline; }
-.cv-date { display: flex; align-items: center; gap: 6px; font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-date { display: flex; align-items: center; gap: 6px; font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 .cv-pastille { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.25); }
 
 /* fil des liens : deux tickets et un fil rouge entre eux */
@@ -134,24 +134,24 @@
 .cv-liens li { position: relative; display: grid; grid-template-columns: 1fr; justify-items: start; transform: rotate(var(--t)); }
 .cv-ticket {
   display: grid; gap: 1px; max-width: 100%; padding: 6px 10px; text-decoration: none; background: #fffaf0;
-  box-shadow: 0 2px 5px rgba(60,40,20,.2); font: 16px/1.25 "Patrick Hand", cursive;
+  box-shadow: 0 2px 5px rgba(60,40,20,.2); font: 16px/1.25 var(--f-main);
 }
-.cv-ticket small { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-ticket small { font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 .cv-raison + .cv-ticket { justify-self: end; }
 .cv-t-depense, .cv-t-entree { background: #e7efd9; border-top: 2px dashed rgba(60,80,40,.35); }
 .cv-t-rdv { background: #f7e27c; }
 .cv-t-journal { background: #f3e1ec; }
-.cv-raison { display: flex; align-items: center; gap: 4px; justify-self: center; margin: -2px 0; font: 13px/1.2 "Special Elite", monospace; color: var(--cv-rouge); }
+.cv-raison { display: flex; align-items: center; gap: 4px; justify-self: center; margin: -2px 0; font: 13px/1.2 var(--f-etiquette); color: var(--cv-rouge); }
 .cv-raison svg { flex: none; width: 18px; height: 30px; fill: none; stroke: var(--cv-rouge); stroke-width: 2.4; stroke-linecap: round; }
 
 /* recherche */
-.cv-champ { display: grid; gap: 4px; margin: 6px 0; font: 14px/1.3 "Special Elite", monospace; color: var(--cv-encre-douce); }
-.cv-champ input { min-height: 44px; padding: 8px 12px; font: 16px/1.2 "Patrick Hand", cursive; color: var(--cv-encre); background: #fffaf0; border: 1.5px solid rgba(90,60,30,.45); border-radius: 3px; }
+.cv-champ { display: grid; gap: 4px; margin: 6px 0; font: 14px/1.3 var(--f-etiquette); color: var(--cv-encre-douce); }
+.cv-champ input { min-height: 44px; padding: 8px 12px; font: 16px/1.2 var(--f-main); color: var(--cv-encre); background: #fffaf0; border: 1.5px solid rgba(90,60,30,.45); border-radius: 3px; }
 .cv-champ input:focus-visible { outline: 3px solid #f7e27c; outline-offset: 1px; }
 .cv-resultats { list-style: none; margin: 6px 0 0; padding: 0; }
 .cv-resultats a, .cv-resultats > li > span { display: grid; gap: 1px; min-height: 44px; padding: 6px 4px; text-decoration: none; border-bottom: 1px dashed rgba(90,60,30,.25); }
-.cv-resultats b { font: 400 17px/1.25 "Patrick Hand", cursive; }
-.cv-resultats small { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-resultats b { font: 400 17px/1.25 var(--f-main); }
+.cv-resultats small { font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 .cv-resultats a:hover b { color: var(--cv-rouge); }
 
 /* souvenirs : des polaroïds */
@@ -159,33 +159,33 @@
 .cv-souvenirs li { transform: rotate(var(--t)); }
 .cv-souvenirs a { display: grid; gap: 4px; padding: 10px 10px 12px; text-decoration: none; background: #fffdf7; box-shadow: 0 4px 10px rgba(60,40,20,.25); }
 .cv-souvenirs img { width: 100%; max-height: 220px; object-fit: cover; }
-.cv-souv-texte { font: 18px/1.3 "Patrick Hand", cursive; }
-.cv-souvenirs small { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-souv-texte { font: 18px/1.3 var(--f-main); }
+.cv-souvenirs small { font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 
 /* raccourcis */
 .cv-raccourcis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
 .cv-raccourcis button, .cv-raccourcis a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; border: 0; cursor: pointer;
-  font: 15px/1.2 "Special Elite", monospace; color: var(--cv-encre); text-decoration: none; background: #fffaf0; box-shadow: 0 3px 8px rgba(60,40,20,.22);
+  font: 15px/1.2 var(--f-etiquette); color: var(--cv-encre); text-decoration: none; background: #fffaf0; box-shadow: 0 3px 8px rgba(60,40,20,.22);
 }
 .cv-raccourcis > :nth-child(odd) { transform: rotate(-1.2deg); } .cv-raccourcis > :nth-child(even) { transform: rotate(1deg); background: #f7e27c; }
 .cv-raccourcis svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .cv-ensemble { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cv-ensemble a { display: grid; gap: 2px; min-height: 60px; padding: 8px 10px 8px 16px; text-decoration: none; background: #fffaf0; box-shadow: 0 2px 6px rgba(60,40,20,.2); border-left: 6px solid var(--pastille); }
-.cv-ensemble b { font: 400 16px/1.15 "Permanent Marker", cursive; }
-.cv-ensemble small { font: 13px/1.2 "Special Elite", monospace; color: var(--cv-encre-douce); }
+.cv-ensemble b { font: 400 16px/1.15 var(--f-titre); }
+.cv-ensemble small { font: 13px/1.2 var(--f-etiquette); color: var(--cv-encre-douce); }
 .cv-raccourcis-pc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
-.cv-raccourcis-pc button { min-height: 44px; padding: 6px 12px; border: 0; cursor: pointer; font: 14px/1.2 "Special Elite", monospace; color: #fff6e6; background: var(--cv-rouge); }
-.cv-raccourcis-pc a { display: inline-flex; align-items: center; min-height: 44px; font: 14px/1.2 "Special Elite", monospace; color: var(--cv-rouge); }
+.cv-raccourcis-pc button { min-height: 44px; padding: 6px 12px; border: 0; cursor: pointer; font: 14px/1.2 var(--f-etiquette); color: #fff6e6; background: var(--cv-rouge); }
+.cv-raccourcis-pc a { display: inline-flex; align-items: center; min-height: 44px; font: 14px/1.2 var(--f-etiquette); color: var(--cv-rouge); }
 
 /* humeur */
 .cv-humeur fieldset { margin: 0; padding: 0; border: 0; }
-.cv-humeur legend { margin-bottom: 6px; font: 17px/1.3 "Patrick Hand", cursive; }
+.cv-humeur legend { margin-bottom: 6px; font: 17px/1.3 var(--f-main); }
 .cv-humeurs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cv-humeurs label { position: relative; transform: rotate(var(--t)); }
 .cv-humeurs input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .cv-humeurs span {
-  display: grid; place-items: center; min-height: 48px; padding: 4px 2px; text-align: center; font: 17px/1.05 "Patrick Hand", cursive;
+  display: grid; place-items: center; min-height: 48px; padding: 4px 2px; text-align: center; font: 17px/1.05 var(--f-main);
   color: var(--cv-encre); background: color-mix(in srgb, var(--c) 35%, #fffaf0); box-shadow: 0 2px 5px rgba(60,40,20,.2), inset 0 -6px 0 var(--c);
 }
 .cv-humeurs input:checked + span { background: var(--c); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); box-shadow: 0 0 0 3px var(--cv-encre); }

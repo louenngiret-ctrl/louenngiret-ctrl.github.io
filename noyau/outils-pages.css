@@ -2,39 +2,39 @@
    un post-it (To do list), un cahier à marge rouge (Rendez-vous), une carte de pointage (Habitudes),
    un planning quadrillé (Emploi du temps), des fiches bristol (Objectifs). Préfixe « pm- ». */
 .pm-zone { min-width: 0; }
-.pm-notes-titre { margin: 8px 4px -4px; font-family: "Permanent Marker", cursive; font-size: 20px; font-weight: 400; color: var(--encre); transform: rotate(-1deg); }
+.pm-notes-titre { margin: 8px 4px -4px; font-family: var(--f-titre); font-size: 20px; font-weight: 400; color: var(--encre); transform: rotate(-1deg); }
 
 
 .pm-objet {
   position: relative; margin: 0; padding: 22px 16px 16px; border-radius: 3px; min-width: 0;
   background: var(--papier); color: var(--encre); box-shadow: var(--ombre);
 }
-.pm-objet h2, .pm-titre-seul { margin: 0 0 10px; font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 24px; line-height: 1.15; }
+.pm-objet h2, .pm-titre-seul { margin: 0 0 10px; font-family: var(--f-titre); font-weight: 400; font-size: 24px; line-height: 1.15; }
 .pm-titre-seul { color: var(--encre); transform: rotate(-1deg); margin-left: 4px; }
-.pm-objet h3 { font-family: "Special Elite", monospace; font-weight: 400; }
-.pm-vide { margin: 6px 0 12px; font-family: "Patrick Hand", cursive; font-size: 18px; color: var(--encre-douce); }
+.pm-objet h3 { font-family: var(--f-etiquette); font-weight: 400; }
+.pm-vide { margin: 6px 0 12px; font-family: var(--f-main); font-size: 18px; color: var(--encre-douce); }
 .pm-note { margin: 10px 0 0; font-size: 14px; }
 .pm-tampon {
   display: inline-block; margin: -4px 0 8px; padding: 1px 8px; transform: rotate(-2deg);
-  border: 2px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: "Special Elite", monospace; font-size: 13px;
+  border: 2px solid var(--accent); border-radius: 4px; color: var(--accent); font-family: var(--f-etiquette); font-size: 13px;
   background: rgba(255,250,240,.35); white-space: nowrap;
 }
 .pm-petit-btn {
   min-height: 44px; min-width: 44px; padding: 0 6px; border: 0; background: none; cursor: pointer;
-  font: 13px "Special Elite", monospace; color: var(--encre-douce); text-decoration: underline; text-underline-offset: 3px;
+  font: 13px var(--f-etiquette); color: var(--encre-douce); text-decoration: underline; text-underline-offset: 3px;
 }
 .pm-petit-btn.sur { color: var(--accent); text-decoration: none; font-weight: 700; }
 
 /* champs : 16 px pour qu'Android ne zoome pas */
 .pm-objet input:not([type="checkbox"]), .pm-objet select, .pm-fiche input:not([type="checkbox"]) {
   width: 100%; min-height: 44px; padding: 8px 10px; border: 0; border-bottom: 2px dashed var(--encre-douce); border-radius: 0;
-  background: rgba(255,255,255,.35); color: inherit; font: 16px "Special Elite", monospace;
+  background: rgba(255,255,255,.35); color: inherit; font: 16px var(--f-etiquette);
 }
 [data-amb="nuit"] .pm-objet input:not([type="checkbox"]), [data-amb="nuit"] .pm-objet select, [data-amb="nuit"] .pm-fiche input:not([type="checkbox"]) { background: rgba(255,255,255,.05); }
 .pm-ajout { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 10px; }
 .pm-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 16px; align-items: end; }
 .pm-form label { display: grid; gap: 2px; min-width: 0; }
-.pm-form label > span { font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-form label > span { font: 13px var(--f-etiquette); color: var(--encre-douce); }
 .pm-form .pm-large { grid-column: 1 / -1; }
 .pm-form .btn { grid-column: 1 / -1; justify-self: start; }
 .pm-objet input[type="checkbox"], .pm-fiche input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin: 0; }
@@ -47,10 +47,10 @@
 .pm-postit input::placeholder, .pm-postit .pm-note { color: #5a4630; }
 .pm-postit .btn { background: #2a1a0c; color: #f7e27c; }
 .pm-ailleurs { margin-top: 12px; border-top: 1.5px dashed rgba(42,26,12,.35); padding-top: 4px; }
-.pm-ailleurs summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px "Special Elite", monospace; }
+.pm-ailleurs summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px var(--f-etiquette); }
 .pm-ailleurs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .pm-ailleurs li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 10px; }
-.pm-ailleurs label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px "Patrick Hand", cursive; cursor: pointer; min-width: 0; }
+.pm-ailleurs label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px var(--f-main); cursor: pointer; min-width: 0; }
 .pm-ailleurs label span { overflow-wrap: anywhere; }
 .pm-ailleurs a { font-size: 13px; color: #5a4630; display: inline-flex; align-items: center; min-height: 32px; }
 
@@ -65,13 +65,13 @@
 .pm-jour.pm-auj { color: var(--accent); }
 .pm-liste { list-style: none; margin: 0; padding: 0; }
 .pm-rdv, .pm-creneau { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px dashed var(--papier-ligne); }
-.pm-heure { font: 15px "Special Elite", monospace; display: grid; line-height: 1.2; }
+.pm-heure { font: 15px var(--f-etiquette); display: grid; line-height: 1.2; }
 .pm-heure small { font-size: 13px; color: var(--encre-douce); }
 .pm-quoi { display: grid; min-width: 0; }
-.pm-quoi b { font: 19px/1.2 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-quoi b { font: 19px/1.2 var(--f-main); font-weight: 400; overflow-wrap: anywhere; }
 .pm-quoi small { font-size: 13px; color: var(--encre-douce); overflow-wrap: anywhere; }
 .pm-passes { margin-top: 14px; }
-.pm-passes summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-passes summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 15px var(--f-etiquette); color: var(--encre-douce); }
 .pm-passes .pm-quoi b { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--encre) 35%, transparent); }
 
 /* ---------- Habitudes : la carte de pointage ---------- */
@@ -83,12 +83,12 @@
 .pm-hab-tete, .pm-hab { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; align-items: center; }
 .pm-hab-tete > span:first-child, .pm-hab-nom { grid-column: 1 / -1; }
 .pm-hab-tete > span:first-child { position: absolute; }
-.pm-hab-tete span { display: grid; justify-items: center; font: 13px/1.1 "Special Elite", monospace; }
+.pm-hab-tete span { display: grid; justify-items: center; font: 13px/1.1 var(--f-etiquette); }
 .pm-hab-tete span small { font-size: 13px; }
 .pm-hab-tete .pm-auj { color: var(--accent); font-weight: 700; }
 .pm-hab { border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding: 4px 0; }
 .pm-hab-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; }
-.pm-hab-nom b { font: 19px/1.15 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-hab-nom b { font: 19px/1.15 var(--f-main); font-weight: 400; overflow-wrap: anywhere; }
 .pm-hab-nom small { font-size: 13px; }
 .pm-hab-nom .pm-petit-btn { min-height: 32px; padding: 0; margin-right: 4px; }
 .pm-hab span[role="cell"] { display: grid; place-items: center; }
@@ -120,7 +120,7 @@
 .pm-onglets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 10px; }
 .pm-onglets button {
   min-height: 44px; padding: 0; border: 1.5px solid var(--encre-douce); border-radius: 6px 6px 2px 2px; background: var(--papier);
-  color: var(--encre); font: 14px "Special Elite", monospace; cursor: pointer; text-transform: capitalize;
+  color: var(--encre); font: 14px var(--f-etiquette); cursor: pointer; text-transform: capitalize;
 }
 .pm-onglets button.pm-auj { border-color: var(--accent); color: var(--accent); }
 .pm-onglets button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); transform: translateY(-2px); }
@@ -160,13 +160,13 @@
   color: #2a1a0c; box-shadow: var(--ombre); border-top: 3px solid #d0645c;
 }
 [data-amb="nuit"] .pm-fiche { background-color: #e9e1cf; }
-.pm-fiche h3 { margin: 0 70px 4px 0; font: 22px/1.15 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.pm-fiche h3 { margin: 0 70px 4px 0; font: 22px/1.15 var(--f-main); overflow-wrap: anywhere; }
 .pm-fiche .pm-tampon { color: #a0221b; border-color: #a0221b; transform: rotate(-6deg); font-size: 15px; }
 .pm-meta { margin: 0 0 6px; font-size: 14px; color: #5a4630; }
 .pm-jauge { height: 10px; border-radius: 5px; background: rgba(42,26,12,.12); overflow: hidden; margin-bottom: 6px; }
 .pm-jauge span { display: block; height: 100%; background: #5f7d36; border-radius: 5px; transition: width .3s ease-out; }
 .pm-etapes { list-style: none; margin: 0; padding: 0; }
-.pm-etapes label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px "Patrick Hand", cursive; cursor: pointer; }
+.pm-etapes label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 18px var(--f-main); cursor: pointer; }
 .pm-etapes input:checked + span { text-decoration: line-through; color: #6d5a44; }
 .pm-fiche .pm-petit-btn { color: #5a4630; }
 .pm-fiche.fini { opacity: .9; }
@@ -184,14 +184,14 @@
 
 /* ---------- Piste d'humeurs : le nuancier du mois ---------- */
 .pm-mois-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 6px; }
-.pm-mois-nav b { font: 17px "Special Elite", monospace; font-weight: 400; text-transform: capitalize; }
+.pm-mois-nav b { font: 17px var(--f-etiquette); font-weight: 400; text-transform: capitalize; }
 .pm-mois-nav .pm-petit-btn:disabled { opacity: .35; cursor: default; }
 .pm-mois { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.pm-jsem { text-align: center; font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-jsem { text-align: center; font: 13px var(--f-etiquette); color: var(--encre-douce); }
 .pm-pastille {
   position: relative; aspect-ratio: 1; min-height: 40px; padding: 0; border: 1.5px dashed color-mix(in srgb, var(--encre) 30%, transparent);
   border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%; background: transparent; color: var(--encre-douce);
-  font: 13px "Special Elite", monospace; cursor: pointer; transform: rotate(var(--t, 0deg));
+  font: 13px var(--f-etiquette); cursor: pointer; transform: rotate(var(--t, 0deg));
 }
 .pm-pastille.teinte { border: 0; background: var(--c); color: #1c120b; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
 .pm-pastille.pm-auj { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -202,15 +202,15 @@
 .pm-bilan i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
 .pm-choix-humeur { margin-top: 12px; border-top: 1.5px dashed var(--encre-douce); padding-top: 10px; }
 .pm-choix-humeur fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.pm-choix-humeur legend { padding: 0; margin-bottom: 6px; font: 16px "Special Elite", monospace; }
+.pm-choix-humeur legend { padding: 0; margin-bottom: 6px; font: 16px var(--f-etiquette); }
 .pm-encres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .pm-encres label { position: relative; cursor: pointer; }
 .pm-encres input { position: absolute; opacity: 0; inset: 0; margin: 0; }
-.pm-encres span { display: grid; place-items: center; min-height: 44px; padding: 2px 4px; border-radius: 6px; background: var(--c); color: #1c120b; font: 17px/1.05 "Patrick Hand", cursive; text-align: center; border: 2px solid transparent; }
+.pm-encres span { display: grid; place-items: center; min-height: 44px; padding: 2px 4px; border-radius: 6px; background: var(--c); color: #1c120b; font: 17px/1.05 var(--f-main); text-align: center; border: 2px solid transparent; }
 .pm-encres input:checked + span { border-color: var(--encre); box-shadow: 0 0 0 2px var(--papier) inset; transform: rotate(-2deg); }
 .pm-encres input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
 .pm-mot { display: grid; gap: 2px; margin: 10px 0; }
-.pm-mot > span { font: 13px "Special Elite", monospace; color: var(--encre-douce); }
+.pm-mot > span { font: 13px var(--f-etiquette); color: var(--encre-douce); }
 .pm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 @media (min-width: 640px) { .pm-pastille { min-height: 52px; } .pm-mois { gap: 6px; } }
 
@@ -222,15 +222,15 @@
 .pm-traitement { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; border-bottom: 1px dashed var(--papier-ligne); }
 .pm-traitement label { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; min-width: 0; }
 .pm-traitement label span { display: grid; min-width: 0; }
-.pm-traitement b { font: 19px/1.15 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; }
+.pm-traitement b { font: 19px/1.15 var(--f-main); font-weight: 400; overflow-wrap: anywhere; }
 .pm-traitement small { font-size: 13px; color: var(--encre-douce); }
-.pm-pris { grid-column: 1; grid-row: 2; margin: -6px 0 6px 32px; font: 13px "Special Elite", monospace; color: #4f7a3c; }
+.pm-pris { grid-column: 1; grid-row: 2; margin: -6px 0 6px 32px; font: 13px var(--f-etiquette); color: #4f7a3c; }
 [data-amb="nuit"] .pm-pris { color: #9fca86; }
 .pm-pris:empty { display: none; }
 .pm-traitement .pm-petit-btn { grid-column: 2; grid-row: 1; }
 .pm-notes-sante li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; border-bottom: 1px dashed var(--papier-ligne); padding: 4px 0; }
 .pm-quoi .pm-ligne-sorte { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-bottom: 2px; }
-.pm-sorte { display: inline-block; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 3px; font: 13px "Special Elite", monospace; transform: rotate(-2deg); color: #6f8f8a; }
+.pm-sorte { display: inline-block; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 3px; font: 13px var(--f-etiquette); transform: rotate(-2deg); color: #6f8f8a; }
 .pm-sorte-symptome { color: var(--accent); }
 .pm-sorte-medecin { color: #7d4f7e; }
 [data-amb="nuit"] .pm-sorte-medecin { color: #c99bd0; }
@@ -260,7 +260,7 @@
 .pm-filtres { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .pm-filtres button {
   min-height: 40px; padding: 4px 12px; border: 1.5px solid var(--encre-douce); border-radius: 999px; background: transparent;
-  color: var(--encre); font: 14px "Special Elite", monospace; cursor: pointer;
+  color: var(--encre); font: 14px var(--f-etiquette); cursor: pointer;
 }
 .pm-filtres button small { font-size: 13px; color: var(--encre-douce); }
 .pm-filtres button[aria-pressed="true"] { background: var(--encre); color: var(--papier); border-color: var(--encre); }
@@ -273,8 +273,8 @@
 }
 [data-amb="nuit"] .pm-carte { background: color-mix(in srgb, var(--papier) 85%, #fff); }
 .pm-carte-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; }
-.pm-carte-tete b { font: 21px/1.15 "Patrick Hand", cursive; font-weight: 400; overflow-wrap: anywhere; min-width: 0; }
-.pm-alerte { padding: 0 6px; border: 2px solid var(--accent); border-radius: 3px; color: var(--accent); font: 13px "Special Elite", monospace; transform: rotate(-3deg); white-space: nowrap; }
+.pm-carte-tete b { font: 21px/1.15 var(--f-main); font-weight: 400; overflow-wrap: anywhere; min-width: 0; }
+.pm-alerte { padding: 0 6px; border: 2px solid var(--accent); border-radius: 3px; color: var(--accent); font: 13px var(--f-etiquette); transform: rotate(-3deg); white-space: nowrap; }
 .pm-carte .pm-meta { color: var(--encre-douce); margin: 2px 0 6px; overflow-wrap: anywhere; }
 .pm-carte .pm-meta a { color: inherit; }
 .pm-carte-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-top: 1px dashed var(--papier-ligne); margin-top: 6px; padding-top: 4px; }
@@ -294,7 +294,7 @@
 .pm-ajout-idee { grid-template-columns: minmax(0, 1fr) auto; margin: 0; padding: 16px; }
 .pm-ajout-idee textarea {
   width: 100%; min-height: 64px; padding: 8px 10px; border: 0; border-bottom: 2px dashed var(--encre-douce); background: rgba(255,255,255,.35);
-  color: inherit; font: 19px/1.3 "Patrick Hand", cursive; resize: vertical;
+  color: inherit; font: 19px/1.3 var(--f-main); resize: vertical;
 }
 [data-amb="nuit"] .pm-ajout-idee textarea { background: rgba(255,255,255,.05); }
 .pm-postits { list-style: none; margin: 0; padding: 4px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; }
@@ -303,10 +303,10 @@
   background: var(--fond-idee); transform: rotate(var(--r, 0deg)); box-shadow: 0 8px 14px -8px rgba(40,20,5,.55); border-radius: 2px 2px 12px 2px;
 }
 .pm-idee::before { content: ""; position: absolute; top: -6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f19a8f, #b3261e 60%, #6e140f); box-shadow: 0 2px 2px rgba(0,0,0,.35); }
-.pm-idee p { margin: 0 0 6px; font: 19px/1.25 "Patrick Hand", cursive; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+.pm-idee p { margin: 0 0 6px; font: 19px/1.25 var(--f-main); white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
 .pm-idee small { font-size: 13px; color: #5a4630; }
 .pm-idee-pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 6px; }
-.pm-idee-pied .pm-petit-btn, .pm-idee-pied a { color: #4a3826; padding: 0; font: 13px "Special Elite", monospace; display: inline-flex; align-items: center; min-height: 44px; }
+.pm-idee-pied .pm-petit-btn, .pm-idee-pied a { color: #4a3826; padding: 0; font: 13px var(--f-etiquette); display: inline-flex; align-items: center; min-height: 44px; }
 .pm-vide-mur { color: var(--encre); margin-left: 4px; }
 @media (max-width: 420px) { .pm-postits { grid-template-columns: 1fr 1fr; } .pm-idee { min-height: 130px; } }
 
@@ -314,9 +314,9 @@
 .pm-pensee-form textarea {
   width: 100%; min-height: 110px; padding: 10px; border: 0; border-bottom: 2px dashed var(--encre-douce); border-radius: 0;
   background: repeating-linear-gradient(180deg, transparent 0 27px, var(--papier-ligne) 27px 28px); color: inherit;
-  font: 20px/28px "Patrick Hand", cursive; resize: vertical;
+  font: 20px/28px var(--f-main); resize: vertical;
 }
-.pm-question { margin: 0 0 6px; font: 15px "Special Elite", monospace; color: var(--accent); }
+.pm-question { margin: 0 0 6px; font: 15px var(--f-etiquette); color: var(--accent); }
 .pm-pensee-form .pm-actions { margin-top: 10px; }
 .pm-billets-plies { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
 .pm-billets-plies li {
@@ -325,7 +325,7 @@
   box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 8px 14px -10px rgba(40,20,5,.5); border: 1px solid var(--papier-ligne);
 }
 .pm-billets-plies li::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed color-mix(in srgb, var(--encre) 18%, transparent); }
-.pm-pensee { margin: 0; font: 19px/1.35 "Patrick Hand", cursive; white-space: pre-wrap; overflow-wrap: anywhere; position: relative; z-index: 1; }
+.pm-pensee { margin: 0; font: 19px/1.35 var(--f-main); white-space: pre-wrap; overflow-wrap: anywhere; position: relative; z-index: 1; }
 .pm-pensee-pied { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .pm-pensee-pied small { font-size: 13px; color: var(--encre-douce); }
 
@@ -339,16 +339,16 @@
 }
 .pm-images li > .scotch { top: -10px; left: 50%; }
 .pm-images img { display: block; width: 100%; height: auto; }
-.pm-legende { width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: none; color: #2a1a0c; font: 17px "Patrick Hand", cursive; text-align: center; }
+.pm-legende { width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: none; color: #2a1a0c; font: 17px var(--f-main); text-align: center; }
 .pm-images .pm-petit-btn { display: block; margin: 0 auto; color: #5a4630; }
 @media (min-width: 900px) { .pm-images { columns: 3 200px; } }
 
 /* ---------- Social : le répertoire ---------- */
 .pm-annivs { margin: 0 0 14px; padding: 10px 12px; background: var(--postit); color: #2a1a0c; transform: rotate(-.8deg); box-shadow: 0 6px 12px -8px rgba(40,20,5,.5); }
-.pm-annivs h3 { margin: 0 0 4px; font: 15px "Special Elite", monospace; }
+.pm-annivs h3 { margin: 0 0 4px; font: 15px var(--f-etiquette); }
 .pm-annivs ul { list-style: none; margin: 0; padding: 0; }
-.pm-annivs li { font: 18px "Patrick Hand", cursive; }
-.pm-annivs li span { font: 13px "Special Elite", monospace; }
-.pm-note-perso { margin: 0 0 4px; font: 17px "Patrick Hand", cursive; color: var(--encre-douce); }
+.pm-annivs li { font: 18px var(--f-main); }
+.pm-annivs li span { font: 13px var(--f-etiquette); }
+.pm-note-perso { margin: 0 0 4px; font: 17px var(--f-main); color: var(--encre-douce); }
 .pm-gens .btn-sobre { min-height: 44px; padding: 6px 12px; font-size: 15px; }
 .pm-gens .btn-sobre:disabled { opacity: .5; }

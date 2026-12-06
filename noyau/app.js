@@ -4,7 +4,7 @@ import { MALLES, malle } from './malles.js';
 import { brancherDecor, appliquerDecor, lireDecor, UNIVERS } from './decor.js';
 import { installerNavigation } from './navigation.js';
 import * as arbre from './arbre.js';
-import { esc, $, lireCarnet } from './commun.js';
+import { esc, $, lireCarnet, feuille } from './commun.js';
 import { espaceDeRoute } from './espaces.js';
 // carton ouvert, dessiné pour la Boîte vide
 const CARTON = `<svg class="carton-vide" viewBox="0 0 160 120" aria-hidden="true">
@@ -516,7 +516,7 @@ async function route() {
   else if (a === 'admin') { const { rendreAdmin } = await import('./admin.js'); await rendreAdmin(vue, b, h.split('/').slice(2).join('/'), { barre, pied, toast }); }
   else if (a === 'ressources') { const m = await import('./menus.js'); await m.rendreRessources(vue, b, { pied: pied() }); }
   else if (a === 'deco') { const { rendreAtelier } = await import('./atelier.js'); await rendreAtelier(vue, { barre, pied, toast }); }
-  else if (espace) { espaceOuvert = espace; await espace.rendre(await espace.module(), vue, { pied: pied(), toast }, chemin); }
+  else if (espace) { espaceOuvert = espace; const [m] = await Promise.all([espace.module(), ...(espace.styles || []).map(feuille)]); await espace.rendre(m, vue, { pied: pied(), toast }, chemin); }
   else if (a === 'cabinet') { const { rendreCabinet } = await import('./curiosites.js'); await rendreCabinet(vue, { barre, pied }); }
   else await vueAccueil();
   entrer();

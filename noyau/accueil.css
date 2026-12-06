@@ -18,12 +18,12 @@
 a.tuile { transition: transform .18s cubic-bezier(.2,.8,.3,1.1), box-shadow .18s ease-out; }
 a.tuile:active { transform: translateY(2px) scale(.99); }
 @media (hover: hover) { a.tuile:hover { transform: translateY(-3px) rotate(-.3deg); box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 22px 30px -14px rgba(40,20,5,.65); } }
-.t-titre { margin: 0 0 8px; font: 400 21px/1.15 "Permanent Marker", cursive; letter-spacing: .01em; }
-.t-section { margin: 34px 0 12px; font: 400 26px/1 "Permanent Marker", cursive; color: var(--encre); }
+.t-titre { margin: 0 0 8px; font: 400 21px/1.15 var(--f-titre); letter-spacing: .01em; }
+.t-section { margin: 34px 0 12px; font: 400 26px/1 var(--f-titre); color: var(--encre); }
 .lien { padding: 0; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .tuile .petit { font-size: 14px; }
 .t-loge .petit, .t-cours .petit, .t-temps .petit, .t-musique .petit, .t-lucarne .petit { color: inherit; opacity: .88; }
-.tuile input:not([type="checkbox"]):not([type="radio"]) { font: 16px "Special Elite", monospace; min-height: 44px; padding: 0 10px; border: 1.5px solid currentColor; border-radius: 4px; background: rgba(255,255,255,.55); color: var(--encre); min-width: 0; }
+.tuile input:not([type="checkbox"]):not([type="radio"]) { font: 16px var(--f-etiquette); min-height: 44px; padding: 0 10px; border: 1.5px solid currentColor; border-radius: 4px; background: rgba(255,255,255,.55); color: var(--encre); min-width: 0; }
 [data-amb="nuit"] .tuile input:not([type="checkbox"]):not([type="radio"]) { background: rgba(0,0,0,.25); }
 
 /* Spans : téléphone (2 colonnes) */
@@ -43,7 +43,7 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
   box-shadow: 0 -6px 12px rgba(0,0,0,.35), inset 0 3px 0 rgba(255,230,190,.25); }
 .lu-heure { flex: none; margin: 0; font: italic 400 clamp(54px, 15vw, 92px)/.8 "Bodoni Moda", serif; letter-spacing: -.02em; color: #fbf1df; text-shadow: 0 2px 0 rgba(0,0,0,.35); font-variant-numeric: lining-nums; }
 .lu-texte { flex: 1 1 150px; min-width: 0; padding-bottom: 4px; }
-.lu-salut { margin: 0; font: 22px/1.1 "Patrick Hand", cursive; }
+.lu-salut { margin: 0; font: 22px/1.1 var(--f-main); }
 .lu-date { margin: 2px 0 0; font-size: 15px; }
 .lu-temps { margin: 2px 0 0; font-size: 14px; color: #f0dcc0; }
 
@@ -109,13 +109,13 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .cal-fleche svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .cal-grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; background: var(--papier); }
 .cal-grille .js { font-size: 13px; opacity: .7; padding: 2px 0 4px; }
-.case { position: relative; min-height: 44px; border: 0; background: none; color: inherit; font: 17px "Special Elite", monospace; cursor: pointer; border-radius: 6px; font-variant-numeric: tabular-nums; }
+.case { position: relative; min-height: 44px; border: 0; background: none; color: inherit; font: 17px var(--f-etiquette); cursor: pointer; border-radius: 6px; font-variant-numeric: tabular-nums; }
 .case.vide { cursor: default; }
 .case i { position: absolute; left: 50%; bottom: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3f6b8f; }
 /* une page de journal ce jour-là : un petit trait de plume en haut à droite */
 .case .cal-plume { position: absolute; top: 5px; right: 6px; width: 9px; height: 3px; border-radius: 2px 0 2px 0; background: currentColor; opacity: .7; transform: rotate(-35deg); }
 .cal-journal { margin-top: 10px; font-size: 16px; }
-.cal-journal h4 { margin: 0 0 4px; font: 17px "Special Elite", monospace; }
+.cal-journal h4 { margin: 0 0 4px; font: 17px var(--f-etiquette); }
 .cal-journal ul { margin: 0 0 6px; padding-left: 18px; }
 .cal-journal a { display: inline-block; min-height: 32px; padding: 4px 0; color: inherit; }
 .case.choisi { background: rgba(247,226,124,.65); }
@@ -125,12 +125,12 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 [data-amb="nuit"] .case.aujourdhui::after { border-color: #ffb0a4; }
 .case.aujourdhui::after { content: ""; position: absolute; inset: 3px 4px; border: 2px solid var(--accent); border-radius: 52% 46% 55% 44%; transform: rotate(-9deg); pointer-events: none; }
 .cal-jour { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed var(--encre-douce); }
-.cal-jour h3, .cal-avenir h3 { margin: 0 0 6px; font: 20px "Patrick Hand", cursive; }
+.cal-jour h3, .cal-avenir h3 { margin: 0 0 6px; font: 20px var(--f-main); }
 .rdv { margin: 0 0 8px; padding: 0; list-style: none; }
 .rdv li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--papier-ligne); }
 .rdv-h { flex: none; width: 64px; font-size: 14px; color: var(--accent); }
-.rdv-t { flex: 1; min-width: 0; font: 19px/1.2 "Patrick Hand", cursive; overflow-wrap: anywhere; }
-.rdv-x { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: 22px/1 "Special Elite", monospace; cursor: pointer; }
+.rdv-t { flex: 1; min-width: 0; font: 19px/1.2 var(--f-main); overflow-wrap: anywhere; }
+.rdv-x { flex: none; min-width: 44px; min-height: 44px; border: 0; background: none; color: inherit; font: 22px/1 var(--f-etiquette); cursor: pointer; }
 .rdv-x.sur { font-size: 13px; color: var(--accent); }
 .rdv-ajout { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 .rdv-ajout input[name="titre"] { grid-column: 1 / -1; }
@@ -150,7 +150,7 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .metre { position: relative; height: 16px; margin-top: 4px; border-radius: 3px; background: #15100c; box-shadow: inset 0 2px 3px rgba(0,0,0,.6); overflow: hidden; }
 .metre span { position: absolute; inset: 0 auto 0 0; background: repeating-linear-gradient(90deg, rgba(40,25,5,.75) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(40,25,5,.75) 0 1.5px, transparent 1.5px 40px), linear-gradient(#f5d35c, #e2b12f); background-size: auto 6px, auto 11px, auto; background-repeat: repeat-x; background-position: 0 0, 0 0, 0 0; border-radius: 3px 0 0 3px; box-shadow: 2px 0 0 #8a6a1b; }
 .vie { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(243,233,214,.3); }
-.vie h3 { margin: 0 0 8px; font: 19px "Patrick Hand", cursive; }
+.vie h3 { margin: 0 0 8px; font: 19px var(--f-main); }
 .vie-points { display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; max-width: 300px; }
 .vie-points i { aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(243,233,214,.45); }
 .vie-points i.v { background: #f5d35c; border-color: #f5d35c; }
@@ -164,10 +164,10 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .t-priorites { padding: 26px 16px 14px; background: var(--postit); color: #2a2110; border-radius: 2px; transform: rotate(-.6deg);
   box-shadow: 0 1px 1px rgba(0,0,0,.15), 0 18px 22px -12px rgba(0,0,0,.55); }
 .prio { margin: 0 0 8px; padding: 0; list-style: none; }
-.prio label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 21px/1.2 "Patrick Hand", cursive; }
+.prio label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 21px/1.2 var(--f-main); }
 .prio input { flex: none; width: 22px; height: 22px; accent-color: #2a2110; }
 .prio input:checked + span { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .6; }
-.prio-vide { font: 20px/1.3 "Patrick Hand", cursive; margin: 0 0 10px; }
+.prio-vide { font: 20px/1.3 var(--f-main); margin: 0 0 10px; }
 .prio-ajout { display: flex; gap: 6px; }
 .prio-ajout input { flex: 1; border-color: rgba(42,33,16,.5) !important; background: rgba(255,255,255,.4) !important; color: #2a2110 !important; }
 .prio-ajout .btn-sobre { min-width: 44px; justify-content: center; color: #2a2110; border-color: rgba(42,33,16,.5); font-size: 20px; }
@@ -178,7 +178,7 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .spirale { position: absolute; top: -6px; left: 12px; right: 12px; height: 16px; background: radial-gradient(circle at 50% 70%, #6b6b6b 3px, transparent 3.5px) 0 0 / 18px 16px repeat-x; }
 .spirale::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 6px; background: radial-gradient(circle, #ddd 2.5px, transparent 3px) 0 0 / 18px 6px repeat-x; }
 .liste-courses { margin: 0; padding: 0; list-style: none; }
-.liste-courses li { position: relative; padding-left: 22px; font: 19px/28px "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.liste-courses li { position: relative; padding-left: 22px; font: 19px/28px var(--f-main); overflow-wrap: anywhere; }
 .liste-courses li::before { content: ""; position: absolute; left: 0; top: 7px; width: 13px; height: 13px; border: 1.5px solid #2a1c12; border-radius: 2px; }
 .co-achats { margin: 8px 0 0; font-size: 13px; color: #5a4636; }
 
@@ -200,12 +200,12 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .t-boite { background: linear-gradient(#c49763, #b0844f); color: #2a1c12; border-radius: 3px; }
 .t-boite::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: rgba(255,240,210,.35); }
 .mini-postits { display: grid; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; }
-.mini-postits li { padding: 6px 8px; background: var(--postit); font: 16px/1.2 "Patrick Hand", cursive; transform: rotate(var(--r)); box-shadow: 0 3px 5px -2px rgba(0,0,0,.4); overflow-wrap: anywhere; }
+.mini-postits li { padding: 6px 8px; background: var(--postit); font: 16px/1.2 var(--f-main); transform: rotate(var(--r)); box-shadow: 0 3px 5px -2px rgba(0,0,0,.4); overflow-wrap: anywhere; }
 
 /* ---------- Les cours : le petit ordinateur ---------- */
 .t-cours { display: flex; align-items: center; gap: 14px; background: #4f5a46; color: #eef0e3; }
 .ecran-mini { flex: none; display: grid; place-items: center; width: 96px; height: 76px; padding: 6px; background: #e4dcc8; border-radius: 8px; box-shadow: inset 0 0 0 2px #8d8370; }
-.ecran-mini span { display: block; width: 100%; height: 100%; padding: 6px 8px; background: #14301a; color: #b8ffb0; border-radius: 4px; font: 12px/1.15 "Special Elite", monospace; }
+.ecran-mini span { display: block; width: 100%; height: 100%; padding: 6px 8px; background: #14301a; color: #b8ffb0; border-radius: 4px; font: 12px/1.15 var(--f-etiquette); }
 .ecran-mini i { font-style: normal; }
 .t-cours .t-titre { margin-bottom: 2px; }
 .t-cours p { margin: 0; }
@@ -268,7 +268,7 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .tb-jauge { display: block; height: 9px; border: 1.5px solid #5a4520; border-radius: 2px; overflow: hidden; }
 .tb-jauge i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, #6f7d3a 0 5px, #93a05f 5px 8px); }
 .tb-bas { margin: 2px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-.tb-noter { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 4px; background: #2e2412; color: #f3e9cb; font: 15px "Special Elite", monospace; cursor: pointer; }
+.tb-noter { min-height: 44px; padding: 6px 12px; border: 0; border-radius: 4px; background: #2e2412; color: #f3e9cb; font: 15px var(--f-etiquette); cursor: pointer; }
 .tb-tirelire { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: inherit; }
 
 /* ---------- Aujourd'hui (lot C de l'audit) : la page du jour d'un agenda papier, posée sous la lucarne ----------
@@ -279,21 +279,21 @@ a.tuile:active { transform: translateY(2px) scale(.99); }
 .t-aujourdhui[aria-busy="true"] { min-height: 120px; }
 .aj-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 6px; }
 .aj-tete .t-titre { margin: 0; }
-.aj-date { margin: 0; padding: 1px 8px; border: 2px solid #a3271c; border-radius: 3px; color: #a3271c; font: 15px "Special Elite", monospace; transform: rotate(-1.5deg); }
+.aj-date { margin: 0; padding: 1px 8px; border: 2px solid #a3271c; border-radius: 3px; color: #a3271c; font: 15px var(--f-etiquette); transform: rotate(-1.5deg); }
 .aj-groupes { display: grid; gap: 10px; }
 .aj-groupe { min-width: 0; }
-.aj-groupe h3 { display: flex; align-items: center; min-height: 32px; margin: 0 0 2px; font: 13px "Special Elite", monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b4d2e; }
+.aj-groupe h3 { display: flex; align-items: center; min-height: 32px; margin: 0 0 2px; font: 13px var(--f-etiquette); letter-spacing: .08em; text-transform: uppercase; color: #6b4d2e; }
 .aj-groupe h3 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .aj-groupe h3 a::after { content: "›"; margin-left: 6px; font-size: 16px; }
 .aj-groupe ul { list-style: none; margin: 0; padding: 0; }
 .aj-groupe li > a, .aj-groupe li > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; margin: 0; padding: 6px 0; color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(60,40,20,.18); }
 .aj-groupe li > a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.aj-groupe small { flex: 0 0 auto; font: 13px "Special Elite", monospace; color: #7a5c3c; }
-.aj-groupe span { flex: 1 1 14ch; min-width: 0; font: 19px/1.2 "Patrick Hand", cursive; overflow-wrap: anywhere; }
-.aj-vide { margin: 4px 0; font: 17px "Patrick Hand", cursive; color: #6f5a44; }
-.aj-action { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; color: #a3271c; font: 15px "Special Elite", monospace; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.aj-groupe small { flex: 0 0 auto; font: 13px var(--f-etiquette); color: #7a5c3c; }
+.aj-groupe span { flex: 1 1 14ch; min-width: 0; font: 19px/1.2 var(--f-main); overflow-wrap: anywhere; }
+.aj-vide { margin: 4px 0; font: 17px var(--f-main); color: #6f5a44; }
+.aj-action { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; border: 0; background: none; color: #a3271c; font: 15px var(--f-etiquette); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* Le bouton pour replier le décor : au téléphone seulement (la lucarne, l'éphéméride et l'horloge prennent l'écran) */
-.replier-decor { display: block; margin: -4px auto 10px 0; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--encre); font: 14px "Special Elite", monospace; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.replier-decor { display: block; margin: -4px auto 10px 0; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--encre); font: 14px var(--f-etiquette); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 759px) {
   .decor-replie .t-lucarne .vitre, .decor-replie .t-ephemeride, .decor-replie .t-horloge { display: none; }
   .decor-replie .t-lucarne { padding-top: 4px; }
