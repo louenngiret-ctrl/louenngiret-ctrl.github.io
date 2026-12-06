@@ -19,7 +19,7 @@
   background: radial-gradient(circle, #f3e8c8 55%, #d9c896 56%, #d9c896 60%, #f3e8c8 61%); box-shadow: 0 0 0 2px #8b7442; }
 .eco-medaillon img { width: 64%; height: auto; }
 .eco-fil { position: relative; font-size: 13px; opacity: .8; } .eco-fil a { display: inline-flex; align-items: center; min-height: 32px; color: inherit; }
-.eco-billet h1 { position: relative; margin: 2px 0 0; font: 400 28px/1.1 "Permanent Marker", cursive; color: #3a2c12; }
+.eco-billet h1 { position: relative; margin: 2px 0 0; font: 400 28px/1.1 var(--f-titre); color: #3a2c12; }
 .eco-solde-l { position: relative; margin: 8px 0 0; font: italic 16px/1.2 "Bodoni Moda", Georgia, serif; }
 .eco-solde { position: relative; margin: 0; font: 600 clamp(36px, 11vw, 58px)/1.05 "Bodoni Moda", Georgia, serif; letter-spacing: -.01em; }
 .eco-billet.negatif .eco-solde { color: #8f1d16; }
@@ -41,8 +41,8 @@
 .eco-onglet.actif { background: var(--papier); transform: none; box-shadow: 0 -2px 4px rgba(0, 0, 0, .12); font-weight: 700; }
 .eco-feuille { position: relative; padding: 16px 14px 22px; background: var(--papier); color: var(--encre); border-radius: 0 0 6px 6px; box-shadow: var(--ombre);
   background-image: repeating-linear-gradient(transparent 0 31px, var(--papier-ligne) 31px 32px); }
-.eco-feuille h2, .eco-feuille h3 { font: 400 22px/1.15 "Permanent Marker", cursive; margin: 0 0 10px; }
-.eco-feuille h4 { font: 700 16px "Special Elite", monospace; margin: 16px 0 6px; }
+.eco-feuille h2, .eco-feuille h3 { font: 400 22px/1.15 var(--f-titre); margin: 0 0 10px; }
+.eco-feuille h4 { font: 700 16px var(--f-etiquette); margin: 16px 0 6px; }
 .eco-feuille a { color: inherit; }
 .eco-frise { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto 10px; opacity: .85; }
 [data-amb="nuit"] .eco-frise, [data-amb="nuit"] .eco-coin, [data-amb="nuit"] .eco-poste summary img, [data-amb="nuit"] .eco-vide img { filter: invert(.88) sepia(.3); }
@@ -54,14 +54,14 @@
 .eco-deux { display: grid; gap: 0 16px; }
 @media (min-width: 760px) { .eco-deux { grid-template-columns: 1fr 1fr; } }
 .eco-washi { display: inline-block; flex: 0 0 auto; width: 18px; height: 9px; background: var(--c); opacity: .85; transform: rotate(-8deg); margin-right: 8px; box-shadow: 0 1px 1px rgba(0, 0, 0, .2); }
-.eco-petit-btn, .eco-gros-btn, .eco-noter, .eco-mini, .eco-fleche, .eco-puce { font: 15px/1.1 "Special Elite", monospace; color: inherit; cursor: pointer; text-decoration: none; }
+.eco-petit-btn, .eco-gros-btn, .eco-noter, .eco-mini, .eco-fleche, .eco-puce { font: 15px/1.1 var(--f-etiquette); color: inherit; cursor: pointer; text-decoration: none; }
 .eco-petit-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 12px; border: 1.5px solid currentColor; border-radius: 4px; background: transparent; }
 .eco-gros-btn { min-height: 52px; padding: 8px 22px; border: 0; border-radius: 4px; background: var(--encre); color: var(--papier); font-size: 18px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
 .eco-gros-btn:active, .eco-noter:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
 .eco-mini { min-height: 44px; min-width: 44px; padding: 4px 8px; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
 .eco-mini.jeter, .eco-petit-btn.jeter { color: var(--accent); }
 .eco-noter { display: block; width: 100%; max-width: 420px; margin: 14px auto 0; min-height: 52px; border: 0; border-radius: 4px; background: var(--accent); color: #fff6ea; font-size: 18px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
-.eco-champ { width: 100%; min-height: 40px; padding: 4px 6px; border: 0; border-bottom: 1.5px dotted color-mix(in srgb, var(--encre) 55%, transparent); background: transparent; font: 16px "Special Elite", monospace; color: inherit; border-radius: 0; }
+.eco-champ { width: 100%; min-height: 40px; padding: 4px 6px; border: 0; border-bottom: 1.5px dotted color-mix(in srgb, var(--encre) 55%, transparent); background: transparent; font: 16px var(--f-etiquette); color: inherit; border-radius: 0; }
 .eco-champ:focus { outline: none; border-bottom: 2px solid var(--accent); background: color-mix(in srgb, var(--postit) 25%, transparent); }
 .eco-champ.faux { border-bottom-color: var(--accent); }
 .eco-cts { text-align: right; max-width: 96px; }
@@ -97,12 +97,12 @@
 .eco-recu .petit, .eco-recu p { color: #4d3a2c; }
 .eco-recu-l { position: relative; max-width: 460px; margin: 0 auto; }
 .eco-liasse { position: absolute; z-index: 1; right: 4px; top: -8px; width: 58px; height: auto; transform: rotate(14deg); pointer-events: none; }
-.eco-recu dt small { display: block; font-size: 12px; opacity: .7; font-weight: 400; }
-.eco-calcul summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 18px "Patrick Hand", cursive; }
+.eco-recu dt small { display: block; font-size: 13px; opacity: .7; font-weight: 400; }
+.eco-calcul summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 18px var(--f-main); }
 .eco-calcul dl { margin: 6px 0; display: grid; }
 .eco-calcul dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed color-mix(in srgb, var(--encre) 25%, transparent); }
 .eco-calcul dd { margin: 0; font-weight: 700; } .eco-calcul .total { font-size: 18px; border-bottom: 1.5px solid var(--encre); }
-.eco-prevision { margin: 12px 0 0; font: 18px/1.35 "Patrick Hand", cursive; }
+.eco-prevision { margin: 12px 0 0; font: 18px/1.35 var(--f-main); }
 .eco-apasser ul { list-style: none; margin: 0; padding: 0; }
 .eco-apasser li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-bottom: 1px dashed color-mix(in srgb, var(--encre) 25%, transparent); }
 .eco-apasser li > span { flex: 1 1 7em; min-width: 0; overflow-wrap: anywhere; } .eco-apasser li > b { white-space: nowrap; } .eco-apasser small { display: block; opacity: .7; }
@@ -113,7 +113,7 @@
 .eco-jauge { grid-column: 1 / -1; height: 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 60%, transparent); border-radius: 2px; overflow: hidden; background: color-mix(in srgb, var(--papier) 70%, #fff); }
 .eco-jauge i { display: block; height: 100%; background: repeating-linear-gradient(-45deg, var(--c) 0 6px, color-mix(in srgb, var(--c) 75%, #fff) 6px 9px); transition: width .3s ease-out; }
 .st-depasse .eco-jauge { border-color: var(--accent); }
-.eco-tampon { position: static; margin-left: 8px; padding: 0 5px; border: 2px solid currentColor; border-radius: 3px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; transform: rotate(-6deg); background: color-mix(in srgb, var(--papier) 80%, transparent); }
+.eco-tampon { position: static; margin-left: 8px; padding: 0 5px; border: 2px solid currentColor; border-radius: 3px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; transform: rotate(-6deg); background: color-mix(in srgb, var(--papier) 80%, transparent); }
 .t-ok { color: #4d6b2e; } .t-attention { color: #b0761c; } .t-depasse { color: var(--accent); } .t-libre { color: var(--encre-douce); }
 [data-amb="nuit"] .t-ok { color: #a7c47a; } [data-amb="nuit"] .t-attention { color: #e6b35a; }
 .eco-lien-bas { margin: 12px 0 0; text-align: right; }
@@ -122,9 +122,9 @@
 .eco-anneau svg { width: 120px; height: 120px; transform: rotate(-90deg) scaleY(-1); }
 .eco-anneau ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .eco-anneau li { display: flex; align-items: center; gap: 2px; padding: 2px 0; } .eco-anneau li span { flex: 1; }
-.eco-anneau.vide { display: block; } .eco-anneau.vide p { margin: 0; font: 18px "Patrick Hand", cursive; }
+.eco-anneau.vide { display: block; } .eco-anneau.vide p { margin: 0; font: 18px var(--f-main); }
 .eco-barres { margin: 0; } .eco-barres svg { width: 100%; height: auto; max-height: 170px; }
-.eco-barres .r-e { fill: #6f7d3a; } .eco-barres .r-d { fill: #b8913f; } .eco-barres text { font: 9px "Special Elite", monospace; fill: currentColor; text-anchor: middle; opacity: .7; }
+.eco-barres .r-e { fill: #6f7d3a; } .eco-barres .r-d { fill: #b8913f; } .eco-barres text { font: 9px var(--f-etiquette); fill: currentColor; text-anchor: middle; opacity: .7; }
 .eco-barres .courant text { opacity: 1; font-weight: 700; }
 .eco-barres figcaption { font-size: 13px; display: flex; gap: 14px; }
 .lg-e::before, .lg-d::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; background: #6f7d3a; }
@@ -132,17 +132,17 @@
 
 /* ---------- Journal ---------- */
 .eco-filtres { display: grid; gap: 8px; margin-bottom: 12px; }
-.eco-cherche { width: 100%; min-height: 44px; padding: 6px 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px "Special Elite", monospace; color: inherit; }
+.eco-cherche { width: 100%; min-height: 44px; padding: 6px 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px var(--f-etiquette); color: inherit; }
 .eco-puces { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .eco-puce { flex: 0 0 auto; min-height: 40px; padding: 4px 12px; border: 1.5px solid color-mix(in srgb, var(--c, var(--encre)) 70%, var(--encre)); border-radius: 3px; background: none; }
 .eco-puce.actif { background: var(--c, var(--encre)); color: #fff8ea; }
-.eco-jour h3 { display: flex; justify-content: space-between; gap: 8px; font: 700 15px "Special Elite", monospace; text-transform: capitalize; margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1.5px solid var(--encre); }
+.eco-jour h3 { display: flex; justify-content: space-between; gap: 8px; font: 700 15px var(--f-etiquette); text-transform: capitalize; margin: 14px 0 4px; padding-bottom: 4px; border-bottom: 1.5px solid var(--encre); }
 .eco-jour ul { list-style: none; margin: 0; padding: 0; }
 .eco-ticket-l { display: flex; width: 100%; align-items: center; gap: 4px; min-height: 52px; padding: 6px 0; border: 0; border-bottom: 1px dashed color-mix(in srgb, var(--encre) 25%, transparent); background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 .eco-ticket-l > span { flex: 1; display: grid; } .eco-ticket-l small { font-size: 13px; opacity: .7; }
 .eco-montant { white-space: nowrap; } .eco-montant.entree { color: #4d6b2e; }
 [data-amb="nuit"] .eco-montant.entree { color: #a7c47a; }
-.eco-vide { text-align: center; padding: 20px 0; } .eco-vide img { width: 110px; height: auto; } .eco-vide p { font: 19px "Patrick Hand", cursive; }
+.eco-vide { text-align: center; padding: 20px 0; } .eco-vide img { width: 110px; height: auto; } .eco-vide p { font: 19px var(--f-main); }
 .eco-actions-bas { display: grid; gap: 10px; justify-items: center; }
 
 /* ---------- Fixes ---------- */
@@ -157,16 +157,16 @@
 .eco-f-btns { grid-area: btns; display: flex; justify-content: flex-end; }
 @media (min-width: 760px) { .eco-fixes li { grid-template-columns: auto 1fr 110px 130px 50px auto; grid-template-areas: "w nom jour cts actif btns"; } }
 .eco-ajout { display: grid; grid-template-columns: 1fr 96px; gap: 8px; margin-top: 10px; }
-.eco-ajout input, .eco-ajout select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px "Special Elite", monospace; color: inherit; }
+.eco-ajout input, .eco-ajout select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 16px var(--f-etiquette); color: inherit; }
 .eco-ajout .eco-petit-btn { grid-column: 1 / -1; }
 @media (min-width: 760px) { .eco-ajout { grid-template-columns: 1fr 100px 100px 170px auto; } .eco-ajout .eco-petit-btn { grid-column: auto; } }
 
 /* ---------- Postes et projets (des pochettes qui s'ouvrent) ---------- */
 .eco-poste { margin: 0 0 12px; border: 1.5px solid color-mix(in srgb, var(--encre) 30%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 88%, #fff); }
-.eco-poste summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 12px; cursor: pointer; list-style: none; font: 400 20px "Permanent Marker", cursive; }
+.eco-poste summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 12px; cursor: pointer; list-style: none; font: 400 20px var(--f-titre); }
 .eco-poste summary::-webkit-details-marker { display: none; }
 .eco-poste summary span:not(.eco-poste-ico) { flex: 1; }
-.eco-poste summary b { font: 700 15px "Special Elite", monospace; } .eco-poste summary small { font-weight: 400; }
+.eco-poste summary b { font: 700 15px var(--f-etiquette); } .eco-poste summary small { font-weight: 400; }
 .eco-poste summary img { width: 40px; height: 40px; object-fit: contain; }
 .eco-poste-ico { display: inline-grid; place-items: center; width: 40px; height: 40px; font: 600 18px "Bodoni Moda", Georgia, serif; border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(-4deg); }
 .eco-poste[open] summary { border-bottom: 1.5px dashed color-mix(in srgb, var(--encre) 30%, transparent); }
@@ -179,13 +179,13 @@
 .eco-coches li { display: flex; align-items: center; gap: 4px; border-bottom: 1px dashed color-mix(in srgb, var(--encre) 25%, transparent); }
 .eco-coches li.fait .eco-c-nom .eco-champ { text-decoration: line-through; opacity: .6; }
 .eco-coche { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; }
-.eco-c-nom { flex: 1; } .eco-c-nom small { display: block; font-size: 12px; opacity: .65; padding-left: 6px; }
+.eco-c-nom { flex: 1; } .eco-c-nom small { display: block; font-size: 13px; opacity: .65; padding-left: 6px; }
 .eco-c-prix { display: flex; align-items: center; gap: 2px; } .eco-c-prix .eco-cts { width: 70px; }
-.eco-prio { min-height: 40px; max-width: 92px; border: 0; background: none; font: 14px "Special Elite", monospace; color: inherit; }
+.eco-prio { min-height: 40px; max-width: 92px; border: 0; background: none; font: 14px var(--f-etiquette); color: inherit; }
 .eco-prio.p-urgent { color: var(--accent); }
 .eco-total-l { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0; font-size: 14px; }
 .eco-projets { list-style: none; margin: 0; padding: 0; } .eco-projets li { padding: 8px 0; border-bottom: 1.5px dashed color-mix(in srgb, var(--encre) 30%, transparent); }
-.eco-projets li > p:first-child .eco-champ { font: 400 19px "Permanent Marker", cursive; }
+.eco-projets li > p:first-child .eco-champ { font: 400 19px var(--f-titre); }
 
 /* ---------- Tirelire ---------- */
 .eco-tirelire { text-align: center; padding: 8px 0 18px; }
@@ -198,14 +198,14 @@
 .eco-cochon.secoue { animation: secoue .5s ease-out; }
 @keyframes secoue { 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-4deg); } 80% { transform: rotate(2deg); } }
 .eco-tl-total { margin: 10px 0 0; font: 600 40px/1 "Bodoni Moda", Georgia, serif; }
-.eco-tl-nom { max-width: 260px; margin: 6px auto; } .eco-tl-nom .eco-champ { text-align: center; font: 19px "Patrick Hand", cursive; }
+.eco-tl-nom { max-width: 260px; margin: 6px auto; } .eco-tl-nom .eco-champ { text-align: center; font: 19px var(--f-main); }
 .eco-glisser { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 12px 0 6px; }
 .eco-glisser input { width: 100px; min-height: 52px; padding: 4px 8px; border: 1.5px solid var(--encre); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 600 22px "Bodoni Moda", Georgia, serif; color: inherit; text-align: right; }
 .eco-tl-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
 .eco-cases { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 420px; margin-top: 10px; }
 .eco-cases i { aspect-ratio: 1; border: 1.5px solid color-mix(in srgb, var(--encre) 50%, transparent); border-radius: 50%; }
 .eco-cases i.pleine { background: radial-gradient(circle at 35% 35%, #f0d27a, #b8913f 65%); border-color: #7d5f20; }
-.eco-serie { margin: 0 0 8px; font: 18px "Patrick Hand", cursive; } .eco-serie b { font: 600 34px "Bodoni Moda", Georgia, serif; }
+.eco-serie { margin: 0 0 8px; font: 18px var(--f-main); } .eco-serie b { font: 600 34px "Bodoni Moda", Georgia, serif; }
 .eco-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; max-width: 360px; font-size: 13px; text-align: center; }
 .eco-cal span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 2px; }
 .eco-cal .tete { opacity: .6; aspect-ratio: auto; }
@@ -218,7 +218,7 @@
 .eco-tampons li:nth-child(2n).gagne { transform: rotate(4deg); }
 .eco-fable { margin: 18px auto 0; max-width: 520px; display: grid; gap: 8px; justify-items: center; }
 .eco-fable img { width: 100%; max-width: 360px; height: auto; border: 6px solid #fbf7ec; box-shadow: var(--ombre); transform: rotate(-1.5deg); filter: sepia(.35); }
-.eco-fable figcaption { text-align: center; font: 19px/1.35 "Patrick Hand", cursive; } .eco-fable small { display: block; font: 13px "Special Elite", monospace; opacity: .7; }
+.eco-fable figcaption { text-align: center; font: 19px/1.35 var(--f-main); } .eco-fable small { display: block; font: 13px var(--f-etiquette); opacity: .7; }
 
 /* ---------- Papiers ---------- */
 .eco-papiers ul { list-style: none; margin: 0; padding: 0; }
@@ -227,7 +227,7 @@
 .eco-papiers li.st-fait > p:first-child .eco-champ { text-decoration: line-through; opacity: .6; }
 .eco-papiers li.st-bloque > p:first-child .eco-champ { color: var(--accent); }
 .eco-p-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 4px 0; font-size: 14px; }
-.eco-p-ligne select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 15px "Special Elite", monospace; color: inherit; }
+.eco-p-ligne select { min-height: 44px; padding: 4px 8px; border: 1.5px solid color-mix(in srgb, var(--encre) 40%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--papier) 80%, #fff); font: 15px var(--f-etiquette); color: inherit; }
 .eco-p-ligne label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .eco-p-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: 0; }
 
@@ -242,11 +242,11 @@
 .eco-simu-res div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
 .eco-simu-res dd { margin: 0; font: 600 22px "Bodoni Moda", Georgia, serif; }
 .eco-combien-in { display: flex; align-items: center; gap: 8px; } .eco-combien-in .eco-champ { max-width: 140px; font: 600 24px "Bodoni Moda", Georgia, serif; }
-.eco-combien-res { display: flex; flex-wrap: wrap; gap: 8px; font: 18px "Patrick Hand", cursive; }
+.eco-combien-res { display: flex; flex-wrap: wrap; gap: 8px; font: 18px var(--f-main); }
 .eco-combien-res span { padding: 4px 10px; background: color-mix(in srgb, var(--postit) 60%, var(--papier)); color: #2a1d12; transform: rotate(-1deg); }
 .eco-combien-res span:nth-child(2n) { transform: rotate(1.2deg); }
 .eco-combien summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
-.eco-savoir ul { margin: 0; padding-left: 20px; } .eco-savoir li { margin: 6px 0; font: 18px/1.35 "Patrick Hand", cursive; }
+.eco-savoir ul { margin: 0; padding-left: 20px; } .eco-savoir li { margin: 6px 0; font: 18px/1.35 var(--f-main); }
 .eco-ligne-coche { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 
 @media (prefers-reduced-motion: reduce) {

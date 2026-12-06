@@ -50,13 +50,6 @@ export async function sources(debut, fin) {
   return r.filter(Boolean);
 }
 
-// Les styles du calendrier se chargent à la première visite (premier pas vers le lot F : styles chargés par espace)
-function styles() {
-  if (document.querySelector('link[data-agenda]')) return Promise.resolve();
-  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'noyau/agenda.css'; l.dataset.agenda = '1';
-  return new Promise((ok) => { l.onload = l.onerror = ok; document.head.append(l); });
-}
-
 let etat = { mois: '', choisi: '' };
 export async function rendreAgenda(vue, { pied, toast }, chemin = '') {
   const [m0, requete = ''] = String(chemin || '').split('?');
@@ -69,7 +62,7 @@ export async function rendreAgenda(vue, { pied, toast }, chemin = '') {
   const debut = `${mois}-01`, fin = `${mois}-${deux(nb)}`;
   // pour « Bientôt » : les 30 jours qui suivent aujourd'hui, même au-delà du mois montré
   const finBientot = jourISO(new Date(Date.now() + 30 * 864e5));
-  const [srcs, proches] = await Promise.all([sources(debut, fin), sources(auj, finBientot), styles()]);
+  const [srcs, proches] = await Promise.all([sources(debut, fin), sources(auj, finBientot)]);
   const gardes = lireFiltres();
   const allume = (id) => (seul ? id === seul : gardes[id] !== false);
   const decale = (k) => { const d = new Date(premier.getFullYear(), premier.getMonth() + k, 1); return `${d.getFullYear()}-${deux(d.getMonth() + 1)}`; };

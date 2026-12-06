@@ -4,6 +4,11 @@ Audit global et feuille de route : [AUDIT.md](AUDIT.md) ; interventions suivies 
 
 ## Marche aujourd'hui
 
+- **Cohérence visuelle** (1.18.0, lot F de l'audit). Jetons communs en tête de `noyau/style.css` : les trois écritures
+  (`--f-titre`, `--f-etiquette`, `--f-main`, utilisées par toutes les feuilles du noyau), `--texte-min` (13 px, aussi pour
+  tout `<small>`), `--cible` (44 px), `--rayon`. `journal.css`, `economie.css`, `passions.css`, `cerveau.css` et
+  `agenda.css` ne sont plus dans `index.html` : la fiche du registre les déclare (`styles`) et le routeur les charge avec
+  le module (`feuille()` de `commun.js`), avant le premier rendu. Elles restent dans la coquille du service worker.
 - **Fluidité** (1.17.0, lot G de l'audit ; routeur d'`app.js`). Chaque étape de l'historique reçoit un numéro
   (`history.state.mm`) ; sa position est notée en la quittant (`sessionStorage` `mm.positions`) et rendue au retour, une
   nouvelle page s'ouvre en haut. Fondu de 180 ms sur l'opacité de `#vue` (`.vue-entre`), coupé par

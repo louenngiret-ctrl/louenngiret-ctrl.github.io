@@ -15,3 +15,14 @@ export const plat = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, 
 export function lireCarnet() {
   try { return JSON.parse(localStorage.getItem('carnet.state') || 'null'); } catch (e) { return null; }
 }
+
+/** Charge une feuille de style du noyau une seule fois (lot F : chaque grand espace apporte ses styles en entrant).
+    La promesse se résout quand la feuille est prête, ou en cas d'échec (l'écran s'affiche quand même). */
+const feuilles = new Map();
+export function feuille(nom) {
+  if (!feuilles.has(nom)) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL(`./${nom}`, import.meta.url).href; l.dataset.feuille = nom;
+    feuilles.set(nom, new Promise((ok) => { l.onload = l.onerror = () => ok(); document.head.append(l); }));
+  }
+  return feuilles.get(nom);
+}

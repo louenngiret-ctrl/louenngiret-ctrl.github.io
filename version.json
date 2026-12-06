@@ -1,7 +1,17 @@
 {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "date": "2026-12-05",
   "historique": [
+    {
+      "version": "1.18.0",
+      "date": "2026-12-06",
+      "titre": "Plus lisible, plus léger",
+      "notes": [
+        "Plus aucun texte sous 13 px : étiquettes, dates, tampons et petites légendes de l’Économie, du Journal, de Passions et de l’Administration grandissent un peu.",
+        "Les styles du Journal, de l’Économie, de Passions et de Mon cerveau ne se chargent plus qu’en entrant dans ces espaces : près de la moitié des styles en moins à l’ouverture de l’appli.",
+        "Les trois écritures de l’appli (feutre, machine à écrire, main) sont maintenant réglées à un seul endroit, pour que tous les écrans restent accordés."
+      ]
+    },
     {
       "version": "1.17.0",
       "date": "2026-12-05",

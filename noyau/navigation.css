@@ -55,7 +55,7 @@
   [data-rail="haut"] .rail, [data-rail="bas"] .rail { gap: 0; padding-left: max(4px, env(safe-area-inset-left)); padding-right: max(4px, env(safe-area-inset-right)); }
   [data-rail="haut"] .rail-onglet, [data-rail="bas"] .rail-onglet { flex: 1 1 0; min-width: 0; padding-inline: 0; letter-spacing: -.04em; }
   /* 1.4.0 : six onglets (avec Mon cerveau) sur 360 px : l'écriture à la main, plus étroite, pour que les noms tiennent */
-  [data-rail="haut"] .rail-onglet span, [data-rail="bas"] .rail-onglet span { font: 15px/1.05 "Patrick Hand", cursive; letter-spacing: 0; }
+  [data-rail="haut"] .rail-onglet span, [data-rail="bas"] .rail-onglet span { font: 15px/1.05 var(--f-main); letter-spacing: 0; }
   /* 1.9.0 : sept onglets avec le Journal : un cran plus petit pour que chaque nom tienne dans sa case */
   [data-rail="haut"] .rail:has([data-route="journal"]) .rail-onglet span, [data-rail="bas"] .rail:has([data-route="journal"]) .rail-onglet span { font-size: 13px; letter-spacing: -.02em; }
   [data-rail="haut"] .rail-poignee, [data-rail="bas"] .rail-poignee { width: 28px; }
@@ -81,16 +81,16 @@
 @keyframes sortie { from { transform: var(--de); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .panneau { animation: none; } }
 .panneau-tete { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px 6px 18px; background: #fbf5e6; }
-.panneau-tete h2 { margin: 0; font: 400 26px/1.1 "Permanent Marker", cursive; outline: none; }
+.panneau-tete h2 { margin: 0; font: 400 26px/1.1 var(--f-titre); outline: none; }
 .panneau-fermer { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
 .panneau-fermer svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .panneau-corps { padding: 0 10px 22px; }
-.panneau-note { margin: 0 8px 10px; font: 18px/1.3 "Patrick Hand", cursive; color: #5a4434; }
+.panneau-note { margin: 0 8px 10px; font: 18px/1.3 var(--f-main); color: #5a4434; }
 
 /* l'arborescence */
 .arbre, .arbre ul { list-style: none; margin: 0; padding: 0; }
 .arbre ul { padding-left: 26px; }
-.arbre-ligne { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: 15px "Special Elite", monospace; text-align: left; text-decoration: none; cursor: pointer; }
+.arbre-ligne { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: 15px var(--f-etiquette); text-align: left; text-decoration: none; cursor: pointer; }
 a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); }
 .arbre-ligne.dossier { font-size: 16px; font-weight: 700; }
 .chevron { flex: none; width: 14px; height: 14px; fill: none; stroke: #7a5434; stroke-width: 2.8; stroke-linecap: round; transition: transform .18s ease-out; }
@@ -113,7 +113,7 @@ a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); 
 
 /* paramètres */
 .rail-places { margin: 0 8px 14px; padding: 0; border: 0; }
-.rail-places legend { padding: 0; margin-bottom: 8px; font: 400 20px "Permanent Marker", cursive; }
+.rail-places legend { padding: 0; margin-bottom: 8px; font: 400 20px var(--f-titre); }
 .rail-places-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .rail-places-grille button, .rail-interrupteur { min-height: 48px; border: 2px solid #2a1c12; border-radius: 8px; background: #fffdf6; cursor: pointer; font-size: 15px; }
 .rail-places-grille button[aria-pressed="true"] { background: #2a1c12; color: #fbf5e6; }
@@ -128,7 +128,7 @@ a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); 
 /* ---------- Placer la barre ---------- */
 .rail-placer { position: fixed; inset: 0; z-index: 30; background: rgba(30,18,10,.5); }
 .rail-placer p { position: absolute; top: 50%; left: 50%; width: min(340px, 80vw); margin: 0; padding: 14px 18px; transform: translate(-50%, -60%) rotate(-1deg);
-  background: #f7e27c; color: #2a2110; font: 21px/1.3 "Patrick Hand", cursive; text-align: center; box-shadow: 0 12px 20px -10px rgba(0,0,0,.6); }
+  background: #f7e27c; color: #2a2110; font: 21px/1.3 var(--f-main); text-align: center; box-shadow: 0 12px 20px -10px rgba(0,0,0,.6); }
 .rail-placer [data-place] { position: absolute; min-width: 120px; min-height: 54px; padding: 0 16px; border: 3px dashed #f7e27c; border-radius: 12px; background: rgba(42,28,18,.82); color: #fbf5e6; font-size: 16px; cursor: pointer; }
 .rail-placer [data-place][aria-pressed="true"], .rail-placer [data-place].vise { background: #f7e27c; color: #2a1c12; border-style: solid; }
 .place-gauche { left: 14px; top: 50%; transform: translateY(-50%); }
@@ -165,19 +165,19 @@ a.arbre-ligne:hover, button.arbre-ligne:hover { background: rgba(42,28,18,.06); 
 /* ---------- La palette Ctrl K (lot D de l'audit) : une fiche bristol posée au-dessus de la page ---------- */
 .palette { width: min(640px, calc(100vw - 32px)); max-height: min(70vh, 620px); margin: 12vh auto auto; padding: 0; border: 0; border-radius: 4px;
   background: var(--papier); color: var(--encre); box-shadow: 0 2px 0 rgba(0,0,0,.15), 0 30px 60px -20px rgba(20,10,0,.75);
-  font-family: "Special Elite", monospace; overflow: hidden; }
+  font-family: var(--f-etiquette); overflow: hidden; }
 .palette[open] { display: flex; flex-direction: column; }
 .palette::backdrop { background: rgba(30,18,8,.45); }
 .pal-champ { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 2px solid rgba(163,39,28,.45); }
 .pal-champ svg { flex: 0 0 auto; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.pal-champ input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; color: inherit; font: 19px "Patrick Hand", cursive; outline: none; }
+.pal-champ input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; color: inherit; font: 19px var(--f-main); outline: none; }
 .pal-champ input::-webkit-search-cancel-button { display: none; }
-.palette kbd, .rail-palette kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 3px; font: 13px "Special Elite", monospace; opacity: .8; }
+.palette kbd, .rail-palette kbd { display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-bottom-width: 2px; border-radius: 3px; font: 13px var(--f-etiquette); opacity: .8; }
 .pal-note { margin: 0; padding: 0 16px; font-size: 13px; opacity: .75; }
 .pal-note:not(:empty) { padding-top: 8px; }
 .pal-liste { flex: 1; min-height: 0; margin: 0; padding: 6px 8px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
 .pal-liste li { display: grid; grid-template-columns: 78px minmax(0, 1fr); column-gap: 10px; align-items: baseline; min-height: 44px; padding: 7px 10px; border-radius: 3px; cursor: pointer; }
-.pal-liste li b { font: 400 18px/1.2 "Patrick Hand", cursive; overflow-wrap: anywhere; }
+.pal-liste li b { font: 400 18px/1.2 var(--f-main); overflow-wrap: anywhere; }
 .pal-liste li small { grid-column: 2; font-size: 13px; opacity: .75; }
 .pal-sorte { grid-row: span 2; font-size: 13px; color: #a3271c; text-align: right; }
 .pal-liste li[aria-selected="true"] { background: rgba(224,189,98,.32); box-shadow: inset 3px 0 0 #a3271c; }

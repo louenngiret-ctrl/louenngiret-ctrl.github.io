@@ -7,6 +7,7 @@
 //   id, route,                      // route = premier segment du hash
 //   noeud,                          // id du nœud de l'arborescence remplacé par l'espace (facultatif)
 //   module: () => import(…),        // chargé seulement quand on entre
+//   styles: ['x.css'],              // feuilles de noyau/ chargées en entrant, avant le premier rendu (lot F)
 //   rendre(m, vue, ctx, chemin),    // ctx = { pied, toast } ; chemin = ce qui suit #/<route>/
 //   quitter(m),                     // facultatif : appelé quand on quitte l'espace
 //   sansCapture(chemin),            // facultatif : true pour cacher le bouton + (il couvrirait l'écran)
@@ -27,6 +28,7 @@ export const ESPACES = [
     malles: ['personnel/journal'], chercher: () => import('./journal-donnees.js').then((m) => m.aChercher()),
     agenda: (debut, fin) => import('./journal-donnees.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./journal.js'),
+    styles: ['journal.css'],
     rendre: (m, vue, ctx, chemin) => m.rendreJournal(vue, ctx, chemin),
     quitter: (m) => m.quitterJournal(),
     sansCapture: (chemin) => ['page', 'ecrire'].includes(premier(chemin)),
@@ -37,6 +39,7 @@ export const ESPACES = [
     malles: ['economie'], chercher: () => import('./budget.js').then((m) => m.aChercher()),
     agenda: (debut, fin) => import('./budget.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./economie.js'),
+    styles: ['economie.css'],
     rendre: (m, vue, ctx, chemin) => m.rendreEconomie(vue, { ...ctx, onglet: premier(chemin) || 'mois' }),
   },
   {
@@ -45,11 +48,13 @@ export const ESPACES = [
     malles: ['personnel/loisirs'], chercher: () => import('./passions-donnees.js').then((m) => m.aChercher()),
     agenda: (debut, fin) => import('./passions-donnees.js').then((m) => m.agenda(debut, fin)),
     module: () => import('./passions.js'),
+    styles: ['passions.css'],
     rendre: (m, vue, ctx, chemin) => m.rendrePassions(vue, ctx, chemin),
   },
   {
     id: 'cerveau', route: 'cerveau', nom: 'Mon cerveau',
     module: () => import('./cerveau.js'),
+    styles: ['cerveau.css'],
     rendre: (m, vue, ctx) => m.rendreCerveau(vue, { toast: ctx.toast }),
     sansCapture: () => true, // la capture est dans ses Raccourcis
   },
@@ -65,6 +70,7 @@ export const ESPACES = [
   {
     id: 'agenda', route: 'agenda', nom: 'Calendrier',
     module: () => import('./agenda.js'),
+    styles: ['agenda.css'],
     rendre: (m, vue, ctx, chemin) => m.rendreAgenda(vue, ctx, chemin),
   },
 ];

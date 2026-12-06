@@ -24,7 +24,7 @@
 .mm-etiquette { position: absolute; z-index: 4; top: 28px; left: calc(var(--k) + 8px); max-width: 66%; display: grid; gap: 2px; padding: 5px 14px 3px; transform: rotate(-2deg);
   background: var(--papier-mm); color: var(--encre-mm); box-shadow: 2px 3px 0 rgba(15,8,12,.45);
   clip-path: polygon(0 4%, 3% 0, 97% 3%, 100% 0, 99% 96%, 96% 100%, 4% 97%, 1% 100%); }
-.mm-etiquette b { font: 400 clamp(19px, 2.2vw, 30px)/1.08 "Permanent Marker", cursive; }
+.mm-etiquette b { font: 400 clamp(19px, 2.2vw, 30px)/1.08 var(--f-titre); }
 .mm-etat { width: fit-content; padding: 0 6px; border: 1.5px solid #a3271c; border-radius: 3px; color: #a3271c; font-size: 13px; transform: rotate(-2deg); }
 .existe .mm-etat { border-color: #2f5d3a; color: #2f5d3a; }
 .mm-liste { position: absolute; z-index: 4; left: calc(var(--k) + 2px); bottom: 12px; max-width: 58%; padding: 3px 10px 3px calc(var(--k) / 2);
@@ -84,7 +84,7 @@
 .mm-bandeau { position: relative; margin: 0 0 18px; padding: 14px calc(var(--k) + 92px) 16px calc(var(--k) + 14px); color: var(--e);
   background: linear-gradient(115deg, rgba(255,255,255,.14), transparent 50%), var(--c);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); min-height: 120px; }
-.mm-bandeau h1 { margin: 2px 0 4px; font: 400 clamp(30px, 5vw, 48px)/1.05 "Permanent Marker", cursive; }
+.mm-bandeau h1 { margin: 2px 0 4px; font: 400 clamp(30px, 5vw, 48px)/1.05 var(--f-titre); }
 .mm-bandeau p { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.45; }
 .mm-bandeau-img { position: absolute; right: calc(var(--k) + 6px); bottom: 0; height: 88px; max-width: 28%; object-fit: contain; object-position: 100% 100%; filter: drop-shadow(0 4px 3px rgba(15,8,12,.4)); }
 .mm-fil ol { display: flex; flex-wrap: wrap; gap: 0 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
@@ -109,15 +109,15 @@
 .mm-page { max-width: 860px; }
 .petit-bandeau .mm-bandeau-img { height: 96px; }
 .mm-carnet { display: grid; gap: 16px; }
-.mm-chantier { margin: 0; padding: 12px 16px; background: #f7e27c; color: #2a2110; font: 19px/1.35 "Patrick Hand", cursive; transform: rotate(-.6deg); box-shadow: 0 8px 14px -8px rgba(15,8,12,.5); }
+.mm-chantier { margin: 0; padding: 12px 16px; background: #f7e27c; color: #2a2110; font: 19px/1.35 var(--f-main); transform: rotate(-.6deg); box-shadow: 0 8px 14px -8px rgba(15,8,12,.5); }
 .mm-noter { display: grid; gap: 8px; padding: 16px; background: var(--papier, #fbf5e6); color: var(--encre); border-radius: 4px; box-shadow: var(--ombre); }
 .mm-noter label { font-size: 15px; }
-.mm-noter textarea { width: 100%; padding: 10px 12px; border: 2px solid currentColor; border-radius: 6px; background: transparent; font: 20px/1.4 "Patrick Hand", cursive; resize: vertical; }
+.mm-noter textarea { width: 100%; padding: 10px 12px; border: 2px solid currentColor; border-radius: 6px; background: transparent; font: 20px/1.4 var(--f-main); resize: vertical; }
 .mm-noter .btn { justify-self: end; }
 .mm-notes { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .mm-note-carte { padding: 14px 16px 10px; background: var(--papier, #fbf5e6); color: var(--encre); border-left: 0; box-shadow: var(--ombre);
   background-image: repeating-linear-gradient(transparent 0 27px, rgba(160,130,90,.2) 27px 28px); }
-.mm-note-carte p { margin: 0 0 8px; font: 20px/1.4 "Patrick Hand", cursive; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mm-note-carte p { margin: 0 0 8px; font: 20px/1.4 var(--f-main); white-space: pre-wrap; overflow-wrap: anywhere; }
 .mm-note-pied { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--encre-douce); }
 .mm-note-pied .btn-sobre.sur { border-color: var(--accent); color: var(--accent); }
 .mm-vide { text-align: center; }
@@ -125,7 +125,7 @@
 /* ---------- Ressources ---------- */
 .res-tete { margin: 0 0 18px; padding: 16px 18px 0; background: #1c1a1b; color: #ece4d6; border-radius: 6px 6px 0 0;
   background-image: radial-gradient(circle, rgba(255,255,255,.06) 28%, transparent 31%); background-size: 8px 8px; }
-.res-tete h1 { margin: 4px 0 2px; font: 400 clamp(30px, 5vw, 44px)/1.05 "Permanent Marker", cursive; }
+.res-tete h1 { margin: 4px 0 2px; font: 400 clamp(30px, 5vw, 44px)/1.05 var(--f-titre); }
 .res-tete p { margin: 0 0 10px; font-size: 14px; opacity: .85; }
 .res-tete .mm-fil a { color: #ece4d6; }
 .res-onglets { display: flex; flex-wrap: wrap; gap: 4px 28px; }
@@ -133,7 +133,7 @@
 .res-onglets a span { border-bottom: 1px dashed rgba(236,228,214,.5); }
 .res-onglets a[aria-current="page"] { border-bottom-color: #c9993a; }
 .res-onglets svg { width: 24px; height: 24px; fill: rgba(236,228,214,.85); fill-opacity: .25; stroke: #ece4d6; stroke-width: 1.8; stroke-linejoin: round; }
-.res-titre { margin: 18px 0 10px; font: 400 22px "Permanent Marker", cursive; }
+.res-titre { margin: 18px 0 10px; font: 400 22px var(--f-titre); }
 .res-mur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 .res-mur .res-carte a { display: grid; gap: 6px; padding: 10px 10px 12px; background: #fffdf6; color: #2a1c12; text-decoration: none; box-shadow: var(--ombre); transform: rotate(var(--r, -1deg)); }
 .res-mur li:nth-child(2n) a { --r: 1.2deg; }
@@ -149,7 +149,7 @@
 .res-categories a { position: relative; display: grid; align-content: end; gap: 2px; min-height: 140px; padding: 14px 16px; overflow: hidden; color: var(--e); text-decoration: none;
   background: linear-gradient(115deg, rgba(255,255,255,.14), transparent 50%), var(--c); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
 .res-categories img { position: absolute; top: 8px; right: 14px; height: 70px; max-width: 45%; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(0,0,0,.35)); }
-.res-categories b { position: relative; font: 400 21px/1.1 "Permanent Marker", cursive; }
+.res-categories b { position: relative; font: 400 21px/1.1 var(--f-titre); }
 .res-categories small { position: relative; font-size: 13px; }
 .res-filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .res-filtres button { min-height: 44px; padding: 0 14px; border: 2px solid var(--encre); border-radius: 999px; background: transparent; color: var(--encre); cursor: pointer; }

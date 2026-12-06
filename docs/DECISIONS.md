@@ -168,3 +168,11 @@ leur décor et leur sens propre, et renvoient au calendrier commun ; celui de Pa
 lecture des dates). Pour ouvrir le calendrier sur une seule source : `#/agenda/?seul=<id>` (le `/` avant `?` est
 nécessaire au routeur). Le calendrier ne montre aucun montant. Ses styles se chargent à la première visite, premier
 pas vers le lot F.
+
+**D28. Les styles d'un grand espace arrivent avec lui ; les écritures sont des jetons (lot F de l'audit, 1.18.0).** Une
+fiche du registre déclare ses feuilles (`styles: ['journal.css']`) ; le routeur les charge avec le module, et `feuille()`
+de `commun.js` ne les ajoute qu'une fois. Une feuille ainsi chargée ne doit contenir que des sélecteurs propres à son
+espace (préfixe `jr-`, `ps-`, `eco-`, `cv-`, `ag-`) : ce qui sert ailleurs va dans une feuille commune. Les polices
+s'écrivent `var(--f-titre)`, `var(--f-etiquette)`, `var(--f-main)`, et aucun texte lisible ne descend sous
+`--texte-min` (13 px). Pourquoi : 318 Ko de styles étaient lus à chaque ouverture, et chaque espace réécrivait ses
+polices et ses tailles à sa façon.
